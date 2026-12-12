@@ -1,0 +1,166 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { CATEGORIES } from "@/data/categories";
+import { useTheme } from "@/components/ThemeProvider";
+
+export function SiteHeader({ siteName, tagline }: { siteName: string; tagline: string }) {
+  const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  // The admin panel has its own header.
+  if (pathname.startsWith("/admin")) return null;
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-canvas/95 backdrop-blur-sm">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-start">
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-expanded={menuOpen}
+            aria-controls="site-navigation-drawer"
+            aria-label="Open navigation menu"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted sm:px-3"
+          >
+            <Menu className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="hidden text-xs uppercase tracking-wider md:inline">Menu</span>
+          </button>
+        </div>
+
+        <Link href="/" className="flex min-w-0 flex-col items-center text-center leading-tight">
+          <span className="whitespace-nowrap text-base font-semibold uppercase tracking-[0.06em] text-ink sm:text-xl sm:tracking-[0.1em] lg:text-2xl">
+            {siteName}
+          </span>
+          {tagline && (
+            <span className="mt-0.5 whitespace-nowrap text-[10px] text-ink-muted sm:text-xs">
+              {tagline}
+            </span>
+          )}
+        </Link>
+
+        <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <Link
+            href="/search"
+            aria-label="Search guides and destinations"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted sm:px-3"
+          >
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden md:inline">Search</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted sm:px-3"
+          >
+            {theme === "light" ? (
+              <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            <span className="hidden md:inline">{theme === "light" ? "Dark" : "Light"}</span>
+          </button>
+        </div>
+      </div>
+
+      {menuOpen &&
+        createPortal(
+        <div
+          className="fixed inset-0 z-50 bg-black/50"
+          onClick={() => setMenuOpen(false)}
+        >
+          <div
+            id="site-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="mr-auto flex h-full w-full max-w-xs flex-col overflow-y-auto border-r border-border bg-canvas p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <span className="text-base font-semibold uppercase tracking-[0.08em] text-ink">
+                {siteName}
+              </span>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  triggerRef.current?.focus();
+                }}
+                aria-label="Close navigation menu"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border bg-surface text-ink"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav aria-label="Primary" className="mt-6 flex flex-col gap-1">
+              {CATEGORIES.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.slug}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-[44px] items-center rounded-md px-3 text-base font-medium ${
+                      active
+                        ? "bg-evergreen text-evergreen-ink"
+                        : "text-ink hover:bg-surface-muted"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/search"
+                className="mt-2 flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-3 text-base font-medium text-ink"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+                Search guides
+              </Link>
+              <Link
+                href="/editorial-policy"
+                className="mt-1 flex min-h-[44px] items-center rounded-md px-3 text-sm text-ink-muted hover:bg-surface-muted"
+              >
+                Editorial Policy &amp; Disclosures
+              </Link>
+            </nav>
+
+            <p className="mt-auto border-t border-border pt-4 text-xs leading-relaxed text-ink-muted">
+              Independent Canadian Rockies travel publication. Not an official tourism authority.
+            </p>
+          </div>
+        </div>
+        , document.body)}
+    </header>
+  );
+}

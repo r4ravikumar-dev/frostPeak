@@ -1,0 +1,922 @@
+[
+ {
+  "slug": "banff-gondola-tickets",
+  "category": "TICKET",
+  "destination": "banff-national-park",
+  "bokunId": null,
+  "bookingMode": "ENQUIRY",
+  "title": "Banff Gondola Tickets",
+  "metaTitle": "Banff Gondola Tickets | Sulphur Mountain Summit Views – Frost Peak",
+  "metaDescription": "Ride the Banff Gondola to the top of Sulphur Mountain for 360° views over six mountain ranges. Add tickets to your Frost Peak tour or book them on their own.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Location",
+    "value": "Sulphur Mountain, Banff"
+   },
+   {
+    "label": "Duration",
+    "value": "Allow 2–3 hours"
+   },
+   {
+    "label": "Time we request",
+    "value": "9:00 AM ride, subject to availability"
+   },
+   {
+    "label": "Summit",
+    "value": "2,281 m"
+   },
+   {
+    "label": "Season",
+    "value": "Year round"
+   }
+  ],
+  "priceFrom": null,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "Banff from above",
+   "paragraphs": [
+    "The Banff Gondola carries you up Sulphur Mountain to a summit with views across the Bow Valley, Banff town and six mountain ranges. At the top, the boardwalk leads to Sanson's Peak and its historic weather station, and the summit building has viewing decks, exhibits and places to eat."
+   ]
+  },
+  "includes": [
+   "Return gondola ride",
+   "Access to the summit boardwalk and viewing decks",
+   "Help choosing a time slot that fits your tour day"
+  ],
+  "excludes": [
+   "Meals at the summit",
+   "Transport to the gondola base, unless added to a Frost Peak tour"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Sulphur Mountain summit",
+    "text": "Viewing decks over the Bow Valley, Mount Rundle and the town of Banff."
+   },
+   {
+    "name": "Sanson's Peak boardwalk",
+    "text": "A short boardwalk along the ridge to the historic weather observatory."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Banff from above",
+      "body": [
+       "The Banff Gondola carries you up Sulphur Mountain to a summit with views across the Bow Valley, Banff town and six mountain ranges. At the top, the boardwalk leads to Sanson's Peak and its historic weather station, and the summit building has viewing decks, exhibits and places to eat."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Return gondola ride",
+       "Access to the summit boardwalk and viewing decks",
+       "Help choosing a time slot that fits your tour day"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price excludes",
+      "body": [],
+      "items": [
+       "Meals at the summit",
+       "Transport to the gondola base, unless added to a Frost Peak tour"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Inclusions",
+    "sections": [
+     {
+      "heading": "What you'll see",
+      "body": [],
+      "items": [],
+      "steps": [],
+      "stops": [
+       {
+        "name": "Sulphur Mountain summit",
+        "text": "Viewing decks over the Bow Valley, Mount Rundle and the town of Banff."
+       },
+       {
+        "name": "Sanson's Peak boardwalk",
+        "text": "A short boardwalk along the ridge to the historic weather observatory."
+       }
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Seasonal",
+    "sections": [
+     {
+      "heading": "Seasons and times",
+      "body": [
+       "Seasons, opening hours and sailing or ride times are set by the operator and change through the year. Tell us your date and we confirm availability and the best time slot around your plans.",
+       "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How do I get tickets?",
+    "answer": "Send a request with your date and party size. We confirm availability and price, and can add the tickets to any Frost Peak tour on the same day."
+   },
+   {
+    "question": "What is the cancellation policy?",
+    "answer": "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+   }
+  ],
+  "crossSells": [],
+  "images": [
+   "/media/site/banff-gondola-hike.webp"
+  ],
+  "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ },
+ {
+  "slug": "lake-minnewanka-cruise-tickets",
+  "category": "TICKET",
+  "destination": "banff-national-park",
+  "bokunId": null,
+  "bookingMode": "ENQUIRY",
+  "title": "Lake Minnewanka Cruise Tickets",
+  "metaTitle": "Lake Minnewanka Cruise Tickets | Banff's Largest Lake – Frost Peak",
+  "metaDescription": "Cruise Lake Minnewanka, the largest lake in Banff National Park, with live commentary on its history and wildlife. Add tickets to your Frost Peak tour.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Location",
+    "value": "Lake Minnewanka, near Banff"
+   },
+   {
+    "label": "Duration",
+    "value": "About 1 hour"
+   },
+   {
+    "label": "Time we request",
+    "value": "2–4 PM sailing, subject to availability"
+   },
+   {
+    "label": "Lake",
+    "value": "Largest in Banff National Park"
+   },
+   {
+    "label": "Season",
+    "value": "Summer season (dates vary)"
+   }
+  ],
+  "priceFrom": null,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "Out on the Lake of the Spirits",
+   "paragraphs": [
+    "Lake Minnewanka, “Lake of the Spirits” in Stoney Nakoda, stretches deep between the Palliser and Fairholme ranges. The cruise heads out toward Devil's Gap with commentary on the lake's history, its drowned townsite and the wildlife along the shore."
+   ]
+  },
+  "includes": [
+   "Lake cruise with live commentary",
+   "Help choosing a sailing that fits your tour day"
+  ],
+  "excludes": [
+   "Transport to the lake, unless added to a Frost Peak tour",
+   "Food and drinks"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Devil's Gap",
+    "text": "The narrows at the far end of the lake, framed by steep peaks."
+   },
+   {
+    "name": "Lake Minnewanka marina",
+    "text": "Boarding point, a short drive from Banff."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Out on the Lake of the Spirits",
+      "body": [
+       "Lake Minnewanka, “Lake of the Spirits” in Stoney Nakoda, stretches deep between the Palliser and Fairholme ranges. The cruise heads out toward Devil's Gap with commentary on the lake's history, its drowned townsite and the wildlife along the shore."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Lake cruise with live commentary",
+       "Help choosing a sailing that fits your tour day"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price excludes",
+      "body": [],
+      "items": [
+       "Transport to the lake, unless added to a Frost Peak tour",
+       "Food and drinks"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Inclusions",
+    "sections": [
+     {
+      "heading": "What you'll see",
+      "body": [],
+      "items": [],
+      "steps": [],
+      "stops": [
+       {
+        "name": "Devil's Gap",
+        "text": "The narrows at the far end of the lake, framed by steep peaks."
+       },
+       {
+        "name": "Lake Minnewanka marina",
+        "text": "Boarding point, a short drive from Banff."
+       }
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Seasonal",
+    "sections": [
+     {
+      "heading": "Seasons and times",
+      "body": [
+       "Seasons, opening hours and sailing or ride times are set by the operator and change through the year. Tell us your date and we confirm availability and the best time slot around your plans.",
+       "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How do I get tickets?",
+    "answer": "Send a request with your date and party size. We confirm availability and price, and can add the tickets to any Frost Peak tour on the same day."
+   },
+   {
+    "question": "What is the cancellation policy?",
+    "answer": "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+   }
+  ],
+  "crossSells": [],
+  "images": [
+   "/media/site/lake-minnewanka-icy.webp"
+  ],
+  "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ },
+ {
+  "slug": "columbia-icefield-skywalk-tickets",
+  "category": "TICKET",
+  "destination": "jasper-national-park",
+  "bokunId": null,
+  "bookingMode": "ENQUIRY",
+  "title": "Columbia Icefield Skywalk Tickets",
+  "metaTitle": "Columbia Icefield Skywalk Tickets | Glass Walkway on the Icefields Parkway – Frost Peak",
+  "metaDescription": "Walk out on the glass-floored Columbia Icefield Skywalk above the Sunwapta Valley on the Icefields Parkway. Add tickets to your Icefields Parkway tour.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Location",
+    "value": "Icefields Parkway, Jasper National Park"
+   },
+   {
+    "label": "Duration",
+    "value": "Allow about 1 hour"
+   },
+   {
+    "label": "Nearby",
+    "value": "Athabasca Glacier"
+   },
+   {
+    "label": "Season",
+    "value": "Spring to fall (dates vary)"
+   }
+  ],
+  "priceFrom": null,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "A glass floor above the valley",
+   "paragraphs": [
+    "The Skywalk is a cliff-edge walkway with a glass floor, high above the Sunwapta Valley near the Columbia Icefield. It pairs naturally with the Athabasca Glacier and our Icefields Parkway tours, and can be combined with the Ice Explorer ride onto the glacier."
+   ]
+  },
+  "includes": [
+   "Skywalk entry",
+   "Help pairing it with an Icefields Parkway tour"
+  ],
+  "excludes": [
+   "Ice Explorer glacier ride (ask us to add it)",
+   "Meals"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Skywalk glass platform",
+    "text": "The walkway's glass-floored viewing platform above the Sunwapta Valley."
+   },
+   {
+    "name": "Athabasca Glacier",
+    "text": "The glacier's toe, visible from the Icefield Discovery Centre across the highway."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "A glass floor above the valley",
+      "body": [
+       "The Skywalk is a cliff-edge walkway with a glass floor, high above the Sunwapta Valley near the Columbia Icefield. It pairs naturally with the Athabasca Glacier and our Icefields Parkway tours, and can be combined with the Ice Explorer ride onto the glacier."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Skywalk entry",
+       "Help pairing it with an Icefields Parkway tour"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price excludes",
+      "body": [],
+      "items": [
+       "Ice Explorer glacier ride (ask us to add it)",
+       "Meals"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Inclusions",
+    "sections": [
+     {
+      "heading": "What you'll see",
+      "body": [],
+      "items": [],
+      "steps": [],
+      "stops": [
+       {
+        "name": "Skywalk glass platform",
+        "text": "The walkway's glass-floored viewing platform above the Sunwapta Valley."
+       },
+       {
+        "name": "Athabasca Glacier",
+        "text": "The glacier's toe, visible from the Icefield Discovery Centre across the highway."
+       }
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Seasonal",
+    "sections": [
+     {
+      "heading": "Seasons and times",
+      "body": [
+       "Seasons, opening hours and sailing or ride times are set by the operator and change through the year. Tell us your date and we confirm availability and the best time slot around your plans.",
+       "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How do I get tickets?",
+    "answer": "Send a request with your date and party size. We confirm availability and price, and can add the tickets to any Frost Peak tour on the same day."
+   },
+   {
+    "question": "What is the cancellation policy?",
+    "answer": "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+   }
+  ],
+  "crossSells": [],
+  "images": [],
+  "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ },
+ {
+  "slug": "columbia-icefield-adventure-tickets",
+  "category": "TICKET",
+  "destination": "jasper-national-park",
+  "bokunId": null,
+  "bookingMode": "ENQUIRY",
+  "title": "Columbia Icefield Adventure Tickets (Ice Explorer + Skywalk)",
+  "metaTitle": "Columbia Icefield Adventure Tickets | Ice Explorer + Skywalk – Frost Peak",
+  "metaDescription": "Ride an Ice Explorer onto the Athabasca Glacier, step onto the ice, then walk the glass-floored Columbia Icefield Skywalk. Add it to your Icefields Parkway tour.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Location",
+    "value": "Columbia Icefield, Icefields Parkway"
+   },
+   {
+    "label": "Includes",
+    "value": "Ice Explorer + Skywalk"
+   },
+   {
+    "label": "Time we request",
+    "value": "3:30 PM, subject to availability"
+   },
+   {
+    "label": "Season",
+    "value": "May–October, weather dependent"
+   }
+  ],
+  "priceFrom": null,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "Onto the glacier, then out over the valley",
+   "paragraphs": [
+    "Ride a massive Ice Explorer onto the Athabasca Glacier and step out onto the ancient ice, then continue to the Columbia Icefield Skywalk, a glass-floored walkway on the cliff edge above the Sunwapta Valley."
+   ]
+  },
+  "includes": [
+   "Ice Explorer ride onto the Athabasca Glacier, with time on the ice",
+   "Columbia Icefield Skywalk",
+   "Help timing it around your Icefields Parkway day"
+  ],
+  "excludes": [
+   "Transport to the Columbia Icefield, unless added to a Frost Peak tour",
+   "Food and drinks"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Athabasca Glacier",
+    "text": "Time on the ice from the Ice Explorer."
+   },
+   {
+    "name": "Columbia Icefield Skywalk",
+    "text": "Glass-floored walkway above the Sunwapta Valley."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Onto the glacier, then out over the valley",
+      "body": [
+       "Ride a massive Ice Explorer onto the Athabasca Glacier and step out onto the ancient ice, then continue to the Columbia Icefield Skywalk, a glass-floored walkway on the cliff edge above the Sunwapta Valley."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Ice Explorer ride onto the Athabasca Glacier, with time on the ice",
+       "Columbia Icefield Skywalk",
+       "Help timing it around your Icefields Parkway day"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price excludes",
+      "body": [],
+      "items": [
+       "Transport to the Columbia Icefield, unless added to a Frost Peak tour",
+       "Food and drinks"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Inclusions",
+    "sections": [
+     {
+      "heading": "What you'll see",
+      "body": [],
+      "items": [],
+      "steps": [],
+      "stops": [
+       {
+        "name": "Athabasca Glacier",
+        "text": "Time on the ice from the Ice Explorer."
+       },
+       {
+        "name": "Columbia Icefield Skywalk",
+        "text": "Glass-floored walkway above the Sunwapta Valley."
+       }
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Seasonal",
+    "sections": [
+     {
+      "heading": "Seasons and times",
+      "body": [
+       "Seasons, opening hours and departure times are set by the operator and change through the year. Tell us your date and we confirm availability and the best time slot around your plans.",
+       "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How do I get tickets?",
+    "answer": "Send a request with your date and party size. We confirm availability and price, and can add the tickets to any Frost Peak tour on the same day."
+   },
+   {
+    "question": "What is the cancellation policy?",
+    "answer": "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+   }
+  ],
+  "crossSells": [],
+  "images": [
+   "/media/photos/columbia-icefield-ice-explorer.jpg"
+  ],
+  "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ },
+ {
+  "slug": "ice-odyssey-tickets",
+  "category": "TICKET",
+  "destination": "jasper-national-park",
+  "bokunId": null,
+  "bookingMode": "ENQUIRY",
+  "title": "Ice Odyssey Tickets (Premium Glacier Tour)",
+  "metaTitle": "Ice Odyssey Tickets | Premium Small-Group Glacier Tour – Frost Peak",
+  "metaDescription": "A premium small-group guided tour in all-terrain vehicles on the Athabasca Glacier at the Columbia Icefield. Closed for the rest of 2026; we take requests for next season.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Location",
+    "value": "Columbia Icefield, Icefields Parkway"
+   },
+   {
+    "label": "Duration",
+    "value": "3–3.5 hours"
+   },
+   {
+    "label": "Ages",
+    "value": "6 and over"
+   },
+   {
+    "label": "Season",
+    "value": "Closed for the rest of 2026"
+   }
+  ],
+  "priceFrom": null,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "The premium way onto the Athabasca Glacier",
+   "paragraphs": [
+    "Ice Odyssey is the operator's premium, small-group guided glacier tour, travelling in all-terrain vehicles on the Athabasca Glacier. It starts and ends at the Glacier Discovery Centre. Guests climb a ladder to get in and out of the vehicle, and children must be at least 6."
+   ]
+  },
+  "includes": [
+   "Guided small-group tour on the Athabasca Glacier",
+   "Help planning it around an Icefields Parkway day"
+  ],
+  "excludes": [
+   "Transport to the Columbia Icefield, unless added to a Frost Peak tour"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Athabasca Glacier",
+    "text": "A guided small-group tour on the glacier."
+   },
+   {
+    "name": "Glacier Discovery Centre",
+    "text": "Where the tour starts and ends."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "The premium way onto the Athabasca Glacier",
+      "body": [
+       "Ice Odyssey is the operator's premium, small-group guided glacier tour, travelling in all-terrain vehicles on the Athabasca Glacier. It starts and ends at the Glacier Discovery Centre. Guests climb a ladder to get in and out of the vehicle, and children must be at least 6."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Guided small-group tour on the Athabasca Glacier",
+       "Help planning it around an Icefields Parkway day"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price excludes",
+      "body": [],
+      "items": [
+       "Transport to the Columbia Icefield, unless added to a Frost Peak tour"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Inclusions",
+    "sections": [
+     {
+      "heading": "What you'll see",
+      "body": [],
+      "items": [],
+      "steps": [],
+      "stops": [
+       {
+        "name": "Athabasca Glacier",
+        "text": "A guided small-group tour on the glacier."
+       },
+       {
+        "name": "Glacier Discovery Centre",
+        "text": "Where the tour starts and ends."
+       }
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Seasonal",
+    "sections": [
+     {
+      "heading": "Seasons and times",
+      "body": [
+       "The operator has closed Ice Odyssey for the rest of the 2026 season. Send a request and we'll confirm dates as soon as next season opens.",
+       "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How do I get tickets?",
+    "answer": "Send a request with your date and party size. We confirm availability and price, and can add the tickets to any Frost Peak tour on the same day."
+   },
+   {
+    "question": "What is the cancellation policy?",
+    "answer": "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+   }
+  ],
+  "crossSells": [],
+  "images": [
+   "/media/photos/columbia-icefield-ice-explorer-guide.jpg"
+  ],
+  "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ },
+ {
+  "slug": "maligne-lake-cruise-tickets",
+  "category": "TICKET",
+  "destination": "jasper-national-park",
+  "bokunId": null,
+  "bookingMode": "ENQUIRY",
+  "title": "Maligne Lake Cruise Tickets (Spirit Island)",
+  "metaTitle": "Maligne Lake Cruise Tickets | Spirit Island – Frost Peak",
+  "metaDescription": "Cruise across Maligne Lake to Spirit Island, one of the most photographed places in the Rockies, with free time near the island. Add it to your Jasper day.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Location",
+    "value": "Maligne Lake, Jasper National Park"
+   },
+   {
+    "label": "Duration",
+    "value": "About 1.5 hours"
+   },
+   {
+    "label": "Time we request",
+    "value": "9–10 AM, subject to availability"
+   },
+   {
+    "label": "Season",
+    "value": "Late May–early October"
+   }
+  ],
+  "priceFrom": null,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "Across Maligne Lake to Spirit Island",
+   "paragraphs": [
+    "The classic cruise crosses Maligne Lake to Spirit Island, the tiny tree-covered island below the peaks, with free time near the island for photos before the ride back."
+   ]
+  },
+  "includes": [
+   "Maligne Lake cruise to Spirit Island",
+   "Help choosing a sailing that fits your Jasper day"
+  ],
+  "excludes": [
+   "Transport to Maligne Lake, unless added to a Frost Peak tour",
+   "Food and drinks"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Spirit Island",
+    "text": "Free time near the island for photos."
+   },
+   {
+    "name": "Maligne Lake",
+    "text": "The cruise crosses the lake from the dock."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Across Maligne Lake to Spirit Island",
+      "body": [
+       "The classic cruise crosses Maligne Lake to Spirit Island, the tiny tree-covered island below the peaks, with free time near the island for photos before the ride back."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Maligne Lake cruise to Spirit Island",
+       "Help choosing a sailing that fits your Jasper day"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price excludes",
+      "body": [],
+      "items": [
+       "Transport to Maligne Lake, unless added to a Frost Peak tour",
+       "Food and drinks"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Inclusions",
+    "sections": [
+     {
+      "heading": "What you'll see",
+      "body": [],
+      "items": [],
+      "steps": [],
+      "stops": [
+       {
+        "name": "Spirit Island",
+        "text": "Free time near the island for photos."
+       },
+       {
+        "name": "Maligne Lake",
+        "text": "The cruise crosses the lake from the dock."
+       }
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "label": "Seasonal",
+    "sections": [
+     {
+      "heading": "Seasons and times",
+      "body": [
+       "Seasons, opening hours and departure times are set by the operator and change through the year. Tell us your date and we confirm availability and the best time slot around your plans.",
+       "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "question": "How do I get tickets?",
+    "answer": "Send a request with your date and party size. We confirm availability and price, and can add the tickets to any Frost Peak tour on the same day."
+   },
+   {
+    "question": "What is the cancellation policy?",
+    "answer": "Tickets follow the attraction operator's own cancellation rules, which we confirm with your request."
+   }
+  ],
+  "crossSells": [],
+  "images": [
+   "/media/photos/spirit-island.webp"
+  ],
+  "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ }
+]

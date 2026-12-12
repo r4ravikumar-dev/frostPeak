@@ -1,0 +1,60 @@
+# Node modules
+node_modules
+/.pnp
+.pnp.js
+
+# Next.js build (frontend)
+.next/
+# Deploy staging and rollback copies (.github/workflows/deploy-aws.yml)
+.next-build/
+.next-prev/
+dist-prev/
+.next-prod/
+out/
+
+# Backend build
+dist/
+build
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment files
+.env*.local
+.env
+
+# Prisma
+backend/prisma/*.db
+backend/prisma/*.db-journal
+prisma/*.db
+prisma/*.db-journal
+*.db
+*.db-journal
+
+# Local uploads
+backend/public/uploads
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Raw photo library (872 MB). Optimized copies live in backend/media (scripts/media/build-media.mjs).
+/Images/
+# Raw video clips (about 2 GB). Web encodes live in backend/media/videos.
+/Videos/
+/Videos 2/
+
+# Accessibility audit output (npm run a11y)
+frontend/a11y-report/
+
+# Sandbox temp copies left beside files written by native tools
+*.sb-*
+
+# Images uploaded in the SEO portal (served at /media/uploads/seo; kept on the server, never committed)
+backend/media/uploads/

@@ -1,0 +1,26 @@
+/*
+ * IBM Plex Sans is the site's one typeface (IBM Plex Mono for codes and booking references),
+ * self-hosted via Fontsource (bundled from node_modules, no Google requests).
+ * next/font can't be used here: the StyleX Babel config disables SWC, which next/font requires.
+ * Weights loaded: the ones the UI uses (light 300 to bold 700; extrabold falls back to 700).
+ */
+@import "@fontsource/ibm-plex-sans/300.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+/* Blog articles only (the magazine layout): IBM Plex Serif for text and headings, Caveat for pull quotes. */
+@import "@fontsource/ibm-plex-serif/400.css";
+@import "@fontsource/ibm-plex-serif/400-italic.css";
+@import "@fontsource/ibm-plex-serif/500.css";
+@import "@fontsource/caveat/400.css";
+
+:root {
+  --font-plex-sans: "IBM Plex Sans";
+  --font-plex-mono: "IBM Plex Mono";
+  --font-plex-serif: "IBM Plex Serif";
+  --font-caveat: "Caveat";
+}
