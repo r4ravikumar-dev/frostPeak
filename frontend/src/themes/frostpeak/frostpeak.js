@@ -80,8 +80,8 @@ export const frostpeakTheme = {
     "--duration-slow-min": "525ms",
     "--duration-slow": "700ms",
     "--duration-slow-max": "935ms",
-    "--font-family-body": "var(--font-plex-sans), \"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
-    "--font-family-heading": "var(--font-plex-serif), \"IBM Plex Serif\", Georgia, \"Times New Roman\", serif",
+    "--font-family-body": "var(--font-fs-sans), \"Jost Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "--font-family-heading": "var(--font-fs-serif), \"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
     "--font-family-code": "var(--font-plex-mono), \"IBM Plex Mono\", \"SF Mono\", Monaco, Consolas, monospace",
     "--color-syntax-keyword": "light-dark(#645a72, #b2a7c1)",
     "--color-syntax-string": "light-dark(#4e6357, #9bb19a)",
@@ -684,12 +684,12 @@ export const frostpeakTheme = {
         "ratio": 1.25
       },
       "body": {
-        "family": "var(--font-plex-sans)",
-        "fallbacks": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+        "family": "var(--font-fs-sans)",
+        "fallbacks": "\"Jost Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
       },
       "heading": {
-        "family": "var(--font-plex-serif)",
-        "fallbacks": "\"IBM Plex Serif\", Georgia, \"Times New Roman\", serif",
+        "family": "var(--font-fs-serif)",
+        "fallbacks": "\"Cormorant Garamond\", Georgia, \"Times New Roman\", serif",
         "weights": {
           "1": "light",
           "2": "light",

@@ -44,9 +44,9 @@ export function SignatureDays({
   if (days.length === 0) return null;
 
   return (
-    <section aria-labelledby="signature-heading" className="bg-obsidian-950 text-white">
+    <section aria-labelledby="signature-heading" className="bg-obsidian-950 text-obsidian-900">
       <div className="mx-auto max-w-7xl px-page py-16 sm:py-24">
-        <SectionHeading id="signature-heading" eyebrow={eyebrow} title={title} intro={intro} tone="dark" />
+        <SectionHeading id="signature-heading" eyebrow={eyebrow} title={title} intro={intro} />
         <ul className="mt-10 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5" data-stagger>
           {days.map(({ tour, theme }) => {
             const operation = tour.facts.find((f) => /operation/i.test(f.label))?.value;
@@ -61,16 +61,16 @@ export function SignatureDays({
                 <div className={CARD_PANEL}>
                   <h3 className={CARD_TITLE}>{tour.title}</h3>
 
-                  <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/70">
+                  <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-obsidian-900/70">
                     <div className="flex items-center gap-1">
                       <dt className="sr-only">Duration</dt>
-                      <Clock className="h-3 w-3 text-summit-300" aria-hidden="true" />
+                      <Clock className="h-3 w-3 text-summit-700" aria-hidden="true" />
                       <dd>{durationLabel(tour)}</dd>
                     </div>
                     {operation && (
                       <div className="flex items-center gap-1">
                         <dt className="sr-only">Season</dt>
-                        <CalendarDays className="h-3 w-3 text-summit-300" aria-hidden="true" />
+                        <CalendarDays className="h-3 w-3 text-summit-700" aria-hidden="true" />
                         <dd>{operation}</dd>
                       </div>
                     )}
@@ -78,48 +78,48 @@ export function SignatureDays({
 
                   {/* The full plan (stops, inclusions, add-ons, pickup) opens in place, so the card
                       stays compact without dropping any of it. */}
-                  <details className="group/plan mt-3 border-t border-white/[0.08] pt-2.5">
-                    <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-xs uppercase tracking-[0.16em] text-white/75 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 [&::-webkit-details-marker]:hidden">
+                  <details className="group/plan mt-3 border-t border-obsidian-900/[0.08] pt-2.5">
+                    <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-xs uppercase tracking-[0.16em] text-obsidian-900/75 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 [&::-webkit-details-marker]:hidden">
                       Stops, inclusions &amp; pickup
                       <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open/plan:rotate-180" aria-hidden="true" />
                     </summary>
-                    <h4 className="mt-2 text-xs uppercase tracking-[0.2em] text-white/50">Key stops</h4>
-                    <ul className="mt-2 space-y-1 text-sm text-white/85">
+                    <h4 className="mt-2 text-xs uppercase tracking-[0.2em] text-obsidian-900/70">Key stops</h4>
+                    <ul className="mt-2 space-y-1 text-sm text-obsidian-900/85">
                       {tour.highlights.slice(0, STOPS).map((h) => (
                         <li key={h} className="flex gap-2">
-                          <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-summit-300" aria-hidden="true" />
+                          <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-summit-700" aria-hidden="true" />
                           {h}
                         </li>
                       ))}
                     </ul>
 
-                    <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-white/50">Included</h4>
-                    <ul className="mt-2 space-y-1 text-sm text-white/70">
+                    <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-obsidian-900/70">Included</h4>
+                    <ul className="mt-2 space-y-1 text-sm text-obsidian-900/70">
                       {included.map((i) => (
                         <li key={i} className="flex gap-2">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-summit-300" aria-hidden="true" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-summit-700" aria-hidden="true" />
                           {i}
                         </li>
                       ))}
                     </ul>
                     {addOns.length > 0 && (
-                      <p className="mt-2 flex gap-2 text-sm text-white/55">
+                      <p className="mt-2 flex gap-2 text-sm text-obsidian-900/70">
                         <Ticket className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>Not included: {addOns.map((a) => a.replace(/\s*\(add-on\)/i, "")).join(", ")}</span>
                       </p>
                     )}
 
-                    <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-white/50">Pickup</h4>
-                    <p className="mt-1.5 text-sm text-white/70">
+                    <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-obsidian-900/70">Pickup</h4>
+                    <p className="mt-1.5 text-sm text-obsidian-900/70">
                       {pickup ? pickupLabel(pickup) : "Hotel pickup"} ·{" "}
-                      <Link href="/pickup-finder" className="text-summit-200 underline decoration-summit-200/40 underline-offset-4 hover:decoration-summit-200">
+                      <Link href="/pickup-finder" className="text-summit-700 underline decoration-summit-200/40 underline-offset-4 hover:decoration-summit-200">
                         find your pickup point
                       </Link>
                     </p>
                   </details>
 
-                  <div className="mt-3 flex items-end justify-between gap-3 border-t border-white/[0.08] pt-3">
-                    <PriceTag price={fromPrice(tour)} currency={tour.currency} unit={priceUnitLabel(tour)} size="sm" tone="dark" layout="inline" />
+                  <div className="mt-3 flex items-end justify-between gap-3 border-t border-obsidian-900/[0.08] pt-3">
+                    <PriceTag price={fromPrice(tour)} currency={tour.currency} unit={priceUnitLabel(tour)} size="sm" layout="inline" />
                     <Link
                       href={tourPagePath(tour.slug)}
                       className="golden-summit-btn inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs uppercase tracking-[0.12em]"

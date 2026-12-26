@@ -13,11 +13,11 @@ import { ArrowRight } from "lucide-react";
 
 /** The dark content panel under a card photo: square, hairline border, no top border. */
 export const CARD_PANEL =
-  "flex flex-1 flex-col border border-t-0 border-white/[0.14] bg-[#121315] px-5 pb-5 pt-5 text-white transition-colors duration-500 group-hover:border-summit-300/45 sm:px-6";
+  "flex flex-1 flex-col border border-t-0 border-obsidian-900/[0.14] bg-white px-5 pb-5 pt-5 text-obsidian-900 transition-colors duration-500 group-hover:border-summit-300/45 sm:px-6";
 /** Small uppercase line above a card title (location or category). */
-export const CARD_EYEBROW = "mb-2 flex min-w-0 items-center gap-1 text-[0.7rem] uppercase tracking-[0.18em] text-summit-200/80";
+export const CARD_EYEBROW = "mb-2 flex min-w-0 items-center gap-1 text-[0.7rem] uppercase tracking-[0.18em] text-summit-700/80";
 /** Card title: editorial serif display, two lines at most. */
-export const CARD_TITLE = "line-clamp-2 font-serif text-lg font-light leading-snug tracking-wide text-white";
+export const CARD_TITLE = "line-clamp-2 font-serif text-lg font-light leading-snug tracking-wide text-obsidian-900";
 /** Label over a card photo. */
 export const CARD_BADGE = "bg-[#0b0c0d]/80 px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.16em] text-[#f3eee7] backdrop-blur-md";
 
@@ -108,22 +108,22 @@ export function MediaCard({
       <span className={CARD_PANEL}>
         {eyebrow && (
           <span className={CARD_EYEBROW}>
-            {EyebrowIcon && <EyebrowIcon className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />}
+            {EyebrowIcon && <EyebrowIcon className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />}
             <span className="truncate">{eyebrow}</span>
           </span>
         )}
         <Title className={CARD_TITLE}>{title}</Title>
         {description && (
-          <span className={`mt-2 block text-sm font-light leading-relaxed text-white/75 ${clampDescription ? "line-clamp-3" : ""}`}>{description}</span>
+          <span className={`mt-2 block text-sm font-light leading-relaxed text-obsidian-900/75 ${clampDescription ? "line-clamp-3" : ""}`}>{description}</span>
         )}
-        {meta && <span className="mt-3 block text-xs text-white/70">{meta}</span>}
+        {meta && <span className="mt-3 block text-xs text-obsidian-900/70">{meta}</span>}
 
         {href && cta && (
           <span className="mt-auto block pt-4">
-            <span className="flex items-center justify-between gap-3 border-t border-white/[0.1] pt-3">
-              <span className="text-xs uppercase tracking-[0.16em] text-white/85">{cta}</span>
+            <span className="flex items-center justify-between gap-3 border-t border-obsidian-900/[0.1] pt-3">
+              <span className="text-xs uppercase tracking-[0.16em] text-obsidian-900/85">{cta}</span>
               <span
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-summit-200 ring-1 ring-white/25 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-summit-700 ring-1 ring-obsidian-900/25 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900"
                 aria-hidden="true"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -135,11 +135,11 @@ export function MediaCard({
     </>
   );
 
-  if (!href) return <article className="group flex h-full flex-col text-white">{body}</article>;
+  if (!href) return <article className="group flex h-full flex-col text-obsidian-900">{body}</article>;
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col text-white transition-transform duration-500 ease-out hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean-600"
+      className="group flex h-full flex-col text-obsidian-900 transition-transform duration-500 ease-out hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean-600"
     >
       {body}
     </Link>

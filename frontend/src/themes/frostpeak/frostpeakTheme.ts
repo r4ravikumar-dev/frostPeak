@@ -28,12 +28,12 @@ export const frostpeakTheme = defineTheme({
   typography: {
     scale: {base: 15, ratio: 1.25},
     body: {
-      family: 'var(--font-plex-sans)',
-      fallbacks: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      family: 'var(--font-fs-sans)',
+      fallbacks: '"Jost Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
     },
     heading: {
-      family: 'var(--font-plex-serif)',
-      fallbacks: '"IBM Plex Serif", Georgia, "Times New Roman", serif',
+      family: 'var(--font-fs-serif)',
+      fallbacks: '"Cormorant Garamond", Georgia, "Times New Roman", serif',
       weights: {1: 'light', 2: 'light', 3: 'regular', 4: 'regular'},
     },
     code: {

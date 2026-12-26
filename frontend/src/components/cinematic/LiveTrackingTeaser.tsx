@@ -14,17 +14,17 @@ const POINTS = [
 
 export function LiveTrackingTeaser() {
   return (
-    <section aria-labelledby="tracking-heading" className="overflow-hidden border-t border-white/10 bg-[#0b0c0d] py-20 text-white sm:py-28">
+    <section aria-labelledby="tracking-heading" className="overflow-hidden border-t border-obsidian-900/10 bg-white py-20 text-obsidian-900 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-page lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6" data-reveal>
-          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200">Live pickup tracking</p>
-          <h2 id="tracking-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-700">Live pickup tracking</p>
+          <h2 id="tracking-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
             Know exactly when your shuttle arrives
           </h2>
           <ul className="mt-8 space-y-4" data-stagger>
             {POINTS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-start gap-3 text-lg font-light text-slate-200">
-                <Icon className="mt-1 h-5 w-5 shrink-0 text-summit-400" aria-hidden="true" />
+              <li key={text} className="flex items-start gap-3 text-lg font-light text-obsidian-600">
+                <Icon className="mt-1 h-5 w-5 shrink-0 text-summit-700" aria-hidden="true" />
                 {text}
               </li>
             ))}
@@ -39,9 +39,9 @@ export function LiveTrackingTeaser() {
 
         {/* Replica of the tracking page's status card (decorative). */}
         <div className="lg:col-span-6" data-reveal="right" aria-hidden="true">
-          <div className="rounded-none border border-white/15 bg-alabaster p-3">
-            <div className="rounded-none bg-[#0b0c0d] p-6 sm:p-8">
-              <p className="flex items-center gap-2 text-sm text-white/70">
+          <div className="rounded-none border border-obsidian-900/15 bg-alabaster p-3">
+            <div className="rounded-none bg-white p-6 sm:p-8">
+              <p className="flex items-center gap-2 text-sm text-obsidian-900/70">
                 <span className="relative inline-flex h-2.5 w-2.5">
                   <span className="absolute inset-0 rounded-full bg-summit-300 opacity-60 motion-safe:animate-ping" />
                   <span className="relative h-2.5 w-2.5 rounded-full bg-summit-300" />
@@ -50,19 +50,19 @@ export function LiveTrackingTeaser() {
               </p>
               <div className="mt-4 flex items-end justify-between gap-6">
                 <div>
-                  <p className="font-serif text-2xl font-light text-white sm:text-3xl">Your shuttle is on the way</p>
-                  <p className="mt-1.5 text-base text-white/70">Heading to Fairmont Banff Springs</p>
+                  <p className="font-serif text-2xl font-light text-obsidian-900 sm:text-3xl">Your shuttle is on the way</p>
+                  <p className="mt-1.5 text-base text-obsidian-900/70">Heading to Fairmont Banff Springs</p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-sm text-white/70">Arrives in</p>
-                  <p className="text-4xl font-light tabular-nums text-white">8 min</p>
+                  <p className="text-sm text-obsidian-900/70">Arrives in</p>
+                  <p className="text-4xl font-light tabular-nums text-obsidian-900">8 min</p>
                 </div>
               </div>
               <ol className="mt-8 grid grid-cols-4 gap-2">
                 {STEPS.map((s, i) => (
                   <li key={s}>
-                    <span className={`block h-1 rounded-none ${i <= 1 ? "bg-summit-300" : "bg-white/15"}`} />
-                    <span className={`mt-2 block text-xs sm:text-sm ${i === 1 ? "text-white" : "text-white/60"}`}>{s}</span>
+                    <span className={`block h-1 rounded-none ${i <= 1 ? "bg-summit-300" : "bg-obsidian-900/[0.04]"}`} />
+                    <span className={`mt-2 block text-xs sm:text-sm ${i === 1 ? "text-obsidian-900" : "text-obsidian-900/70"}`}>{s}</span>
                   </li>
                 ))}
               </ol>

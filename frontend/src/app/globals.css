@@ -583,3 +583,14 @@ b {
     pointer-events: none;
   }
 }
+
+/* Four Seasons-style spaced serif wordmark (BrandMark.tsx) */
+.fs-wordmark {
+  font-family: var(--font-fs-serif), "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  line-height: 1;
+  white-space: nowrap;
+}

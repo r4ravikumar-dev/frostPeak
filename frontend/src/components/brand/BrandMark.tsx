@@ -1,20 +1,16 @@
 import Image from "next/image";
 
 /**
- * Frost Peak horse-and-rider emblem, cropped tight from the official vector master (backend/media/
- * brand/horse-emblem-vector-*.svg are the full lockup on a 2000px square: emblem, name and tagline).
- * emblem-*.svg keep only the horse-and-rider paths, so nothing of the lettering shows at small
- * sizes. The vector masters lack the far hind leg, so the last path restores it, traced from the
- * official raster (horse-emblem-gold.png): all four legs show. A logo is a brand asset, so it keeps
- * its own ink instead of theme tokens.
+ * Frost Peak mark: a snow-capped double peak with a snowflake (emblem-*.svg, 2026-12), the brand's
+ * own mark. A logo is a brand asset, so it keeps its own ink instead of theme tokens.
  *
- * `size` is the height; the emblem is 1.2× as wide as it is tall.
+ * `size` is the height; the mark is square.
  * variant:
- *   default / dark  ink (#1C1F23) for light surfaces
- *   white           for dark surfaces
- *   emblem / gold   Golden Summit
+ *   default / dark  charcoal (#1a1917) for light surfaces
+ *   white           for dark surfaces and photos
+ *   emblem / gold   champagne brass (#9a8254)
  */
-const EMBLEM_RATIO = 726 / 603;
+const EMBLEM_RATIO = 1;
 const EMBLEM_SRC = {
   default: "/media/brand/emblem-ink.svg",
   dark: "/media/brand/emblem-ink.svg",
@@ -37,59 +33,54 @@ export function BrandMark({ size = 36, variant = "default", alt = "Frost Peak" }
   );
 }
 
-/**
- * "FROST PEAK" wordmark, the lettering of the official lockup cut unchanged from the vector master
- * (wordmark-*.svg), so the header shows the brand's own letterforms instead of typeset text.
- * `size` is the cap height; the wordmark is 967:112.
- */
-const WORDMARK_RATIO = 967 / 112;
-
+/** "FROST PEAK" set in the serif display face, widely spaced capitals. `size` is the cap height. */
 export function BrandWordmark({ size = 14, variant = "ink", alt = "Frost Peak" }: { size?: number; variant?: "ink" | "white"; alt?: string }) {
   return (
-    <Image
-      src={`/media/brand/wordmark-${variant}.svg`}
-      alt={alt}
-      width={Math.round(size * WORDMARK_RATIO)}
-      height={size}
-      className="shrink-0 object-contain"
-      priority
-      unoptimized
-    />
+    <span
+      role="img"
+      aria-label={alt}
+      className={`fs-wordmark ${variant === "white" ? "text-white" : "text-obsidian-900"}`}
+      style={{ fontSize: Math.round(size * 1.4) }}
+    >
+      Frost Peak
+    </span>
   );
 }
 
 /**
- * Full lockup: mark, "FROST PEAK" wordmark and the "Explore the Canadian Rockies" tagline, as a vector
- * (lockup-*.svg, cropped from the official master) so it stays sharp on high-density screens.
- * `tagline={false}` drops the tagline (lockup-name-*.svg: the same paths, emblem and name only).
+ * Stacked lockup: the mark above "FROST PEAK" and an optional "Canadian Rockies" line.
+ * `height` is the mark's height; the name scales with it.
  */
-const LOCKUP_RATIO = 994 / 860;
-const NAME_LOCKUP_RATIO = 994 / 784;
-
 export function BrandLogo({
   height = 64,
   variant = "ink",
   alt = "Frost Peak, explore the Canadian Rockies",
-  priority = false,
   tagline = true,
 }: {
   height?: number;
   variant?: "ink" | "white";
   alt?: string;
-  /** Header use: load with the page instead of lazily. */
+  /** Kept for callers; the lockup has no image to preload. */
   priority?: boolean;
-  /** false: emblem and "FROST PEAK" only. */
+  /** false: mark and "FROST PEAK" only. */
   tagline?: boolean;
 }) {
+  const white = variant === "white";
   return (
-    <Image
-      src={`/media/brand/${tagline ? "lockup" : "lockup-name"}-${variant}.svg`}
-      alt={alt}
-      width={Math.round(height * (tagline ? LOCKUP_RATIO : NAME_LOCKUP_RATIO))}
-      height={height}
-      className="shrink-0 object-contain"
-      priority={priority}
-      unoptimized
-    />
+    <span role="img" aria-label={alt} className="inline-flex flex-col items-center">
+      <BrandMark size={Math.round(height * 0.55)} variant={white ? "white" : "dark"} alt="" />
+      <span aria-hidden="true" className={`fs-wordmark mt-2 ${white ? "text-white" : "text-obsidian-900"}`} style={{ fontSize: Math.round(height * 0.26) }}>
+        Frost Peak
+      </span>
+      {tagline && (
+        <span
+          aria-hidden="true"
+          className={`mt-1.5 uppercase ${white ? "text-white/70" : "text-obsidian-600"}`}
+          style={{ fontSize: Math.max(9, Math.round(height * 0.11)), letterSpacing: "0.3em" }}
+        >
+          Canadian Rockies
+        </span>
+      )}
+    </span>
   );
 }

@@ -181,27 +181,24 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_180px_rgba(0,0,0,0.4)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-start sm:justify-center px-page pb-20 sm:pb-12 pt-[calc(var(--vc-nav-open-h,100px)+0.75rem)] text-center" data-scroll-fade>
-        {/* 1 · Message */}
-        <p className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-summit-200 sm:tracking-[0.34em] motion-safe:animate-[fadeUp_700ms_ease-out]">
-          <span className="hidden h-px w-8 bg-summit-200/70 sm:block" aria-hidden="true" />
-          Explore more. We&rsquo;ll handle the details.
-          <span className="hidden h-px w-8 bg-summit-200/70 sm:block" aria-hidden="true" />
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-end px-page pb-10 pt-[calc(var(--vc-nav-open-h,100px)+2rem)] text-center sm:pb-12" data-scroll-fade>
+        {/* 1 · Message: the photo leads; one quiet line, a large light serif headline (hotel-style hero) */}
+        <p className="text-[11px] uppercase tracking-[0.34em] text-white/85 motion-safe:animate-[fadeUp_700ms_ease-out]">
+          Banff &middot; Lake Louise &middot; Jasper
         </p>
-        <h1 className="mt-3 sm:mt-5 max-w-6xl text-balance text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.45)] motion-safe:animate-[fadeUp_900ms_ease-out]">
-          <span className="block font-serif text-[clamp(2.25rem,6.8vw,4.75rem)] font-light leading-[1.02] tracking-[0.02em]">The Canadian Rockies.</span>
-          <span className="mx-auto mt-3 block h-px w-16 bg-gradient-to-r from-transparent via-summit-200 to-transparent sm:mt-5" aria-hidden="true" />
-          <span className="mt-3 block text-[clamp(0.875rem,1.9vw,1.25rem)] font-light uppercase leading-snug tracking-[0.26em] text-white/90 sm:mt-5">
-            Extraordinary Places. Exceptional Guides.
+        <h1 className="mt-4 max-w-5xl text-balance text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <span className="block font-serif text-[clamp(2.75rem,8vw,6.5rem)] font-light leading-[0.98] tracking-[0.01em]">The Canadian Rockies</span>
+          <span className="mt-4 block font-serif text-[clamp(1.125rem,2.2vw,1.625rem)] font-light italic leading-snug text-white/90">
+            Extraordinary places. Exceptional guides.
           </span>
         </h1>
-        <p className="mt-3 sm:mt-5 max-w-2xl text-pretty text-sm font-light leading-relaxed text-white/85 sm:text-base [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] motion-safe:animate-[fadeUp_1100ms_ease-out]">
+        <p className="sr-only">
           Discover Banff, Lake Louise, Moraine Lake and beyond with passionate local guides. Join a small-group tour, enjoy a
           private journey, or explore the lakes with our convenient shuttles.
         </p>
 
         {/* 2 · Booking panel: experience tabs on its top edge, the search below them */}
-        <div className="mt-5 w-full max-w-4xl rounded-none border border-white/20 bg-[#0b0c0d]/60 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:mt-8 motion-safe:animate-[fadeUp_1300ms_ease-out]">
+        <div className="mt-10 w-full max-w-5xl bg-white p-2 text-obsidian-900 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:mt-12 motion-safe:animate-[fadeUp_1300ms_ease-out]">
           <div
             onMouseEnter={() => setHovering(true)}
             onMouseLeave={() => setHovering(false)}
@@ -231,15 +228,15 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
                     onClick={() => go(i)}
                     onKeyDown={(e) => onTabKey(e, i)}
                     className={`relative shrink-0 whitespace-nowrap pb-3 pt-2 text-xs uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500 sm:text-sm ${
-                      on ? "text-white" : "text-white/60 hover:text-white"
+                      on ? "text-obsidian-900" : "text-obsidian-500 hover:text-obsidian-900"
                     }`}
                   >
                     {TAB_LABEL[s.id] ?? s.title}
                     {on && (
-                      <span className="absolute inset-x-0 bottom-0 h-px rounded-none bg-white/20" aria-hidden="true">
+                      <span className="absolute inset-x-0 bottom-0 h-px rounded-none bg-obsidian-900/15" aria-hidden="true">
                         <span
                           key={`${index}-${rotating}`}
-                          className={`block h-full rounded-none bg-summit-200 ${rotating ? "animate-[heroProgress_8000ms_linear_forwards]" : "w-full"}`}
+                          className={`block h-full rounded-none bg-obsidian-900 ${rotating ? "animate-[heroProgress_8000ms_linear_forwards]" : "w-full"}`}
                         />
                       </span>
                     )}
