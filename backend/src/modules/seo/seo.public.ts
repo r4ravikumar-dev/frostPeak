@@ -86,7 +86,7 @@ export async function publicGuide(slug: string, prefix: CmsPrefix = GUIDE_PREFIX
   return { ...content, body: cleanBody(content.body, redirects, webflowLocalMap(), content.label), schema, related: related.map((r) => ({ path: r.path, label: r.label })) };
 }
 
-const SITE_LINK = /\]\((?:https?:\/\/(?:www\.)?frostpeak\.com)?(\/[^)\s?#]*)([^)\s]*)((?:\s+"[^"]*")?)\)/gi;
+const SITE_LINK = /\]\((?:https?:\/\/(?:www\.)?frostpeak(?:tours)?\.com)?(\/[^)\s?#]*)([^)\s]*)((?:\s+"[^"]*")?)\)/gi;
 
 /**
  * What the page shows of a stored post body (the stored post is never changed):
