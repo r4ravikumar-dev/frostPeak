@@ -35,11 +35,11 @@ export function AuthShell({
           <BrandLogo variant="white" height={64} alt="Frost Peak" />
         </span>
         <div className="hidden lg:block">
-          <p className="text-3xl font-light leading-tight text-white">{panelTitle}</p>
+          <p className="font-serif text-3xl font-light leading-tight text-white">{panelTitle}</p>
           <ul className="mt-6 space-y-3">
             {perks.map((p) => (
               <li key={p} className="flex items-start gap-2.5 text-base text-white/85">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-summit-400" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-summit-300" aria-hidden="true" />
                 {p}
               </li>
             ))}
@@ -50,14 +50,14 @@ export function AuthShell({
       {/* Form */}
       <div className="flex items-center justify-center px-page py-12 sm:py-16">
         <div className="w-full max-w-md">
-          <h1 className="text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">{title}</h1>
+          <h1 className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">{title}</h1>
           <p className="mt-2 text-base text-slate-600">{intro}</p>
           <div className="mt-8">{children}</div>
-          <div className="mt-8 border-t border-obsidian-900/[0.08] pt-6 text-sm text-slate-600">{footer}</div>
+          <div className="mt-8 border-t border-obsidian-900/[0.12] pt-6 text-sm text-slate-600">{footer}</div>
           {guestLink && (
           <p className="mt-4 text-sm text-slate-600">
             Booked as a guest?{" "}
-            <Link href="/account/trips" className="text-ocean-700 underline underline-offset-2 hover:text-ocean-900">
+            <Link href="/account/trips" className="text-obsidian-900 underline underline-offset-4 hover:text-summit-700">
               Find your booking with its reference
             </Link>
             .
@@ -70,4 +70,4 @@ export function AuthShell({
 }
 
 export const AUTH_FIELD =
-  "h-12 w-full rounded-xl border border-obsidian-900/10 bg-white px-4 text-base text-obsidian-900 placeholder:text-slate-400 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/30";
+  "h-12 w-full rounded-none border border-obsidian-900/15 bg-white px-4 text-base text-obsidian-900 placeholder:text-slate-400 focus:border-obsidian-900 focus:outline-none focus:ring-1 focus:ring-obsidian-900";

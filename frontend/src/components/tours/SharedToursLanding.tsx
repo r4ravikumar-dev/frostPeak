@@ -106,8 +106,8 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
             </ol>
           </nav>
 
-          <p className="mb-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full bg-white/15 px-3.5 py-1.5 text-xs text-white ring-1 ring-white/20 backdrop-blur-md sm:text-sm motion-safe:animate-[fadeUp_700ms_ease-out]">
-            <span className="flex items-center gap-0.5 text-summit-400" aria-label="Five stars">
+          <p className="mb-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-none border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs text-white backdrop-blur-md sm:text-sm motion-safe:animate-[fadeUp_700ms_ease-out]">
+            <span className="flex items-center gap-0.5 text-summit-300" aria-label="Five stars">
               {Array.from({ length: 5 }, (_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
               ))}
@@ -115,16 +115,16 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
             {SHARED_HERO.reviews}
           </p>
 
-          <h1 className="mx-auto max-w-4xl text-balance text-[clamp(2.25rem,9vw,2.75rem)] font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="mx-auto max-w-4xl text-balance font-serif text-[clamp(2.25rem,9vw,2.75rem)] font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
             {SHARED_HERO.title}
           </h1>
-          <p className="mt-4 text-sm uppercase tracking-[0.3em] text-summit-300 sm:text-base motion-safe:animate-[fadeUp_1000ms_ease-out]">
+          <p className="mt-4 text-xs uppercase tracking-[0.3em] text-summit-200 sm:text-sm motion-safe:animate-[fadeUp_1000ms_ease-out]">
             {SHARED_HERO.kicker}
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-base font-light leading-relaxed text-slate-100 sm:text-lg motion-safe:animate-[fadeUp_1100ms_ease-out]">
             {SHARED_HERO.lede}
           </p>
-          <Link href="#tours" className="golden-summit-btn mt-7 inline-flex h-12 items-center gap-2 rounded-full px-7 text-base motion-safe:animate-[fadeUp_1300ms_ease-out]">
+          <Link href="#tours" className="golden-summit-btn mt-7 inline-flex h-12 items-center gap-2 rounded-none px-7 motion-safe:animate-[fadeUp_1300ms_ease-out]">
             {SHARED_HERO.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -139,8 +139,8 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
             {SHARED_HERO.chips.map((chip, i) => {
               const Icon = CHIP_ICONS[i] ?? Check;
               return (
-                <li key={chip} className="flex shrink-0 snap-start items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-4 ring-1 ring-white/15 lg:rounded-none lg:bg-transparent lg:p-0 lg:ring-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-summit-500/20 text-summit-400">
+                <li key={chip} className="flex shrink-0 snap-start items-center gap-3 rounded-none border border-white/15 bg-white/[0.06] py-2 pl-2 pr-4 lg:border-0 lg:bg-transparent lg:p-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-white/15 bg-white/[0.06] text-summit-200">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="text-sm leading-snug text-white lg:text-base">{chip}</span>
@@ -152,15 +152,15 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* One day or two: intro and stats */}
-      <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/[0.06] bg-white">
+      <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/10 bg-alabaster">
         <div className="mx-auto grid max-w-7xl gap-8 px-page py-12 sm:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div data-reveal>
-            <h2 id="intro-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="intro-heading" className="text-balance font-serif text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
               {SHARED_INTRO.title}
             </h2>
             <p className="mt-4 text-lg font-light leading-relaxed text-slate-700">{SHARED_INTRO.body}</p>
             <p className="mt-3 flex gap-2 text-sm text-slate-600">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-ocean-600" aria-hidden="true" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-obsidian-700" aria-hidden="true" />
               {SHARED_INTRO.note}
             </p>
           </div>
@@ -168,7 +168,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
             {SHARED_INTRO.stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse items-center justify-end text-center">
                 <dt className="mt-1 text-sm text-slate-600">{s.label}</dt>
-                <dd className="text-3xl font-light tabular-nums text-obsidian-900">{s.value}</dd>
+                <dd className="font-serif text-3xl font-light tabular-nums text-obsidian-900">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -176,7 +176,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Three ways to explore */}
-      <section id="tours" aria-labelledby="tours-heading" className="scroll-mt-24 bg-obsidian-950 text-white">
+      <section id="tours" aria-labelledby="tours-heading" className="scroll-mt-24 bg-[#0b0c0d] text-white">
         <div className="mx-auto max-w-7xl px-page py-16 sm:py-24">
           <SectionHeading
             id="tours-heading"
@@ -200,16 +200,16 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Benefits that apply to all three */}
-      <section aria-label="Why travel with us" className="border-b border-obsidian-900/[0.06] bg-white">
+      <section aria-label="Why travel with us" className="border-b border-obsidian-900/10 bg-alabaster-200">
         <ul className="mx-auto grid max-w-7xl gap-8 px-page py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-4" data-stagger>
           {SHARED_BENEFITS.map((b, i) => {
             const Icon = BENEFIT_ICONS[i] ?? Check;
             return (
               <li key={b.title} className="flex flex-col items-center text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-summit-200 text-obsidian-900">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-obsidian-900/15 bg-white text-obsidian-900">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-lg text-obsidian-900">{b.title}</h3>
+                <h3 className="mt-4 font-serif text-lg text-obsidian-900">{b.title}</h3>
                 <p className="mt-2 max-w-xs text-base leading-relaxed text-slate-600">{b.body}</p>
               </li>
             );
@@ -218,7 +218,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Live reviews, then the owner-approved Tripadvisor reviews, shared tours first (owner, 2026-11-18). */}
-      <section aria-labelledby="reviews-heading" className="overflow-hidden py-16 sm:py-20">
+      <section aria-labelledby="reviews-heading" className="overflow-hidden bg-alabaster py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-page">
           <SectionHeading id="reviews-heading" eyebrow="Guest reviews" title="What guests say" />
           <ReviewSlider reviews={[...reviews, ...approvedReviewsFor("shared")]} />
@@ -226,17 +226,17 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Before you book */}
-      <section aria-labelledby="faq-heading" className="border-t border-obsidian-900/[0.06] bg-white py-16 sm:py-20">
+      <section aria-labelledby="faq-heading" className="border-t border-obsidian-900/10 bg-alabaster-50 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
           <div data-reveal className="lg:sticky lg:top-[calc(var(--vc-header-h,80px)+32px)] lg:self-start">
-            <p className="mb-3 text-sm uppercase tracking-[0.22em] text-ocean-600">Good to know</p>
-            <h2 id="faq-heading" className="text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Good to know</p>
+            <h2 id="faq-heading" className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
               Before You Book
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-600">
               Find answers about our small-group tours, pickup arrangements and two-day package. Need help choosing? Contact our team.
             </p>
-            <Link href="/contact-us" className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-obsidian-900/10 px-5 text-sm text-obsidian-900 hover:bg-obsidian-50">
+            <Link href="/contact-us" className="mt-5 inline-flex h-11 items-center gap-2 rounded-none border border-obsidian-900/20 bg-white px-5 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-alabaster">
               Contact Us <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -245,7 +245,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Other ways to explore */}
-      <section aria-labelledby="others-heading" className="py-16 sm:py-24">
+      <section aria-labelledby="others-heading" className="bg-alabaster py-16 sm:py-24 border-t border-obsidian-900/10">
         {/* Full width (owner, 2026-11-11): the cards fill the row, one column per card. */}
         <div className="mx-auto max-w-[110rem] px-page">
           <SectionHeading id="others-heading" eyebrow="Keep exploring" title="Other Ways to Explore" />
@@ -269,18 +269,18 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Closing call to action */}
-      <section aria-labelledby="closing-heading" className="bg-obsidian-950 text-white">
+      <section aria-labelledby="closing-heading" className="bg-[#0b0c0d] text-white">
         <div className="mx-auto flex max-w-4xl flex-col items-center px-page py-16 text-center sm:py-24" data-reveal>
-          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-summit-300">{SHARED_CLOSING.eyebrow}</p>
-          <h2 id="closing-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200">{SHARED_CLOSING.eyebrow}</p>
+          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-5xl">
             {SHARED_CLOSING.title}
           </h2>
           <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-white/80">{SHARED_CLOSING.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="#tours" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-full px-7 text-base">
+            <Link href="#tours" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
               Choose Your Tour <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/contact-us" className="inline-flex h-12 items-center gap-2 rounded-full px-7 text-base text-white ring-1 ring-white/30 hover:bg-white/10">
+            <Link href="/contact-us" className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 px-7 text-xs uppercase tracking-[0.16em] text-white hover:bg-white/10">
               Help Me Choose <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -357,7 +357,7 @@ export function PackagePrice({ price, separate, size = "sm" }: { price: number; 
 
 function CardButton({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="golden-summit-btn mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm uppercase tracking-[0.12em]">
+    <Link href={href} className="golden-summit-btn mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-none px-5">
       {label}
       <ArrowRight className="h-4 w-4" aria-hidden="true" />
     </Link>
@@ -429,16 +429,16 @@ function DayCard({ tour, price, award = false }: { tour: DayTour; price: number;
       </div>
       <div className={CARD_PANEL}>
         <p className={CARD_EYEBROW}>{tour.label}</p>
-        <h3 className="text-lg font-normal uppercase leading-snug tracking-[0.14em] text-white">{DAY_TOUR_NAMES[tour.slug] ?? tour.title}</h3>
-        <p className="mt-1 text-xs text-summit-300 tracking-wide font-light">{tour.highlight}</p>
+        <h3 className="font-serif text-lg font-normal leading-snug tracking-wide text-white">{DAY_TOUR_NAMES[tour.slug] ?? tour.title}</h3>
+        <p className="mt-1 text-xs text-summit-200 tracking-wide font-light">{tour.highlight}</p>
         <p className="mt-2 text-sm leading-relaxed text-white/75">{tour.description}</p>
         <Facts duration={tour.duration} />
         <p className="mt-2 flex gap-1.5 text-sm text-summit-200">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {tour.keyNote}
         </p>
-        <div className="mt-auto border-t border-white/[0.08] pt-4">
-          <div className="mb-3 space-y-1 rounded-lg bg-white/[0.04] p-2.5 text-xs">
+        <div className="mt-auto border-t border-white/[0.1] pt-4">
+          <div className="mb-3 space-y-1 rounded-none border border-white/10 bg-white/[0.04] p-2.5 text-xs">
             <div className="flex items-center justify-between text-white/80">
               <span className="text-white/55">Summer Price ({seasonLabels(tour.slug, { short: true, sep: "–" }).summer}):</span>
               <span className="font-medium text-summit-200">CAD ${tour.slug === "shared-tours-icefields-jasper" ? 320 : 220}/guest</span>
@@ -465,20 +465,20 @@ function PackageCard({ price, separate }: { price: number; separate: number }) {
             <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 46vw, 200px" className="object-cover" />
           </div>
         ))}
-        <span className="absolute left-3 top-3 bg-summit-200 px-2.5 py-1 text-[0.7rem] uppercase tracking-[0.12em] text-obsidian-900">{TWO_DAY_PACKAGE.saving}</span>
+        <span className="absolute left-3 top-3 bg-alabaster px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.14em] text-obsidian-900">{TWO_DAY_PACKAGE.saving}</span>
       </div>
       <div className={CARD_PANEL}>
         <p className={CARD_EYEBROW}>{TWO_DAY_PACKAGE.label}</p>
-        <h3 className="text-lg font-normal uppercase leading-snug tracking-[0.14em] text-white">{PACKAGE_NAMES[TWO_DAY_PACKAGE.slug]}</h3>
-        <p className="mt-1 text-xs text-summit-300 tracking-wide font-light">{TWO_DAY_PACKAGE.highlight}</p>
+        <h3 className="font-serif text-lg font-normal leading-snug tracking-wide text-white">{PACKAGE_NAMES[TWO_DAY_PACKAGE.slug]}</h3>
+        <p className="mt-1 text-xs text-summit-200 tracking-wide font-light">{TWO_DAY_PACKAGE.highlight}</p>
         <p className="mt-2 text-sm leading-relaxed text-white/75">{TWO_DAY_PACKAGE.description}</p>
         <Facts duration={TWO_DAY_PACKAGE.duration} />
         <p className="mt-2 flex gap-1.5 text-sm text-summit-200">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {TWO_DAY_PACKAGE.keyNote}
         </p>
-        <div className="mt-auto border-t border-white/[0.08] pt-4">
-          <div className="mb-3 space-y-1 rounded-lg bg-white/[0.04] p-2.5 text-xs">
+        <div className="mt-auto border-t border-white/[0.1] pt-4">
+          <div className="mb-3 space-y-1 rounded-none border border-white/10 bg-white/[0.04] p-2.5 text-xs">
             <div className="flex items-center justify-between text-white/80">
               <span className="text-white/55">Summer Price ({ICEFIELD_SEASONS.summer}):</span>
               <span className="font-medium text-summit-200">CAD $486/guest</span>

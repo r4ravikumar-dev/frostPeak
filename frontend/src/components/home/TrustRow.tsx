@@ -56,7 +56,7 @@ const SHUTTLE_PROPS = [
 export function TrustRow({ variant = "tours" }: { variant?: "tours" | "shuttles" } = {}) {
   const items = variant === "shuttles" ? SHUTTLE_PROPS : PROPS;
   return (
-    <section aria-label="Why book with Frost Peak" className="border-b border-obsidian-900/[0.06] bg-white">
+    <section aria-label="Why book with Frost Peak" className="border-b border-obsidian-900/10 bg-alabaster">
       <ul
         className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-page py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:py-10"
         data-stagger
@@ -64,13 +64,13 @@ export function TrustRow({ variant = "tours" }: { variant?: "tours" | "shuttles"
         {items.map(({ icon: Icon, title, body }, i) => (
           <li
             key={title}
-            className={`flex items-start gap-4 ${i > 0 ? "lg:border-l lg:border-obsidian-900/[0.08] lg:pl-8" : ""} ${i < items.length - 1 ? "lg:pr-6" : ""}`}
+            className={`flex items-start gap-4 ${i > 0 ? "lg:border-l lg:border-obsidian-900/10 lg:pl-8" : ""} ${i < items.length - 1 ? "lg:pr-6" : ""}`}
           >
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ocean-50 text-ocean-700">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-obsidian-900/15 bg-white/70 text-obsidian-900">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className="block text-base leading-snug text-obsidian-900">{title}</span>
+              <span className="block font-serif text-base leading-snug text-obsidian-900">{title}</span>
               <span className="mt-1 block text-sm leading-snug text-slate-600">{body}</span>
             </span>
           </li>

@@ -21,11 +21,11 @@ const RELATED = [
 
 export function LegalDocument({ title, intro, updated, sections, current }: { title: string; intro?: string; updated?: string; sections: LegalSection[]; current: string }) {
   return (
-    <div className="bg-obsidian-50 text-obsidian-900">
-      <section aria-label="Introduction" className="border-b border-obsidian-900/[0.06] bg-white">
+    <div className="bg-alabaster text-obsidian-900">
+      <section aria-label="Introduction" className="border-b border-obsidian-900/10 bg-alabaster-50">
         <div className="mx-auto max-w-5xl px-page pb-10 pt-10 text-center sm:pt-14">
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-600">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-600">
               <li>
                 <Link href="/" className="hover:text-obsidian-900 hover:underline">
                   Home
@@ -39,8 +39,8 @@ export function LegalDocument({ title, intro, updated, sections, current }: { ti
               </li>
             </ol>
           </nav>
-          <h1 className="text-4xl font-light tracking-tight text-obsidian-900 sm:text-5xl">{title}</h1>
-          {updated && <p className="mt-3 text-sm text-slate-600">Last updated: {updated}</p>}
+          <h1 className="font-serif text-4xl font-light tracking-tight text-obsidian-900 sm:text-5xl">{title}</h1>
+          {updated && <p className="mt-3 text-xs uppercase tracking-[0.18em] text-slate-600">Last updated: {updated}</p>}
           {intro && <p className="mx-auto mt-4 max-w-3xl text-lg font-light leading-relaxed text-slate-700">{intro}</p>}
         </div>
       </section>
@@ -64,7 +64,7 @@ export function LegalDocument({ title, intro, updated, sections, current }: { ti
         <article className="space-y-10">
           {sections.map((s) => (
             <section key={s.title} id={slug(s.title)} aria-labelledby={`${slug(s.title)}-h`} className="scroll-mt-28">
-              <h2 id={`${slug(s.title)}-h`} className="text-2xl font-light text-obsidian-900">
+              <h2 id={`${slug(s.title)}-h`} className="font-serif text-2xl font-light text-obsidian-900">
                 {s.title}
               </h2>
               <div className="mt-3 space-y-3 text-base leading-relaxed text-slate-700">

@@ -25,8 +25,8 @@ const config: Config = {
           900: "#0c1f21",
           800: "#14363a",
           700: "#1e5258",
-          600: "#257780", // Ocean Teal for text and controls on light surfaces (5.2:1 on white, AA)
-          500: "#3a9ca6", // Primary Ocean Teal (3.2:1 on white: icons, large shapes, dark surfaces)
+          600: "#2c4c4f", // Deep alpine slate-teal for AA text and controls on light/alabaster surfaces
+          500: "#3f6366", // Muted alpine slate-teal for icons and secondary architectural surfaces
           400: "#5ab0ba",
           300: "#84c7ce",
           200: "#b5e1e6",
@@ -34,19 +34,30 @@ const config: Config = {
           50: "#f0f9fa",
         },
         summit: {
-          700: "#c29600",
-          600: "#daa500",
-          500: "#f5bf03", // Primary Golden Summit
-          400: "#fad23d",
-          300: "#ffe085", // Golden Tint
-          200: "#ffecb3",
-          100: "#fff7db",
+          700: "#6f5b34",
+          600: "#856e40",
+          500: "#9a8254", // Muted champagne brass (Four Seasons x Aman architectural accent)
+          400: "#b89f6f",
+          300: "#d1be96", // Warm champagne tint
+          200: "#e6dcc4",
+          100: "#f5f0e5",
+        },
+        alabaster: {
+          50: "#faf8f4",
+          DEFAULT: "#f3eee7",
+          100: "#ece6dc",
+          200: "#e6e2db",
+        },
+        stone: {
+          DEFAULT: "#e6e2db",
+          soft: "#ebe7df",
+          border: "#dad9d7",
         },
         // Warm paper background of the blog's magazine article layout.
-        paper: { DEFAULT: "#f5f0e6" },
+        paper: { DEFAULT: "#f3eee7" },
         obsidian: {
-          950: "#0e1012",
-          900: "#1c1f23", // Obsidian Black
+          950: "#0b0c0d",
+          900: "#1a1917", // Warm deep charcoal ink (Four Seasons x Aman)
           800: "#2d3238",
           700: "#40464f",
           600: "#5a626d",
@@ -54,8 +65,8 @@ const config: Config = {
           400: "#949eac",
           300: "#bac2cc",
           200: "#dce0e5",
-          100: "#f0f2f5",
-          50: "#f9f9f7",  // Frost White
+          100: "#ebe7e0",
+          50: "#f3eee7",  // Warm Alabaster
         },
         // Legacy palette names from the original build, now pointing at the Frost Peak brand
         // colours (live site: Ocean Teal, Golden Summit) so older pages render on-brand.
@@ -115,9 +126,9 @@ const config: Config = {
         // IBM Plex Sans everywhere: the "serif", "display" and "editorial" styles used by the
         // cinematic sections render in IBM Plex Sans too, so the site has one typeface.
         sans: ["var(--font-plex-sans)", "IBM Plex Sans", "system-ui", "sans-serif"],
-        serif: ["var(--font-plex-sans)", "IBM Plex Sans", "system-ui", "sans-serif"],
-        display: ["var(--font-plex-sans)", "IBM Plex Sans", "system-ui", "sans-serif"],
-        editorial: ["var(--font-plex-sans)", "IBM Plex Sans", "system-ui", "sans-serif"],
+        serif: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
+        display: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
+        editorial: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
         // Blog articles' magazine layout only (frontend/src/app/blog-post): serif text and a hand-written pull quote.
         magazine: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
         script: ["var(--font-caveat)", "Caveat", "cursive"],

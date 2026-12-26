@@ -111,8 +111,8 @@ export function PrivateToursLanding({
             </ol>
           </nav>
 
-          <p className="mb-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full bg-white/15 px-4 py-1.5 text-xs text-white ring-1 ring-white/20 backdrop-blur-md sm:text-sm motion-safe:animate-[fadeUp_700ms_ease-out]">
-            <span className="flex items-center gap-0.5 text-summit-400" aria-label="Five stars">
+          <p className="mb-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-none border border-white/20 bg-white/10 px-4 py-1.5 text-xs text-white backdrop-blur-md sm:text-sm motion-safe:animate-[fadeUp_700ms_ease-out]">
+            <span className="flex items-center gap-0.5 text-summit-300" aria-label="Five stars">
               {Array.from({ length: 5 }, (_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
               ))}
@@ -120,10 +120,10 @@ export function PrivateToursLanding({
             {PRIVATE_HERO.reviews}
           </p>
 
-          <h1 className="mx-auto max-w-4xl text-balance text-[clamp(2.25rem,8vw,4.5rem)] font-light leading-[1.05] tracking-tight text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="mx-auto max-w-4xl text-balance font-serif text-[clamp(2.25rem,8vw,4.5rem)] font-light leading-[1.05] tracking-tight text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
             {PRIVATE_HERO.title}
           </h1>
-          <p className="mt-4 text-sm uppercase tracking-[0.3em] text-summit-300 sm:text-base motion-safe:animate-[fadeUp_1000ms_ease-out]">
+          <p className="mt-4 text-xs uppercase tracking-[0.3em] text-summit-200 sm:text-sm motion-safe:animate-[fadeUp_1000ms_ease-out]">
             {PRIVATE_HERO.kicker}
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-base font-light leading-relaxed text-slate-100 sm:text-lg motion-safe:animate-[fadeUp_1100ms_ease-out]">
@@ -132,7 +132,7 @@ export function PrivateToursLanding({
 
           <Link
             href="#private-tours"
-            className="golden-summit-btn mt-8 inline-flex h-12 items-center gap-2 rounded-full px-8 text-base shadow-lg transition-transform hover:scale-[1.02] motion-safe:animate-[fadeUp_1300ms_ease-out]"
+            className="golden-summit-btn mt-8 inline-flex h-12 items-center gap-2 rounded-none px-8 motion-safe:animate-[fadeUp_1300ms_ease-out]"
           >
             {PRIVATE_HERO.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -155,9 +155,9 @@ export function PrivateToursLanding({
               return (
                 <li
                   key={chip}
-                  className="flex shrink-0 snap-start items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-4 ring-1 ring-white/15 lg:rounded-none lg:bg-transparent lg:p-0 lg:ring-0"
+                  className="flex shrink-0 snap-start items-center gap-3 rounded-none border border-white/15 bg-white/[0.06] py-2 pl-2 pr-4 lg:border-0 lg:bg-transparent lg:p-0"
                 >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-summit-500/20 text-summit-400">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-white/15 bg-white/[0.06] text-summit-200">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="text-sm font-medium leading-snug text-white lg:text-base">{chip}</span>
@@ -169,17 +169,17 @@ export function PrivateToursLanding({
       </section>
 
       {/* 2 · Intro: A Journey That Fits & Statistics Strip */}
-      <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/[0.06] bg-white">
+      <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/10 bg-alabaster">
         <div className="mx-auto grid max-w-7xl gap-8 px-page py-12 sm:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div data-reveal>
-            <p className="mb-2 text-xs uppercase tracking-[0.22em] text-ocean-600 font-medium">Tailored exploration</p>
-            <h2 id="intro-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
+            <p className="mb-2 text-xs uppercase tracking-[0.26em] text-obsidian-700 font-medium">Tailored exploration</p>
+            <h2 id="intro-heading" className="text-balance font-serif text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
               {PRIVATE_INTRO.title}
             </h2>
             <p className="mt-4 text-lg font-light leading-relaxed text-slate-700">{PRIVATE_INTRO.body1}</p>
             <p className="mt-3 text-base font-light leading-relaxed text-slate-600">{PRIVATE_INTRO.body2}</p>
-            <p className="mt-4 flex items-start gap-2 text-xs text-slate-500 bg-obsidian-50 p-3 rounded-xl border border-obsidian-900/[0.05]">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-ocean-600" aria-hidden="true" />
+            <p className="mt-4 flex items-start gap-2 rounded-none border border-obsidian-900/12 bg-white p-3 text-xs text-slate-600">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-obsidian-700" aria-hidden="true" />
               <span>{PRIVATE_INTRO.optionalNotice}</span>
             </p>
           </div>
@@ -188,10 +188,10 @@ export function PrivateToursLanding({
             {PRIVATE_INTRO.stats.map((s) => (
               <div
                 key={s.label}
-                className="flex flex-col-reverse items-center justify-end text-center p-4 rounded-2xl bg-obsidian-50/80 border border-obsidian-900/[0.04] w-full"
+                className="flex flex-col-reverse items-center justify-end text-center p-4 rounded-none bg-white border border-obsidian-900/12 w-full"
               >
                 <dt className="mt-2 text-xs sm:text-sm text-slate-600 font-light">{s.label}</dt>
-                <dd className="text-3xl sm:text-4xl font-light tabular-nums text-obsidian-900 tracking-tight">{s.value}</dd>
+                <dd className="font-serif text-3xl sm:text-4xl font-light tabular-nums text-obsidian-900 tracking-tight">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -199,7 +199,7 @@ export function PrivateToursLanding({
       </section>
 
       {/* 3 · The 6 Private Options Grid */}
-      <section id="private-tours" aria-labelledby="options-heading" className="scroll-mt-24 bg-obsidian-950 text-white py-16 sm:py-24">
+      <section id="private-tours" aria-labelledby="options-heading" className="scroll-mt-24 bg-[#0b0c0d] text-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-page">
           <SectionHeading
             id="options-heading"
@@ -223,15 +223,15 @@ export function PrivateToursLanding({
       </section>
 
       {/* 4 · Four Benefits */}
-      <section aria-label="Why choose a private tour" className="border-b border-obsidian-900/[0.06] bg-white">
+      <section aria-label="Why choose a private tour" className="border-b border-obsidian-900/10 bg-alabaster-200">
         <div className="mx-auto max-w-7xl px-page py-16 sm:py-20">
           <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
             {PRIVATE_BENEFITS.map((b) => (
               <li key={b.title} className="flex flex-col items-center text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-summit-200/80 text-obsidian-900 shadow-sm">
-                  <Shield className="h-6 w-6 text-[#78570f]" aria-hidden="true" />
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-obsidian-900/15 bg-white text-obsidian-900">
+                  <Shield className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-lg font-medium text-obsidian-900">{b.title}</h3>
+                <h3 className="mt-4 font-serif text-lg font-normal text-obsidian-900">{b.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{b.body}</p>
               </li>
             ))}
@@ -241,7 +241,7 @@ export function PrivateToursLanding({
 
       {/* 5 · Reviews */}
       {privateReviews.length > 0 && (
-        <section aria-labelledby="reviews-heading" className="overflow-hidden py-16 sm:py-20 bg-obsidian-50">
+        <section aria-labelledby="reviews-heading" className="overflow-hidden py-16 sm:py-20 bg-alabaster">
           <div className="mx-auto max-w-7xl px-page">
             <SectionHeading
               id="reviews-heading"
@@ -255,11 +255,11 @@ export function PrivateToursLanding({
       )}
 
       {/* 6 · FAQ Section */}
-      <section aria-labelledby="faq-heading" className="border-t border-obsidian-900/[0.06] bg-white py-16 sm:py-24">
+      <section aria-labelledby="faq-heading" className="border-t border-obsidian-900/10 bg-alabaster-50 py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
           <div data-reveal className="lg:sticky lg:top-[calc(var(--vc-header-h,80px)+32px)] lg:self-start">
-            <p className="mb-3 text-xs uppercase tracking-[0.22em] text-ocean-600 font-semibold">GOOD TO KNOW</p>
-            <h2 id="faq-heading" className="text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700 font-medium">GOOD TO KNOW</p>
+            <h2 id="faq-heading" className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
               Your Questions, Answered
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-600">
@@ -267,7 +267,7 @@ export function PrivateToursLanding({
             </p>
             <Link
               href="/contact-us"
-              className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-obsidian-900/15 px-6 text-sm font-medium text-obsidian-900 transition-colors hover:bg-obsidian-50"
+              className="mt-6 inline-flex h-11 items-center gap-2 rounded-none border border-obsidian-900/20 bg-white px-6 text-xs uppercase tracking-[0.14em] font-medium text-obsidian-900 transition-colors hover:bg-alabaster"
             >
               Contact Our Team <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -277,7 +277,7 @@ export function PrivateToursLanding({
       </section>
 
       {/* 7 · Other Ways to Explore */}
-      <section aria-labelledby="others-heading" className="py-16 sm:py-24 bg-obsidian-50 border-t border-obsidian-900/[0.06]">
+      <section aria-labelledby="others-heading" className="py-16 sm:py-24 bg-alabaster border-t border-obsidian-900/10">
         {/* Full width (owner, 2026-11-11): the cards fill the row, one column per card (it had 3 cards in 4 columns). */}
         <div className="mx-auto max-w-[110rem] px-page">
           <SectionHeading id="others-heading" eyebrow="KEEP EXPLORING" title="Other Ways to Explore" />
@@ -300,12 +300,12 @@ export function PrivateToursLanding({
       </section>
 
       {/* 8 · Closing Call to Action */}
-      <section aria-labelledby="closing-heading" className="bg-obsidian-950 text-white">
+      <section aria-labelledby="closing-heading" className="bg-[#0b0c0d] text-white">
         <div className="mx-auto flex max-w-4xl flex-col items-center px-page py-16 text-center sm:py-24" data-reveal>
-          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-summit-300 font-medium">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200 font-medium">
             {PRIVATE_CLOSING.eyebrow}
           </p>
-          <h2 id="closing-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl">
+          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-5xl">
             {PRIVATE_CLOSING.title}
           </h2>
           <p className="mt-5 max-w-2xl text-base sm:text-lg font-light leading-relaxed text-white/80">
@@ -314,13 +314,13 @@ export function PrivateToursLanding({
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href={PRIVATE_CLOSING.buttons[0].href}
-              className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-full px-8 text-base shadow-lg"
+              className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-8"
             >
               {PRIVATE_CLOSING.buttons[0].label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href={PRIVATE_CLOSING.buttons[1].href}
-              className="inline-flex h-12 items-center gap-2 rounded-full px-8 text-base text-white ring-1 ring-white/30 transition-colors hover:bg-white/10"
+              className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 px-8 text-xs uppercase tracking-[0.16em] text-white transition-colors hover:bg-white/10"
             >
               {PRIVATE_CLOSING.buttons[1].label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

@@ -35,7 +35,7 @@ export function FaqBrowser({ items, topics, compact = false }: { items: FaqItem[
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search: pickup, cancellation, Moraine Lake…"
-            className="h-14 w-full rounded-full border border-obsidian-900/10 bg-white pl-14 pr-5 text-base text-obsidian-900 shadow-[0_12px_30px_-20px_rgba(12,31,33,0.4)] placeholder:text-slate-500 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/30"
+            className="h-14 w-full rounded-none border border-obsidian-900/15 bg-white pl-14 pr-5 text-base text-obsidian-900 placeholder:text-slate-500 focus:border-obsidian-900 focus:outline-none focus:ring-1 focus:ring-obsidian-900"
           />
         </label>
         <div role="group" aria-label="Filter by topic" className="vc-rail -mx-page flex gap-2 overflow-x-auto px-page [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto">
@@ -45,8 +45,8 @@ export function FaqBrowser({ items, topics, compact = false }: { items: FaqItem[
               type="button"
               aria-pressed={topic === t}
               onClick={() => setTopic(t)}
-              className={`min-h-11 shrink-0 rounded-full border px-5 text-sm transition-colors ${
-                topic === t ? "border-obsidian-900 bg-obsidian-900 text-white" : "border-obsidian-900/10 bg-white text-obsidian-900 hover:border-obsidian-900/40"
+              className={`min-h-11 shrink-0 rounded-none border px-5 text-xs uppercase tracking-[0.14em] transition-colors ${
+                topic === t ? "border-obsidian-900 bg-obsidian-900 text-alabaster" : "border-obsidian-900/15 bg-white text-obsidian-900 hover:border-obsidian-900/45"
               }`}
             >
               {t}
@@ -63,11 +63,11 @@ export function FaqBrowser({ items, topics, compact = false }: { items: FaqItem[
           <p className="text-lg text-obsidian-900">No answers match &ldquo;{query}&rdquo;</p>
           <p className="mt-1 text-base text-slate-600">Ask our AI concierge, or send us a message.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <Link href="/concierge" className="golden-summit-btn inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm">
+            <Link href="/concierge" className="inline-flex h-11 items-center gap-2 rounded-none bg-obsidian-900 px-5 text-xs uppercase tracking-[0.14em] text-alabaster hover:bg-obsidian-800">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Ask the concierge
             </Link>
-            <Link href="/contact-us" className="inline-flex h-11 items-center rounded-full border border-obsidian-900/10 px-5 text-sm text-obsidian-900 hover:bg-obsidian-50">
+            <Link href="/contact-us" className="inline-flex h-11 items-center rounded-none border border-obsidian-900/20 px-5 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-alabaster">
               Contact us
             </Link>
           </div>
@@ -85,8 +85,8 @@ export function FaqBrowser({ items, topics, compact = false }: { items: FaqItem[
                 className={
                   compact
                     ? ""
-                    : `rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300 ${
-                        isOpen ? "border-ocean-600/40 shadow-[0_18px_40px_-28px_rgba(12,31,33,0.45)]" : "border-obsidian-900/10 hover:border-obsidian-900/15"
+                    : `rounded-none border bg-white transition-colors duration-300 ${
+                        isOpen ? "border-obsidian-900/45" : "border-obsidian-900/12 hover:border-obsidian-900/30"
                       }`
                 }
               >
@@ -96,22 +96,22 @@ export function FaqBrowser({ items, topics, compact = false }: { items: FaqItem[
                     aria-expanded={isOpen}
                     aria-controls={id}
                     onClick={() => setOpen(isOpen ? null : item.q)}
-                    className={`group flex w-full items-center justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ocean-600 ${
-                      compact ? "py-5 sm:py-6" : "rounded-2xl px-5 py-4 sm:px-6 sm:py-5"
+                    className={`group flex w-full items-center justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-obsidian-900 ${
+                      compact ? "py-5 sm:py-6" : "rounded-none px-5 py-4 sm:px-6 sm:py-5"
                     }`}
                   >
                     <span>
-                      {item.topic && <span className="mb-1 block text-xs uppercase tracking-[0.16em] text-ocean-700">{item.topic}</span>}
-                      <span className={`block text-base sm:text-lg ${compact ? `font-light transition-colors ${isOpen ? "text-ocean-700" : "text-obsidian-900 group-hover:text-ocean-700"}` : "text-obsidian-900"}`}>
+                      {item.topic && <span className="mb-1 block text-xs uppercase tracking-[0.18em] text-obsidian-700">{item.topic}</span>}
+                      <span className={`block font-serif text-base sm:text-lg ${compact ? `font-light transition-colors ${isOpen ? "text-obsidian-900" : "text-obsidian-900 group-hover:text-obsidian-700"}` : "text-obsidian-900"}`}>
                         {item.q}
                       </span>
                     </span>
                     <span
                       className={
                         compact
-                          ? `inline-flex h-8 w-8 shrink-0 items-center justify-center text-obsidian-900 transition-transform duration-300 ${isOpen ? "rotate-45 text-ocean-700" : ""}`
-                          : `inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300 ${
-                              isOpen ? "rotate-45 bg-obsidian-900 text-white" : "bg-obsidian-900/[0.05] text-obsidian-900 group-hover:bg-obsidian-900/10"
+                          ? `inline-flex h-8 w-8 shrink-0 items-center justify-center text-obsidian-900 transition-transform duration-300 ${isOpen ? "rotate-45 text-obsidian-900" : ""}`
+                          : `inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none transition-[background-color,color,transform] duration-300 ${
+                              isOpen ? "rotate-45 bg-obsidian-900 text-alabaster" : "border border-obsidian-900/15 bg-alabaster text-obsidian-900 group-hover:bg-alabaster-200"
                             }`
                       }
                       aria-hidden="true"

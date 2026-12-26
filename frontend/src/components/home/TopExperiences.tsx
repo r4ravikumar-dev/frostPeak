@@ -37,7 +37,7 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
   return (
     <section
       aria-labelledby="top-experiences"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-[#0e1317] via-[#090d10] to-[#06080a] py-20 sm:py-28 border-y border-white/[0.08]"
+      className="relative isolate overflow-hidden bg-[#0b0c0d] py-20 sm:py-28 border-y border-white/10"
     >
       {/* Rolls-Royce atmospheric smoke / spotlight ambient lighting */}
       <div
@@ -75,10 +75,10 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-normal tracking-wide transition-all duration-300 ${
+              className={`min-h-11 shrink-0 rounded-none border px-5 text-xs uppercase tracking-[0.16em] transition-colors duration-300 ${
                 filter === f.id
-                  ? "border-white bg-white text-obsidian-950 font-medium shadow-[0_0_24px_rgba(255,255,255,0.22)]"
-                  : "border-white/10 bg-white/[0.06] text-white/80 backdrop-blur-md hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
+                  ? "border-alabaster bg-alabaster text-[#0b0c0d] font-medium"
+                  : "border-white/15 bg-transparent text-white/80 hover:border-white/40 hover:text-white"
               }`}
             >
               {f.label}
@@ -220,7 +220,7 @@ export function ExperienceCard({ card, priority = false }: { card: LinkCard; pri
               <p className="text-sm text-white/80">{noPrice}</p>
             )}
           </div>
-          <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-summit-200/40 text-summit-200 transition-colors duration-300 group-hover:bg-summit-200 group-hover:text-obsidian-900" aria-hidden="true">
+          <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-white/25 text-summit-200 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900" aria-hidden="true">
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>

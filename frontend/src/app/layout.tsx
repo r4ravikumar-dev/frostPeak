@@ -101,7 +101,7 @@ export default async function RootLayout({
           <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(block) }} />
         ))}
       </head>
-      <body suppressHydrationWarning className="font-sans min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <body suppressHydrationWarning className="font-sans min-h-screen bg-[#f3eee7] text-[#1a1917] antialiased">
         <AstryxThemeProvider>
           <SiteFrame>{children}</SiteFrame>
         </AstryxThemeProvider>

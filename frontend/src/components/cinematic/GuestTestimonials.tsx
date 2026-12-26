@@ -47,11 +47,11 @@ export function GuestTestimonials({ reviews }: { reviews: SliderReview[] }) {
   };
 
   return (
-    <section aria-labelledby="reviews-heading" className="overflow-hidden bg-obsidian-950 py-20 text-white sm:py-28">
+    <section aria-labelledby="reviews-heading" className="overflow-hidden border-t border-white/10 bg-[#0b0c0d] py-20 text-white sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-page lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-16">
         <div data-reveal>
-          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-summit-300">Guest reviews</p>
-          <h2 id="reviews-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-white sm:text-4xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200">Guest reviews</p>
+          <h2 id="reviews-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-4xl">
             Stories from the Rockies
           </h2>
           <span className="mt-6 flex gap-0.5" role="img" aria-label="5 stars">
@@ -98,10 +98,10 @@ export function GuestTestimonials({ reviews }: { reviews: SliderReview[] }) {
               return (
                 <li
                   key={x.reviewId}
-                  className="flex w-[82vw] max-w-[340px] shrink-0 snap-start flex-col rounded-none bg-white/[0.04] p-6 ring-1 ring-white/10 sm:w-auto sm:max-w-none sm:shrink"
+                  className="flex w-[82vw] max-w-[340px] shrink-0 snap-start flex-col rounded-none border border-white/12 bg-[#121315] p-6 sm:w-auto sm:max-w-none sm:shrink"
                 >
-                  <p className="text-xs uppercase tracking-[0.22em] text-summit-300">{x.theme}</p>
-                  <blockquote className="mt-3 flex-1 text-lg font-light leading-relaxed text-white">&ldquo;{x.excerpt}&rdquo;</blockquote>
+                  <p className="text-xs uppercase tracking-[0.22em] text-summit-200">{x.theme}</p>
+                  <blockquote className="mt-3 flex-1 font-serif text-lg font-light italic leading-relaxed text-white">&ldquo;{x.excerpt}&rdquo;</blockquote>
                   <p className="mt-5 text-sm text-slate-300">
                     <span className="text-white">{review.authorName}</span> · {review.source?.label} · {review.date}
                   </p>

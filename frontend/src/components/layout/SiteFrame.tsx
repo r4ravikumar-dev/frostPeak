@@ -201,7 +201,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                 <Link
                   href="/"
                   aria-label="Frost Peak home"
-                  className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean-600"
+                  className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian-900"
                 >
                   <span className="vc-nav-lockup">
                     <span className="vc-nav-wordmark" aria-hidden="true">Frost Peak</span>
@@ -225,7 +225,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                 href="/account/trips"
                 rel="nofollow"
                 aria-label="MY TRIPS"
-                className="vc-trips-mobile inline-flex h-11 w-11 items-center justify-center rounded-full text-obsidian-900 hover:bg-obsidian-900/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-600 lg:hidden"
+                className="vc-trips-mobile inline-flex h-11 w-11 items-center justify-center rounded-none text-obsidian-900 hover:bg-obsidian-900/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900 lg:hidden"
               >
                 <User className="h-5 w-5" aria-hidden="true" />
               </Link>
@@ -253,7 +253,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         {/* Reading progress (CSS scroll timeline; hidden where unsupported) */}
         {!isConcierge && (
           <span
-            className="vc-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[60] hidden h-0.5 origin-left bg-summit-500"
+            className="vc-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[60] hidden h-0.5 origin-left bg-summit-400"
             aria-hidden="true"
           />
         )}

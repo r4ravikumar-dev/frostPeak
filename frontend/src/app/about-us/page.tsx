@@ -72,7 +72,7 @@ export default function AboutUsPage() {
             </ol>
           </nav>
           <p className="text-sm uppercase tracking-[0.22em] text-summit-300 motion-safe:animate-[fadeUp_700ms_ease-out]">Our story</p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="mx-auto mt-3 max-w-4xl text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
             Local guides, from the heart of the Bow Valley
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">
@@ -83,7 +83,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Numbers */}
-      <section aria-label="Frost Peak in numbers" className="border-b border-obsidian-900/[0.06] bg-white">
+      <section aria-label="Frost Peak in numbers" className="border-b border-obsidian-900/10 bg-alabaster">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-page py-8 sm:py-10 lg:grid-cols-4" data-stagger>
           {STATS.map((s) => {
             const final = s.plain ? String(s.to) : `${s.prefix ?? ""}${s.to.toLocaleString("en-CA", { minimumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ""}`;
@@ -107,10 +107,10 @@ export default function AboutUsPage() {
       {/* Story */}
       <section aria-labelledby="story-heading" className="mx-auto grid max-w-7xl items-center gap-12 px-page py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
         <div>
-          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-ocean-600" data-reveal>
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700" data-reveal>
             Why we started
           </p>
-          <h2 id="story-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl" data-reveal>
+          <h2 id="story-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl" data-reveal>
             More time at the lakes. No parking stress.
           </h2>
           <div className="mt-6 space-y-4 text-lg font-light leading-relaxed text-slate-700" data-reveal>
@@ -137,7 +137,7 @@ export default function AboutUsPage() {
             className="object-cover"
             data-parallax="6"
           />
-          <p className="absolute inset-x-5 bottom-5 rounded-2xl bg-obsidian-950/60 px-5 py-4 text-sm text-white backdrop-blur-md">
+          <p className="absolute inset-x-5 bottom-5 rounded-none border border-white/15 bg-[#0b0c0d]/75 px-5 py-4 text-sm text-white backdrop-blur-md">
             <span className="block text-base">Guides who live here</span>
             <span className="text-white/80">Bow Valley residents with wilderness first-aid training</span>
           </p>
@@ -145,21 +145,21 @@ export default function AboutUsPage() {
       </section>
 
       {/* Values */}
-      <section aria-labelledby="values-heading" className="bg-white py-20 sm:py-28">
+      <section aria-labelledby="values-heading" className="border-y border-obsidian-900/10 bg-alabaster-200 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-page">
           <div className="mx-auto mb-12 max-w-3xl text-center" data-reveal>
-            <p className="mb-3 text-sm uppercase tracking-[0.22em] text-ocean-600">What we stand for</p>
-            <h2 id="values-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
+            <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">What we stand for</p>
+            <h2 id="values-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
               The Frost Peak way
             </h2>
           </div>
           <ul className="grid gap-5 md:grid-cols-3" data-stagger>
             {VALUES.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="rounded-none bg-obsidian-50 p-7 ring-1 ring-obsidian-900/[0.06] sm:p-8">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian-950 text-summit-400">
+              <li key={title} className="rounded-none border border-obsidian-900/12 bg-white p-7 sm:p-8">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-obsidian-950 text-summit-200">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-6 text-2xl font-light text-obsidian-900">{title}</h3>
+                <h3 className="mt-6 font-serif text-2xl font-light text-obsidian-900">{title}</h3>
                 <p className="mt-3 text-base font-light leading-relaxed text-slate-700">{body}</p>
               </li>
             ))}
@@ -170,8 +170,8 @@ export default function AboutUsPage() {
       {/* Fleet */}
       <section aria-labelledby="fleet-heading" className="mx-auto max-w-7xl px-page py-20 sm:py-28">
         <div className="mx-auto mb-12 max-w-3xl text-center" data-reveal>
-          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-ocean-600">Our fleet</p>
-          <h2 id="fleet-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Our fleet</p>
+          <h2 id="fleet-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
             Comfortable vehicles, sized for the day
           </h2>
         </div>
@@ -212,14 +212,14 @@ export default function AboutUsPage() {
               reviews.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/banff-highlights-tour" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-full px-6 text-base">
+              <Link href="/banff-highlights-tour" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
                 See the award-winning tour
               </Link>
               <a
                 href={TRIPADVISOR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-6 text-base text-white hover:bg-white/10"
+                className="inline-flex h-12 items-center gap-2 rounded-none border border-white/25 px-6 text-xs uppercase tracking-[0.14em] text-white hover:bg-white/10"
               >
                 Read our reviews
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

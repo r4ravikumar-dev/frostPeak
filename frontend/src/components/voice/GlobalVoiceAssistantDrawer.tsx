@@ -117,14 +117,14 @@ export function GlobalVoiceAssistantDrawer() {
         onFocus={preloadChat}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`vc-concierge-fab fixed bottom-[calc(1.5rem+var(--vc-bottom-bar-h,0px))] right-6 z-40 inline-flex h-14 items-center gap-2.5 rounded-full bg-obsidian-900 pl-2 pr-5 text-white shadow-[0_18px_40px_-16px_rgba(12,31,33,0.7)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500 ${
+        className={`vc-concierge-fab fixed bottom-[calc(0.875rem+var(--vc-bottom-bar-h,0px))] right-3 sm:right-5 z-40 inline-flex h-10 sm:h-11 items-center gap-2 rounded-none border border-white/25 bg-[#0b0c0d]/95 px-2.5 sm:px-4 text-alabaster shadow-[0_12px_30px_-14px_rgba(0,0,0,0.7)] transition-colors duration-200 hover:border-summit-200/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 ${
           open ? "pointer-events-none opacity-0" : ""
         }`}
       >
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-summit-200 text-obsidian-900">
-          <Sparkles className="h-5 w-5" aria-hidden="true" />
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-none bg-alabaster text-obsidian-900">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
-        <span className="text-sm max-sm:sr-only">Ask AI concierge</span>
+        <span className="text-[11px] uppercase tracking-[0.16em] max-sm:sr-only">Ask AI concierge</span>
       </button>
 
       {open && (

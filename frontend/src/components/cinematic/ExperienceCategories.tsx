@@ -100,7 +100,7 @@ export function ExperienceCategories() {
     <section
       id="experiences"
       aria-labelledby="experiences-heading"
-      className="scroll-mt-20 bg-white py-20 text-obsidian-900 sm:scroll-mt-24 sm:py-28"
+      className="scroll-mt-20 border-b border-obsidian-900/10 bg-alabaster py-20 text-obsidian-900 sm:scroll-mt-24 sm:py-28"
     >
       <div id="choose-how-you-see-the-rockies" className="-translate-y-24 pointer-events-none" aria-hidden="true" />
       <div className="mx-auto max-w-[110rem] px-page">

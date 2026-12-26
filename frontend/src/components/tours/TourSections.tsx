@@ -119,13 +119,13 @@ function SectionBlock({ section, level = 3 }: { section: TourSection; level?: 3 
       {section.stops.length > 0 && (
         <ol className="space-y-3">
           {section.stops.map((stop, i) => (
-            <li key={stop.name} className="flex gap-4 rounded-none border border-slate-200/80 bg-white p-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ocean-600 text-sm text-white" aria-hidden="true">
+            <li key={stop.name} className="flex gap-4 rounded-none border border-obsidian-900/12 bg-white p-5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-obsidian-900 font-serif text-sm text-alabaster" aria-hidden="true">
                 {i + 1}
               </span>
               <span className="space-y-1">
-                <span className="flex items-center gap-1.5 text-lg font-light text-obsidian-900">
-                  <MapPin className="h-4 w-4 text-ocean-600" aria-hidden="true" />
+                <span className="flex items-center gap-1.5 font-serif text-lg font-light text-obsidian-900">
+                  <MapPin className="h-4 w-4 text-obsidian-700" aria-hidden="true" />
                   {stop.name}
                 </span>
                 <span className="block text-base leading-relaxed text-slate-600">{stop.text}</span>
@@ -135,11 +135,11 @@ function SectionBlock({ section, level = 3 }: { section: TourSection; level?: 3 
         </ol>
       )}
       {section.steps.length > 0 && (
-        <ol className="relative ml-2 space-y-5 border-l-2 border-ocean-500/30">
+        <ol className="relative ml-2 space-y-5 border-l border-obsidian-900/20">
           {section.steps.map((step) => (
             <li key={`${step.time}-${step.text}`} className="relative pl-6">
-              <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-ocean-600" aria-hidden="true" />
-              <span className="block text-sm uppercase tracking-widest text-ocean-600">{step.time || "Then"}</span>
+              <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-none bg-obsidian-900" aria-hidden="true" />
+              <span className="block text-xs uppercase tracking-[0.2em] text-obsidian-700">{step.time || "Then"}</span>
               <p className="whitespace-pre-line text-base text-slate-700">{step.text}</p>
             </li>
           ))}
@@ -152,7 +152,7 @@ function SectionBlock({ section, level = 3 }: { section: TourSection; level?: 3 
 
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={`${id}-heading`} className="text-3xl font-light text-obsidian-900">
+    <h2 id={`${id}-heading`} className="font-serif text-3xl font-light text-obsidian-900">
       {children}
     </h2>
   );
@@ -465,7 +465,7 @@ export function TourSections({ tour }: { tour: TourWithAvailability }) {
               href="https://banffelite.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="golden-summit-btn inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-6 text-xs uppercase tracking-[0.14em] font-medium self-start sm:self-center text-obsidian-900"
+              className="golden-summit-btn inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-none px-6 text-xs uppercase tracking-[0.14em] font-medium self-start sm:self-center text-obsidian-900"
             >
               <span>Plan with Banff Elite</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -514,8 +514,8 @@ export function TourSections({ tour }: { tour: TourWithAvailability }) {
               return (
                 <div
                   key={faq.question}
-                  className={`rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300 ${
-                    open ? "border-ocean-600/40 shadow-[0_18px_40px_-28px_rgba(12,31,33,0.45)]" : "border-slate-200 hover:border-slate-300"
+                  className={`rounded-none border bg-white transition-colors duration-300 ${
+                    open ? "border-obsidian-900/45" : "border-obsidian-900/12 hover:border-obsidian-900/30"
                   }`}
                 >
                   <h3>
@@ -524,12 +524,12 @@ export function TourSections({ tour }: { tour: TourWithAvailability }) {
                       onClick={() => setOpenFaq(open ? null : idx)}
                       aria-expanded={open}
                       aria-controls={`faq-answer-${idx}`}
-                      className="group flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-base text-slate-900 sm:px-6 sm:py-5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ocean-600"
+                      className="group flex w-full items-center justify-between gap-4 rounded-none px-5 py-4 text-left text-base text-slate-900 sm:px-6 sm:py-5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-obsidian-900"
                     >
-                      <span className={open ? "text-obsidian-900" : "group-hover:text-ocean-700"}>{faq.question}</span>
+                      <span className={open ? "font-serif text-obsidian-900" : "group-hover:text-obsidian-900"}>{faq.question}</span>
                       <span
-                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300 ${
-                          open ? "rotate-45 bg-obsidian-900 text-white" : "bg-obsidian-900/[0.05] text-obsidian-900 group-hover:bg-obsidian-900/10"
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none transition-[background-color,color,transform] duration-300 ${
+                          open ? "rotate-45 bg-obsidian-900 text-alabaster" : "border border-obsidian-900/15 bg-alabaster text-obsidian-900 group-hover:bg-alabaster-200"
                         }`}
                         aria-hidden="true"
                       >
@@ -605,22 +605,21 @@ export function TourSectionNav() {
   return (
       <nav
         aria-label="On this page"
-        // Solid surface + shadow so content scrolling underneath never shows at its edges.
-        className="sticky z-30 -mx-page mb-10 border-b border-obsidian-900/[0.08] bg-obsidian-50 px-page shadow-[0_12px_24px_-20px_rgba(12,31,33,0.45)] sm:mx-0 sm:rounded-full sm:border sm:bg-white sm:px-1.5"
+        className="sticky z-30 -mx-page mb-10 border-y border-obsidian-900/12 bg-alabaster-50 px-page sm:mx-0 sm:rounded-none sm:border sm:bg-white sm:px-1.5"
         style={{ top: "calc(var(--vc-header-h, 0px) + 16px)" }} // 16px below the navbar
       >
         <ul
           ref={navList}
-          className="vc-rail flex w-full gap-1 overflow-x-auto py-1.5 [mask-image:linear-gradient(90deg,transparent,#000_1.5rem,#000_calc(100%-1.5rem),transparent)] sm:[mask-image:none]"
+          className="vc-rail flex w-full gap-0.5 overflow-x-auto py-1.5 sm:justify-between"
         >
           {SECTIONS.map((s) => (
-            <li key={s.id} className="flex-1 shrink-0">
+            <li key={s.id} className="shrink-0 sm:min-w-0 sm:flex-1">
               <a
                 href={`#${s.id}`}
                 onClick={() => setActive(s.id)}
                 aria-current={active === s.id ? "location" : undefined}
-                className={`flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ocean-600 ${
-                  active === s.id ? "bg-obsidian-900 text-white" : "text-slate-700 hover:bg-obsidian-900/[0.06] hover:text-obsidian-900"
+                className={`flex min-h-10 w-full items-center justify-center whitespace-nowrap rounded-none px-2.5 sm:px-1.5 lg:px-2 text-[10px] uppercase tracking-[0.06em] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-obsidian-900 ${
+                  active === s.id ? "bg-obsidian-900 text-alabaster" : "text-slate-700 hover:bg-alabaster hover:text-obsidian-900"
                 }`}
               >
                 {s.label}

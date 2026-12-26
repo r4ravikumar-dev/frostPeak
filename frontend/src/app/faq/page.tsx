@@ -30,16 +30,16 @@ export default function FAQPage() {
   return (
     <>
       <PageSeoExtras path="/faq" />
-    <div className="bg-obsidian-50 text-obsidian-900">
+    <div className="bg-alabaster text-obsidian-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
-      <section data-nav-hero className="relative isolate flex min-h-[48vh] items-end overflow-hidden bg-obsidian-950 text-white">
+      <section data-nav-hero className="relative isolate flex min-h-[48vh] items-end overflow-hidden bg-[#0b0c0d] text-white">
         <Image src="/media/photos/moraine-lake-classic.webp" alt="Moraine Lake in Banff National Park" fill priority sizes="100vw" className="-z-10 object-cover" data-parallax="10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/45 to-ocean-950/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/50 to-[#0b0c0d]/20" />
         <div className="mx-auto flex w-full flex-col items-center text-center max-w-7xl px-page pb-12 pt-[calc(var(--vc-nav-open-h,100px)+1.5rem)]" data-scroll-fade>
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-200">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-200">
               <li>
                 <Link href="/" className="hover:text-white hover:underline">
                   Home
@@ -53,7 +53,7 @@ export default function FAQPage() {
               </li>
             </ol>
           </nav>
-          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="mx-auto max-w-3xl text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl motion-safe:animate-[fadeUp_900ms_ease-out]">
             How can we help?
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">
@@ -66,21 +66,21 @@ export default function FAQPage() {
         <FaqBrowser items={FAQS} topics={TOPICS} />
 
         {/* Still need help */}
-        <section aria-labelledby="help-heading" className="mt-14 rounded-none bg-obsidian-950 p-7 text-white sm:p-9" data-reveal>
-          <h2 id="help-heading" className="text-2xl font-light text-white">
+        <section aria-labelledby="help-heading" className="mt-14 rounded-none border border-white/10 bg-[#0b0c0d] p-7 text-white sm:p-9" data-reveal>
+          <h2 id="help-heading" className="font-serif text-2xl font-light text-white">
             Still need help?
           </h2>
           <p className="mt-2 text-base text-white/80">Our Canmore team and AI concierge are happy to answer anything else.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/concierge" className="golden-summit-btn inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm">
+            <Link href="/concierge" className="golden-summit-btn inline-flex h-11 items-center gap-2 rounded-none px-5">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Ask the concierge
             </Link>
-            <Link href="/contact-us" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm text-white hover:bg-white/10">
+            <Link href="/contact-us" className="inline-flex h-11 items-center gap-2 rounded-none border border-white/25 px-5 text-xs uppercase tracking-[0.14em] text-white hover:bg-white/10">
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Send a message
             </Link>
-            <a href="tel:+13688899988" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm text-white hover:bg-white/10">
+            <a href="tel:+13688899988" className="inline-flex h-11 items-center gap-2 rounded-none border border-white/25 px-5 text-xs uppercase tracking-[0.14em] text-white hover:bg-white/10">
               <Phone className="h-4 w-4" aria-hidden="true" />
               +1 (368) 889-9988
             </a>

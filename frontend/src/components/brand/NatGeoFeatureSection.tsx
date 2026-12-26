@@ -11,9 +11,9 @@ import { ArrowRight } from "lucide-react";
  */
 export function NatGeoFeatureSection() {
   return (
-    <section aria-labelledby="natgeo-feature-heading" className="border-b border-obsidian-900/[0.06] bg-obsidian-50 py-16 sm:py-24">
+    <section aria-labelledby="natgeo-feature-heading" className="border-b border-obsidian-900/10 bg-alabaster-200 py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-page md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <figure className="mx-auto w-full max-w-xs rounded-element bg-white p-8 shadow-low ring-1 ring-obsidian-900/[0.06] sm:max-w-sm sm:p-10" data-reveal="fade">
+        <figure className="mx-auto w-full max-w-xs rounded-none border border-obsidian-900/12 bg-white p-8 sm:max-w-sm sm:p-10" data-reveal="fade">
           <Image
             src="/media/brand/natgeo-luxury-collection-2026.png"
             alt="As featured in National Geographic Traveller Luxury Collection 2026"
@@ -25,10 +25,10 @@ export function NatGeoFeatureSection() {
         </figure>
 
         <div className="text-center md:text-left" data-reveal="fade">
-          <p className="text-xs uppercase tracking-[0.24em] text-slate-600">As featured in</p>
-          <h2 id="natgeo-feature-heading" className="mt-4 text-balance text-3xl font-light leading-[1.12] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
+          <p className="text-xs uppercase tracking-[0.26em] text-obsidian-700">As featured in</p>
+          <h2 id="natgeo-feature-heading" className="mt-4 text-balance font-serif text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
             National Geographic Traveller (UK)
-            <span className="mt-2 block text-2xl text-slate-600 sm:text-3xl lg:text-4xl">Luxury Collection 2026</span>
+            <span className="mt-2 block font-serif text-2xl italic text-obsidian-700 sm:text-3xl lg:text-4xl">Luxury Collection 2026</span>
           </h2>
           <p className="mt-6 text-pretty text-base leading-relaxed text-slate-700 sm:text-lg">
             Frost Peak is featured in the National Geographic Traveller (UK) Luxury Collection 2026.

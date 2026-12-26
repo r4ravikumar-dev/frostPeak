@@ -170,7 +170,7 @@ export default async function ShuttlesPage() {
       <PageSeoExtras path="/shuttles" />
     <div className="bg-obsidian-50 text-obsidian-900">
       {/* Hero */}
-      <section data-nav-hero className="relative isolate flex min-h-[78vh] items-end overflow-hidden bg-obsidian-950 text-white">
+      <section data-nav-hero className="relative isolate flex min-h-[92vh] items-end overflow-hidden bg-[#0b0c0d] text-white">
         <Image src="/media/photos/moraine-lake-perfect-reflection.webp" alt="Moraine Lake reflection in the Valley of the Ten Peaks" fill priority sizes="100vw" className="-z-10 object-cover" />
         <AmbientVideo
           src="/media/videos/lake-louise-summer.mp4"
@@ -179,11 +179,11 @@ export default async function ShuttlesPage() {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           once
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/45 to-ocean-950/10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/70 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/50 to-[#0b0c0d]/15" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d]/70 to-transparent" />
         <div className="mx-auto flex w-full flex-col items-center text-center max-w-7xl px-page pb-14 pt-[calc(var(--vc-nav-open-h,100px)+1.5rem)]" data-scroll-fade>
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-200">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-200">
               <li>
                 <Link href="/" className="hover:text-white hover:underline">
                   Home
@@ -197,15 +197,15 @@ export default async function ShuttlesPage() {
               </li>
             </ol>
           </nav>
-          <p className="mb-4 text-sm uppercase tracking-[0.24em] text-summit-300 motion-safe:animate-[fadeUp_800ms_ease-out]">Two Iconic Lakes. One Easy Booking.</p>
-          <h1 className="mx-auto max-w-4xl text-balance text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <p className="mb-4 text-xs uppercase tracking-[0.26em] text-summit-200 motion-safe:animate-[fadeUp_800ms_ease-out]">Two Iconic Lakes. One Easy Booking.</p>
+          <h1 className="mx-auto max-w-4xl text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
             Moraine Lake &amp; Lake Louise Shuttle
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">
             Visit both lakes with convenient pickups in Banff, Canmore and Lake Louise Village. Choose your departure, enjoy time to explore
             independently and leave the driving to us.
           </p>
-          <a href="#departures" className="golden-summit-btn mt-7 inline-flex h-12 items-center gap-2 rounded-full px-6 text-base motion-safe:animate-[fadeUp_1300ms_ease-out]">
+          <a href="#departures" className="golden-summit-btn mt-7 inline-flex h-12 items-center gap-2 rounded-none px-7 motion-safe:animate-[fadeUp_1300ms_ease-out]">
             Choose Your Departure
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -220,8 +220,8 @@ export default async function ShuttlesPage() {
       {/* Choose your lake day */}
       <section id="departures" aria-labelledby="lake-day-heading" className="scroll-mt-32 mx-auto max-w-7xl px-page py-16 sm:py-20">
         <div className="mx-auto mb-10 max-w-3xl text-center" data-reveal>
-          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-ocean-600">Choose your lake day</p>
-          <h2 id="lake-day-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Choose your lake day</p>
+          <h2 id="lake-day-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
             Two Lakes. A Departure That Fits.
           </h2>
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
@@ -242,11 +242,11 @@ export default async function ShuttlesPage() {
       </section>
 
       {/* Departure picker */}
-      <section id="book-online" aria-labelledby="departures-heading" className="scroll-mt-32 border-y border-obsidian-900/[0.06] bg-white py-16 sm:py-20">
+      <section id="book-online" aria-labelledby="departures-heading" className="scroll-mt-32 border-y border-obsidian-900/10 bg-alabaster-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-page">
           <div className="mx-auto mb-10 max-w-3xl text-center" data-reveal>
-            <p className="mb-3 text-sm uppercase tracking-[0.22em] text-ocean-600">Upcoming departures</p>
-            <h2 id="departures-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
+            <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Upcoming departures</p>
+            <h2 id="departures-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl">
               Pick your date
             </h2>
             <p className="mt-3 text-base text-slate-600">{SEATS_MESSAGE}. Select an available departure to begin booking.</p>
@@ -290,7 +290,7 @@ export default async function ShuttlesPage() {
                               {body}
                             </Link>
                           ) : (
-                            <div className="w-32 rounded-2xl border border-obsidian-900/10 bg-obsidian-50 px-4 py-3.5 text-center opacity-70">{body}</div>
+                            <div className="w-32 rounded-none border border-obsidian-900/12 bg-alabaster px-4 py-3.5 text-center opacity-70">{body}</div>
                           )}
                         </li>
                       );
@@ -329,9 +329,9 @@ export default async function ShuttlesPage() {
           </h2>
           <ol className="mt-6 space-y-3" data-stagger>
             {STEPS.map(({ icon: Icon, title, body }, i) => (
-              <li key={title} className="flex items-start gap-4 rounded-none bg-white p-5 ring-1 ring-obsidian-900/[0.07]">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-obsidian-950 text-summit-400">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+              <li key={title} className="flex items-start gap-4 rounded-none border border-obsidian-900/12 bg-white p-5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-obsidian-950 text-summit-200">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block text-base text-obsidian-900">
@@ -346,18 +346,18 @@ export default async function ShuttlesPage() {
       </section>
 
       {/* Important shuttle information */}
-      <section aria-labelledby="shuttle-info-heading" className="border-t border-obsidian-900/[0.06] bg-white py-16 sm:py-20">
+      <section aria-labelledby="shuttle-info-heading" className="border-t border-obsidian-900/10 bg-alabaster-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-page">
           <div className="mb-10 max-w-2xl">
-            <p className="mb-2 text-xs uppercase tracking-[0.22em] text-ocean-700">Before you book</p>
-            <h2 id="shuttle-info-heading" className="text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <p className="mb-2 text-xs uppercase tracking-[0.26em] text-obsidian-700">Before you book</p>
+            <h2 id="shuttle-info-heading" className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
               Important shuttle information
             </h2>
           </div>
           <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SHUTTLE_INFO.map((item) => (
-              <div key={item.title} className="rounded-none bg-obsidian-50 p-5 ring-1 ring-obsidian-900/[0.07]">
-                <dt className="text-base font-medium text-obsidian-900">{item.title}</dt>
+              <div key={item.title} className="rounded-none border border-obsidian-900/12 bg-white p-5">
+                <dt className="font-serif text-base font-medium text-obsidian-900">{item.title}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</dd>
               </div>
             ))}
@@ -366,11 +366,11 @@ export default async function ShuttlesPage() {
       </section>
 
       {/* Frequently Asked Questions */}
-      <section aria-labelledby="shuttles-faq-heading" className="border-t border-obsidian-900/[0.08] bg-obsidian-100/50 py-16 sm:py-24">
+      <section aria-labelledby="shuttles-faq-heading" className="border-t border-obsidian-900/10 bg-alabaster py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-page">
           <div className="mb-10 text-center" data-reveal>
-            <p className="mb-3 text-xs uppercase tracking-[0.24em] text-ocean-700">Need to know</p>
-            <h2 id="shuttles-faq-heading" className="text-balance text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Need to know</p>
+            <h2 id="shuttles-faq-heading" className="text-balance font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base text-slate-600">

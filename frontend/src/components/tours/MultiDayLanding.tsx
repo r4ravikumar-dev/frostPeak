@@ -64,11 +64,11 @@ export function MultiDayLanding({ tours }: { tours: TourWithAvailability[] }) {
   }, [tours]);
 
   return (
-    <div className="bg-obsidian-50 text-obsidian-900">
-      <section className="border-b border-obsidian-900/[0.06] bg-white">
+    <div className="bg-alabaster text-obsidian-900">
+      <section className="border-b border-obsidian-900/10 bg-alabaster-50">
         <div className="mx-auto max-w-7xl px-page pb-10 pt-10 text-center sm:pt-14">
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-600">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-600">
               <li>
                 <Link href="/" className="hover:text-obsidian-900 hover:underline">
                   Home
@@ -82,7 +82,7 @@ export function MultiDayLanding({ tours }: { tours: TourWithAvailability[] }) {
               </li>
             </ol>
           </nav>
-          <h1 className="text-balance text-4xl font-light leading-[1.05] tracking-tight text-obsidian-900 sm:text-5xl">Multi-Day Journeys</h1>
+          <h1 className="text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-obsidian-900 sm:text-5xl">Multi-Day Journeys</h1>
           <p className="mx-auto mt-3 max-w-2xl text-lg font-light text-slate-600">
             Discover more of the Canadian Rockies over two to four days, with a small group or in your own private vehicle. For a fully tailored
             itinerary, our sister company Banff Elite can plan your journey.

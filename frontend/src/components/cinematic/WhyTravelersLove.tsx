@@ -15,15 +15,15 @@ const REASONS = [
 
 export function WhyTravelersLove() {
   return (
-    <section aria-labelledby="why-heading" className="relative overflow-hidden bg-obsidian-950 py-20 text-white sm:py-28">
+    <section aria-labelledby="why-heading" className="relative overflow-hidden bg-[#0b0c0d] py-20 text-white sm:py-28">
       <div className="pointer-events-none absolute -right-20 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 opacity-[0.04]" aria-hidden="true">
         <Image src="/media/brand/horse-emblem-gold.png" alt="Frost Peak horse and rider emblem" fill sizes="34rem" className="object-contain" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-page">
         <div className="mx-auto mb-14 max-w-3xl text-center" data-reveal>
-          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-summit-400">Why Frost Peak</p>
-          <h2 id="why-heading" className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200">Why Frost Peak</p>
+          <h2 id="why-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
             Why travellers choose us
           </h2>
           <p className="mt-4 text-lg font-light leading-relaxed text-slate-300">Local guides, small groups and the details taken care of.</p>
@@ -42,11 +42,11 @@ export function WhyTravelersLove() {
 
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-stagger>
             {REASONS.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="group h-full rounded-none bg-gradient-to-b from-[#181d21] via-[#121619] to-[#0a0d0f] p-6 ring-1 ring-white/[0.12] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:ring-summit-400/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)]">
-                <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-summit-500/15 text-summit-400 transition-colors group-hover:bg-summit-500/25">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+              <li key={title} className="group h-full rounded-none border border-white/[0.14] bg-[#121315] p-6 transition-colors duration-300 hover:border-summit-300/45">
+                <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-summit-200 transition-colors group-hover:border-summit-300/50">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="text-lg text-white font-medium">{title}</h3>
+                <h3 className="font-serif text-lg font-normal text-white">{title}</h3>
                 <p className="mt-1.5 text-base font-light leading-relaxed text-slate-300">{body}</p>
               </li>
             ))}

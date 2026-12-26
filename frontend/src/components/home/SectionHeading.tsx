@@ -32,11 +32,11 @@ export function SectionHeading({
     >
       <div className="max-w-3xl" data-reveal>
         {eyebrow && (
-          <p className={`mb-3 text-sm uppercase tracking-[0.22em] ${dark ? "text-summit-300" : "text-ocean-600"}`}>{eyebrow}</p>
+          <p className={`mb-3 text-xs uppercase tracking-[0.26em] ${dark ? "text-summit-200" : "text-obsidian-700"}`}>{eyebrow}</p>
         )}
         <h2
           id={id}
-          className={`text-balance text-3xl font-light leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${
+          className={`text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl ${
             dark ? "text-white" : "text-obsidian-900"
           }`}
         >
@@ -52,8 +52,8 @@ export function SectionHeading({
         <Link
           href={link.href}
           data-reveal="fade"
-          className={`group inline-flex shrink-0 items-center gap-2 border-b pb-1 text-base ${
-            dark ? "border-summit-500 text-white" : "border-ocean-600 text-obsidian-900"
+          className={`group inline-flex shrink-0 items-center gap-2 border-b pb-1 text-xs uppercase tracking-[0.18em] ${
+            dark ? "border-summit-300 text-white" : "border-obsidian-900 text-obsidian-900"
           }`}
         >
           {link.label}

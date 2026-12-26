@@ -50,7 +50,7 @@ type SortValue = (typeof SORTS)[number]["value"];
 const KEYWORD_URL_DELAY_MS = 300;
 const EMPTY: SearchFilters = { q: "", category: "ALL", seats: 1, date: "" };
 const CONTROL =
-  "h-11 w-full appearance-none rounded-full border border-obsidian-900/10 bg-white pl-10 pr-4 text-sm text-obsidian-900 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/30";
+  "h-11 w-full appearance-none rounded-none border border-obsidian-900/15 bg-white pl-10 pr-4 text-sm text-obsidian-900 focus:border-obsidian-900 focus:outline-none focus:ring-1 focus:ring-obsidian-900";
 
 function todayIso() {
   const now = new Date();
@@ -136,12 +136,12 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
   const hasActiveFilters = filtersToQuery(filters) !== "";
 
   return (
-    <div className="bg-obsidian-50 text-obsidian-900">
+    <div className="bg-alabaster text-obsidian-900">
       {/* Header + keyword */}
-      <section className="border-b border-obsidian-900/[0.06] bg-white">
+      <section className="border-b border-obsidian-900/10 bg-alabaster-50">
         <div className="mx-auto max-w-7xl px-page pb-8 pt-10 text-center sm:pt-14">
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-600">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-600">
               <li>
                 <Link href="/" className="hover:text-obsidian-900 hover:underline">
                   Home
@@ -155,18 +155,18 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
               </li>
             </ol>
           </nav>
-          <h1 className="text-balance text-4xl font-light leading-[1.05] tracking-tight text-obsidian-900 sm:text-5xl">Find your Rockies tour</h1>
+          <h1 className="font-serif text-balance text-4xl font-light leading-[1.05] tracking-tight text-obsidian-900 sm:text-5xl">Find your Rockies tour</h1>
           <p className="mx-auto mt-3 max-w-2xl text-lg font-light text-slate-600">Tours and shuttles across Banff, Lake Louise, Moraine Lake, Yoho and Jasper.</p>
 
           <label className="relative mx-auto mt-7 block max-w-3xl text-left">
             <span className="sr-only">Search tours</span>
-            <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-obsidian-700" aria-hidden="true" />
             <input
               type="search"
               value={filters.q}
               onChange={(e) => update({ q: e.target.value })}
               placeholder="Search Moraine Lake, sunrise, Icefields…"
-              className="h-14 w-full rounded-full border border-obsidian-900/10 bg-white pl-14 pr-5 text-base text-obsidian-900 shadow-[0_12px_30px_-20px_rgba(12,31,33,0.4)] placeholder:text-slate-500 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/30"
+              className="h-14 w-full rounded-none border border-obsidian-900/15 bg-white pl-14 pr-5 text-base text-obsidian-900 placeholder:text-slate-500 focus:border-obsidian-900 focus:outline-none focus:ring-1 focus:ring-obsidian-900"
             />
           </label>
 
@@ -177,8 +177,8 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
                 type="button"
                 aria-pressed={filters.category === c}
                 onClick={() => update({ category: c })}
-                className={`min-h-11 shrink-0 rounded-full border px-5 text-sm transition-colors ${
-                  filters.category === c ? "border-obsidian-900 bg-obsidian-900 text-white" : "border-obsidian-900/10 bg-white text-obsidian-900 hover:border-obsidian-900/40"
+                className={`min-h-11 shrink-0 rounded-none border px-5 text-xs uppercase tracking-[0.14em] transition-colors ${
+                  filters.category === c ? "border-obsidian-900 bg-obsidian-900 text-alabaster" : "border-obsidian-900/15 bg-white text-obsidian-900 hover:border-obsidian-900/45"
                 }`}
               >
                 {c === "ALL" ? "All experiences" : CATEGORY_LABELS[c]}
@@ -190,7 +190,7 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
 
       {/* Sticky filter bar */}
       <div className="z-20 mx-auto mt-6 max-w-7xl px-page lg:sticky lg:top-[calc(var(--vc-header-h,80px)+16px)]">
-        <div className="grid gap-2 rounded-none bg-white p-2 shadow-[0_12px_24px_-20px_rgba(12,31,33,0.45)] ring-1 ring-obsidian-900/[0.08] sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr_1fr_auto] lg:items-center lg:rounded-full">
+        <div className="grid gap-2 rounded-none border border-obsidian-900/15 bg-white p-2 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr_1fr_auto] lg:items-center lg:rounded-none">
           <Dropdown
             variant="pill"
             label="Experience"
@@ -235,7 +235,7 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
           <button
             type="button"
             onClick={() => setFilters(EMPTY)}
-            className="mb-6 inline-flex h-10 items-center gap-1.5 rounded-full border border-obsidian-900/10 bg-white px-4 text-sm text-obsidian-900 hover:bg-obsidian-100"
+            className="mb-6 inline-flex h-10 items-center gap-1.5 rounded-none border border-obsidian-900/15 bg-white px-4 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-alabaster-200"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Clear filters
@@ -243,17 +243,17 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
         )}
 
         {results.length === 0 ? (
-          <div className="mx-auto max-w-xl rounded-none bg-white p-10 text-center ring-1 ring-obsidian-900/[0.07]">
-            <Search className="mx-auto h-8 w-8 text-ocean-600" aria-hidden="true" />
-            <h2 className="mt-4 text-2xl font-light text-obsidian-900">No tours match these filters</h2>
+          <div className="mx-auto max-w-xl rounded-none border border-obsidian-900/15 bg-white p-10 text-center">
+            <Search className="mx-auto h-8 w-8 text-obsidian-800" aria-hidden="true" />
+            <h2 className="mt-4 font-serif text-2xl font-light text-obsidian-900">No tours match these filters</h2>
             <p className="mt-2 text-base text-slate-600">
               {filters.date ? "Nothing runs that day with room for your party. Try another date or a smaller group." : "Try a different keyword or experience."}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={() => setFilters(EMPTY)} className="golden-summit-btn inline-flex h-11 items-center rounded-full px-6 text-sm">
+              <button type="button" onClick={() => setFilters(EMPTY)} className="inline-flex h-11 items-center rounded-none bg-obsidian-900 px-6 text-xs font-medium uppercase tracking-[0.16em] text-alabaster hover:bg-obsidian-800">
                 Clear filters
               </button>
-              <Link href="/concierge" className="inline-flex h-11 items-center rounded-full border border-obsidian-900/10 px-6 text-sm text-obsidian-900 hover:bg-obsidian-50">
+              <Link href="/concierge" className="inline-flex h-11 items-center rounded-none border border-obsidian-900/20 px-6 text-xs uppercase tracking-[0.16em] text-obsidian-900 hover:bg-alabaster">
                 Ask the concierge
               </Link>
             </div>
@@ -262,8 +262,8 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
           <div className="space-y-14">
             {sections.map((section) => (
               <section key={section.category} aria-labelledby={`results-${section.category}`}>
-                <div className="mb-6 flex items-baseline justify-between gap-4">
-                  <h2 id={`results-${section.category}`} className="text-2xl font-light tracking-tight text-obsidian-900 sm:text-3xl">
+                <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-obsidian-900/10 pb-3">
+                  <h2 id={`results-${section.category}`} className="font-serif text-2xl font-light tracking-tight text-obsidian-900 sm:text-3xl">
                     {CATEGORY_LABELS[section.category] ?? "Experiences"}
                   </h2>
                   <span className="text-sm text-slate-600">{section.items.length}</span>
