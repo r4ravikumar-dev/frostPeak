@@ -197,17 +197,17 @@ export default function AboutUsPage() {
       </section>
 
       {/* Recognition */}
-      <section aria-labelledby="award-heading" className="bg-obsidian-950 py-20 text-white sm:py-24">
+      <section aria-labelledby="award-heading" className="border-y border-obsidian-900/10 bg-alabaster py-20 text-obsidian-900 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-page md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
-          <span className="flex h-44 w-44 items-center justify-center rounded-none bg-white p-5" data-reveal="scale">
+          <span className="flex h-44 w-44 items-center justify-center rounded-none bg-white p-5 ring-1 ring-obsidian-900/10" data-reveal="scale">
             <AwardSeal size="md" />
           </span>
           <div data-reveal>
-            <p className="text-sm uppercase tracking-[0.22em] text-summit-300">Recognition</p>
-            <h2 id="award-heading" className="mt-3 text-balance text-3xl font-light leading-tight tracking-tight text-white sm:text-4xl">
+            <p className="text-sm uppercase tracking-[0.22em] text-summit-700">Recognition</p>
+            <h2 id="award-heading" className="mt-3 text-balance text-3xl font-light leading-tight tracking-tight text-obsidian-900 sm:text-4xl">
               Named the #6 experience in all of Canada
             </h2>
-            <p className="mt-4 max-w-2xl text-lg font-light leading-relaxed text-white/80">
+            <p className="mt-4 max-w-2xl text-lg font-light leading-relaxed text-obsidian-900/80">
               Our shared Banff tour was chosen in TripAdvisor&rsquo;s 2026 Best of the Best awards, based on traveller
               reviews.
             </p>
@@ -219,7 +219,7 @@ export default function AboutUsPage() {
                 href={TRIPADVISOR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-none border border-white/25 px-6 text-xs uppercase tracking-[0.14em] text-white hover:bg-white/10"
+                className="inline-flex h-12 items-center gap-2 rounded-none border border-obsidian-900/25 px-6 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-obsidian-900/[0.04]"
               >
                 Read our reviews
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

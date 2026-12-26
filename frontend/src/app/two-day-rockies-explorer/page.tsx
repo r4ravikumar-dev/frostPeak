@@ -143,32 +143,32 @@ export default async function TwoDayRockiesExplorerPage() {
           </p>
         </div>
 
-        <aside className="rounded-none bg-obsidian-950 p-6 text-white sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)]" aria-label="Price and booking">
+        <aside className="rounded-none border border-obsidian-900/10 bg-white p-6 text-obsidian-900 sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)]" aria-label="Price and booking">
           <PackagePrice price={price} separate={separate} size="lg" />
-          <ul className="mt-6 space-y-3 text-base text-white/85">
+          <ul className="mt-6 space-y-3 text-base text-obsidian-900/85">
             <li className="flex gap-3">
-              <Clock className="mt-1 h-4 w-4 shrink-0 text-summit-300" aria-hidden="true" />
+              <Clock className="mt-1 h-4 w-4 shrink-0 text-summit-700" aria-hidden="true" />
               {TWO_DAY_PACKAGE.duration}
             </li>
             <li className="flex gap-3">
-              <Users className="mt-1 h-4 w-4 shrink-0 text-summit-300" aria-hidden="true" />
+              <Users className="mt-1 h-4 w-4 shrink-0 text-summit-700" aria-hidden="true" />
               Small groups each day
             </li>
             <li className="flex gap-3">
-              <MapPin className="mt-1 h-4 w-4 shrink-0 text-summit-300" aria-hidden="true" />
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-summit-700" aria-hidden="true" />
               Pickup in Banff &amp; Canmore. {PICKUP_TIMES}
             </li>
             <li className="flex gap-3">
-              <BedDouble className="mt-1 h-4 w-4 shrink-0 text-summit-300" aria-hidden="true" />
+              <BedDouble className="mt-1 h-4 w-4 shrink-0 text-summit-700" aria-hidden="true" />
               Accommodation not included. Guests arrange their own overnight stay.
             </li>
           </ul>
           <Link href={`${TWO_DAY_PACKAGE.href}/book`} className="golden-summit-btn mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-base">
             Book Both Days <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <p className="mt-3 text-sm text-white/60">
+          <p className="mt-3 text-sm text-obsidian-900/70">
             Choose a date for each tour and pay once, with 10% off.{" "}
-            <Link href={requestHref} className="text-white underline underline-offset-2">
+            <Link href={requestHref} className="text-obsidian-900 underline underline-offset-2">
               Need other dates? Ask us
             </Link>
             .

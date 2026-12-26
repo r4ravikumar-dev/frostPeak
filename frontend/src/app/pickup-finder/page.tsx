@@ -236,15 +236,15 @@ export default function PickupFinderPage() {
                       >
                         {p.name}
                       </h2>
-                      <p className="mt-1 text-sm text-white/65">{p.address}</p>
+                      <p className="mt-1 text-sm text-obsidian-900/70">{p.address}</p>
 
                       {/* Where exactly to wait */}
                       <div className="mt-5 flex items-start gap-3">
-                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-summit-500/15 text-summit-300">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-summit-500/15 text-summit-700">
                           <Footprints className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <p className="text-sm leading-relaxed text-white/80">
-                          <span className="block text-xs uppercase tracking-[0.14em] text-white/55">
+                        <p className="text-sm leading-relaxed text-obsidian-900/80">
+                          <span className="block text-xs uppercase tracking-[0.14em] text-obsidian-900/70">
                             Where to wait
                           </span>
                           {p.instructions}
@@ -253,18 +253,18 @@ export default function PickupFinderPage() {
 
                       {p.shuttleLines.length > 0 && (
                         <div className="mt-4 flex items-start gap-3">
-                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-summit-500/15 text-summit-300">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-summit-500/15 text-summit-700">
                             <Bus className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs uppercase tracking-[0.14em] text-white/55">
+                            <p className="text-xs uppercase tracking-[0.14em] text-obsidian-900/70">
                               Picked up here
                             </p>
                             <ul className="mt-1.5 flex flex-wrap gap-1.5">
                               {p.shuttleLines.map((line) => (
                                 <li
                                   key={line}
-                                  className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-sm text-white/85 ring-1 ring-white/[0.1]"
+                                  className="rounded-full bg-obsidian-900/[0.04] px-2.5 py-0.5 text-sm text-obsidian-900/85 ring-1 ring-obsidian-900/[0.1]"
                                 >
                                   {line}
                                 </li>
@@ -277,7 +277,7 @@ export default function PickupFinderPage() {
                       {/* mt-auto keeps the footer at the card's foot; pt-6 guarantees a gap above the
                           divider even on the fullest card. */}
                       <div className="mt-auto pt-6">
-                        <div className="flex items-center justify-between gap-3 border-t border-white/[0.1] pt-5">
+                        <div className="flex items-center justify-between gap-3 border-t border-obsidian-900/[0.1] pt-5">
                           <a
                             href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.address}`)}`}
                             target="_blank"
@@ -295,7 +295,7 @@ export default function PickupFinderPage() {
                           </a>
                           <Link
                             href="/search"
-                            className="inline-flex h-10 items-center gap-1 text-sm text-summit-200 underline-offset-4 hover:underline"
+                            className="inline-flex h-10 items-center gap-1 text-sm text-summit-700 underline-offset-4 hover:underline"
                           >
                             Find a tour
                             <ChevronRight
@@ -319,15 +319,15 @@ export default function PickupFinderPage() {
         aria-labelledby="tips-heading"
         className="mx-auto max-w-6xl px-page pb-20"
       >
-        <div className="grid gap-6 rounded-none bg-obsidian-950 p-7 text-white sm:p-9 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="grid gap-6 rounded-none border border-obsidian-900/10 bg-white p-7 text-obsidian-900 sm:p-9 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div>
-            <h2 id="tips-heading" className="text-2xl font-light text-white">
+            <h2 id="tips-heading" className="text-2xl font-light text-obsidian-900">
               On the day
             </h2>
-            <ul className="mt-4 space-y-2.5 text-base text-white/85">
+            <ul className="mt-4 space-y-2.5 text-base text-obsidian-900/85">
               <li className="flex items-start gap-2.5">
                 <Clock
-                  className="mt-0.5 h-5 w-5 shrink-0 text-summit-400"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-summit-700"
                   aria-hidden="true"
                 />
                 Be at your pickup point 10 minutes early; vehicles keep to Parks
@@ -335,7 +335,7 @@ export default function PickupFinderPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Sparkles
-                  className="mt-0.5 h-5 w-5 shrink-0 text-summit-400"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-summit-700"
                   aria-hidden="true"
                 />
                 We confirm your exact pickup time the day before your trip.
