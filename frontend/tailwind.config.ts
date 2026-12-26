@@ -125,10 +125,10 @@ const config: Config = {
         ...astryxThemeExtension.fontFamily,
         // IBM Plex Sans everywhere: the "serif", "display" and "editorial" styles used by the
         // cinematic sections render in IBM Plex Sans too, so the site has one typeface.
-        sans: ["var(--font-plex-sans)", "IBM Plex Sans", "system-ui", "sans-serif"],
-        serif: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
-        display: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
-        editorial: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
+        sans: ["var(--font-fs-sans)", "Jost Variable", "system-ui", "sans-serif"],
+        serif: ["var(--font-fs-serif)", "Cormorant Garamond", "Georgia", "serif"],
+        display: ["var(--font-fs-serif)", "Cormorant Garamond", "Georgia", "serif"],
+        editorial: ["var(--font-fs-serif)", "Cormorant Garamond", "Georgia", "serif"],
         // Blog articles' magazine layout only (frontend/src/app/blog-post): serif text and a hand-written pull quote.
         magazine: ["var(--font-plex-serif)", "IBM Plex Serif", "Georgia", "serif"],
         script: ["var(--font-caveat)", "Caveat", "cursive"],

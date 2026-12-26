@@ -176,14 +176,14 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Three ways to explore */}
-      <section id="tours" aria-labelledby="tours-heading" className="scroll-mt-24 bg-[#0b0c0d] text-white">
+      <section id="tours" aria-labelledby="tours-heading" className="scroll-mt-24 bg-white text-obsidian-900">
         <div className="mx-auto max-w-7xl px-page py-16 sm:py-24">
           <SectionHeading
             id="tours-heading"
             eyebrow="Three ways to explore"
             title="Find Your Rockies Adventure"
             intro="Discover Banff and Yoho, experience the Icefields Parkway and Columbia Icefield, or enjoy both with one easy two-day booking."
-            tone="dark"
+           
           />
           <ul className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger>
             <li className="flex">
@@ -269,28 +269,28 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       </section>
 
       {/* Closing call to action */}
-      <section aria-labelledby="closing-heading" className="bg-[#0b0c0d] text-white">
+      <section aria-labelledby="closing-heading" className="bg-white text-obsidian-900">
         <div className="mx-auto flex max-w-4xl flex-col items-center px-page py-16 text-center sm:py-24" data-reveal>
-          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200">{SHARED_CLOSING.eyebrow}</p>
-          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-5xl">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-700">{SHARED_CLOSING.eyebrow}</p>
+          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-5xl">
             {SHARED_CLOSING.title}
           </h2>
-          <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-white/80">{SHARED_CLOSING.body}</p>
+          <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-obsidian-900/80">{SHARED_CLOSING.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="#tours" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
               Choose Your Tour <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/contact-us" className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 px-7 text-xs uppercase tracking-[0.16em] text-white hover:bg-white/10">
+            <Link href="/contact-us" className="inline-flex h-12 items-center gap-2 rounded-none border border-obsidian-900/30 px-7 text-xs uppercase tracking-[0.16em] text-obsidian-900 hover:bg-obsidian-900/[0.04]">
               Help Me Choose <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-8 flex flex-col items-center gap-3 text-base text-white/80 sm:flex-row sm:gap-8">
-            <a href={SHARED_CLOSING.phone.href} className="inline-flex items-center gap-2 hover:text-white">
-              <Phone className="h-4 w-4 text-summit-300" aria-hidden="true" />
+          <div className="mt-8 flex flex-col items-center gap-3 text-base text-obsidian-900/80 sm:flex-row sm:gap-8">
+            <a href={SHARED_CLOSING.phone.href} className="inline-flex items-center gap-2 hover:text-obsidian-900">
+              <Phone className="h-4 w-4 text-summit-700" aria-hidden="true" />
               Call {SHARED_CLOSING.phone.label}
             </a>
-            <a href={SHARED_CLOSING.email.href} className="inline-flex items-center gap-2 hover:text-white">
-              <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
+            <a href={SHARED_CLOSING.email.href} className="inline-flex items-center gap-2 hover:text-obsidian-900">
+              <Mail className="h-4 w-4 text-summit-700" aria-hidden="true" />
               Email {SHARED_CLOSING.email.label}
             </a>
           </div>
@@ -308,13 +308,13 @@ function pick(id: Parameters<typeof serviceById>[0]) {
 /** Duration and group size on every card (pickup details inside the tour view). */
 function Facts({ duration }: { duration: string }) {
   return (
-    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-white/75" aria-label="Key details">
+    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-obsidian-900/75" aria-label="Key details">
       <li className="flex items-center gap-1.5">
-        <Clock className="h-3.5 w-3.5 text-summit-300" aria-hidden="true" />
+        <Clock className="h-3.5 w-3.5 text-summit-700" aria-hidden="true" />
         {duration}
       </li>
       <li className="flex items-center gap-1.5">
-        <Users className="h-3.5 w-3.5 text-summit-300" aria-hidden="true" />
+        <Users className="h-3.5 w-3.5 text-summit-700" aria-hidden="true" />
         Small group
       </li>
     </ul>
@@ -326,11 +326,11 @@ function Price({ price, unit = "per guest", showOriginal = true }: { price: numb
     <div className="min-w-0">
       {hasPrice(price) ? (
         <>
-          <PriceTag price={price} currency="CAD" unit={unit} size="sm" tone="dark" layout="inline" showOriginal={showOriginal} />
-          <p className="mt-0.5 text-xs text-white/55">Taxes and required fees included</p>
+          <PriceTag price={price} currency="CAD" unit={unit} size="sm" layout="inline" showOriginal={showOriginal} />
+          <p className="mt-0.5 text-xs text-obsidian-900/70">Taxes and required fees included</p>
         </>
       ) : (
-        <p className="text-sm text-white/70">Price on request</p>
+        <p className="text-sm text-obsidian-900/70">Price on request</p>
       )}
     </div>
   );
@@ -338,19 +338,19 @@ function Price({ price, unit = "per guest", showOriginal = true }: { price: numb
 
 /** Package price: struck through is what the two days cost booked separately, not a markup. */
 export function PackagePrice({ price, separate, size = "sm" }: { price: number; separate: number; size?: "sm" | "lg" }) {
-  if (!hasPrice(price)) return <p className="text-sm text-white/70">Price on request</p>;
+  if (!hasPrice(price)) return <p className="text-sm text-obsidian-900/70">Price on request</p>;
   return (
     <div className="min-w-0">
       <p className="flex flex-wrap items-baseline gap-x-1.5 whitespace-nowrap">
-        <span className="text-xs text-white/55">From</span>
-        <s className="text-sm text-slate-300">
+        <span className="text-xs text-obsidian-900/70">From</span>
+        <s className="text-sm text-obsidian-600">
           <span className="sr-only">Booked separately </span>
           {money(separate)}
         </s>
-        <span className={`${size === "lg" ? "text-4xl" : "text-xl"} text-white`}>{money(price)}</span>
-        <span className="text-sm text-slate-300">per guest</span>
+        <span className={`${size === "lg" ? "text-4xl" : "text-xl"} text-obsidian-900`}>{money(price)}</span>
+        <span className="text-sm text-obsidian-600">per guest</span>
       </p>
-      <p className="mt-0.5 text-xs text-white/55">Both tours, 10% off · Taxes and required fees included</p>
+      <p className="mt-0.5 text-xs text-obsidian-900/70">Both tours, 10% off · Taxes and required fees included</p>
     </div>
   );
 }
@@ -366,30 +366,30 @@ function CardButton({ href, label }: { href: string; label: string }) {
 
 export function Itinerary({ days }: { days: DayTour[] }) {
   return (
-    <details className="group/plan mt-4 border-t border-white/[0.08] pt-2.5">
-      <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-xs uppercase tracking-[0.16em] text-white/75 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 [&::-webkit-details-marker]:hidden">
+    <details className="group/plan mt-4 border-t border-obsidian-900/[0.08] pt-2.5">
+      <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-xs uppercase tracking-[0.16em] text-obsidian-900/75 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 [&::-webkit-details-marker]:hidden">
         Itinerary &amp; pickup
         <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open/plan:rotate-180" aria-hidden="true" />
       </summary>
       {days.map((d, i) => (
         <div key={d.slug} className="mt-3">
-          <h4 className="text-xs uppercase tracking-[0.2em] text-white/50">{days.length > 1 ? `Day ${i + 1}: ${d.title}` : "Planned stops"}</h4>
-          <ul className="mt-2 space-y-1 text-sm text-white/85">
+          <h4 className="text-xs uppercase tracking-[0.2em] text-obsidian-900/70">{days.length > 1 ? `Day ${i + 1}: ${d.title}` : "Planned stops"}</h4>
+          <ul className="mt-2 space-y-1 text-sm text-obsidian-900/85">
             {d.stops.map((s) => (
               <li key={s} className="flex gap-2">
-                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-summit-300" aria-hidden="true" />
+                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-summit-700" aria-hidden="true" />
                 {s}
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-sm text-white/60">{d.lunch}</p>
+          <p className="mt-2 text-sm text-obsidian-900/70">{d.lunch}</p>
           {days.length === 1 && (
             <>
-              <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-white/50">Included</h4>
-              <ul className="mt-2 space-y-1 text-sm text-white/70">
+              <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-obsidian-900/70">Included</h4>
+              <ul className="mt-2 space-y-1 text-sm text-obsidian-900/70">
                 {d.included.map((x) => (
                   <li key={x} className="flex gap-2">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-summit-300" aria-hidden="true" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-summit-700" aria-hidden="true" />
                     {x}
                   </li>
                 ))}
@@ -398,14 +398,14 @@ export function Itinerary({ days }: { days: DayTour[] }) {
           )}
         </div>
       ))}
-      <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-white/50">Pickup</h4>
-      <p className="mt-1.5 text-sm text-white/70">
+      <h4 className="mt-4 text-xs uppercase tracking-[0.2em] text-obsidian-900/70">Pickup</h4>
+      <p className="mt-1.5 text-sm text-obsidian-900/70">
         {PICKUP_TIMES}{" "}
-        <Link href="/pickup-finder" className="text-summit-200 underline decoration-summit-200/40 underline-offset-4 hover:decoration-summit-200">
+        <Link href="/pickup-finder" className="text-summit-700 underline decoration-summit-200/40 underline-offset-4 hover:decoration-summit-200">
           Find your pickup point
         </Link>
       </p>
-      <p className="mt-2 text-xs text-white/50">Stops and their order may change with the season, weather and road conditions.</p>
+      <p className="mt-2 text-xs text-obsidian-900/70">Stops and their order may change with the season, weather and road conditions.</p>
     </details>
   );
 }
@@ -429,23 +429,23 @@ function DayCard({ tour, price, award = false }: { tour: DayTour; price: number;
       </div>
       <div className={CARD_PANEL}>
         <p className={CARD_EYEBROW}>{tour.label}</p>
-        <h3 className="font-serif text-lg font-normal leading-snug tracking-wide text-white">{DAY_TOUR_NAMES[tour.slug] ?? tour.title}</h3>
-        <p className="mt-1 text-xs text-summit-200 tracking-wide font-light">{tour.highlight}</p>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">{tour.description}</p>
+        <h3 className="font-serif text-lg font-normal leading-snug tracking-wide text-obsidian-900">{DAY_TOUR_NAMES[tour.slug] ?? tour.title}</h3>
+        <p className="mt-1 text-xs text-summit-700 tracking-wide font-light">{tour.highlight}</p>
+        <p className="mt-2 text-sm leading-relaxed text-obsidian-900/75">{tour.description}</p>
         <Facts duration={tour.duration} />
-        <p className="mt-2 flex gap-1.5 text-sm text-summit-200">
+        <p className="mt-2 flex gap-1.5 text-sm text-summit-700">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {tour.keyNote}
         </p>
-        <div className="mt-auto border-t border-white/[0.1] pt-4">
-          <div className="mb-3 space-y-1 rounded-none border border-white/10 bg-white/[0.04] p-2.5 text-xs">
-            <div className="flex items-center justify-between text-white/80">
-              <span className="text-white/55">Summer Price ({seasonLabels(tour.slug, { short: true, sep: "–" }).summer}):</span>
-              <span className="font-medium text-summit-200">CAD ${tour.slug === "shared-tours-icefields-jasper" ? 320 : 220}/guest</span>
+        <div className="mt-auto border-t border-obsidian-900/[0.1] pt-4">
+          <div className="mb-3 space-y-1 rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] p-2.5 text-xs">
+            <div className="flex items-center justify-between text-obsidian-900/80">
+              <span className="text-obsidian-900/70">Summer Price ({seasonLabels(tour.slug, { short: true, sep: "–" }).summer}):</span>
+              <span className="font-medium text-summit-700">CAD ${tour.slug === "shared-tours-icefields-jasper" ? 320 : 220}/guest</span>
             </div>
-            <div className="flex items-center justify-between text-white/80">
-              <span className="text-white/55">Winter Price ({seasonLabels(tour.slug, { short: true, sep: "–" }).winter}):</span>
-              <span className="font-medium text-white">CAD $220/guest</span>
+            <div className="flex items-center justify-between text-obsidian-900/80">
+              <span className="text-obsidian-900/70">Winter Price ({seasonLabels(tour.slug, { short: true, sep: "–" }).winter}):</span>
+              <span className="font-medium text-obsidian-900">CAD $220/guest</span>
             </div>
           </div>
           <Price price={price} showOriginal={false} />
@@ -469,23 +469,23 @@ function PackageCard({ price, separate }: { price: number; separate: number }) {
       </div>
       <div className={CARD_PANEL}>
         <p className={CARD_EYEBROW}>{TWO_DAY_PACKAGE.label}</p>
-        <h3 className="font-serif text-lg font-normal leading-snug tracking-wide text-white">{PACKAGE_NAMES[TWO_DAY_PACKAGE.slug]}</h3>
-        <p className="mt-1 text-xs text-summit-200 tracking-wide font-light">{TWO_DAY_PACKAGE.highlight}</p>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">{TWO_DAY_PACKAGE.description}</p>
+        <h3 className="font-serif text-lg font-normal leading-snug tracking-wide text-obsidian-900">{PACKAGE_NAMES[TWO_DAY_PACKAGE.slug]}</h3>
+        <p className="mt-1 text-xs text-summit-700 tracking-wide font-light">{TWO_DAY_PACKAGE.highlight}</p>
+        <p className="mt-2 text-sm leading-relaxed text-obsidian-900/75">{TWO_DAY_PACKAGE.description}</p>
         <Facts duration={TWO_DAY_PACKAGE.duration} />
-        <p className="mt-2 flex gap-1.5 text-sm text-summit-200">
+        <p className="mt-2 flex gap-1.5 text-sm text-summit-700">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {TWO_DAY_PACKAGE.keyNote}
         </p>
-        <div className="mt-auto border-t border-white/[0.1] pt-4">
-          <div className="mb-3 space-y-1 rounded-none border border-white/10 bg-white/[0.04] p-2.5 text-xs">
-            <div className="flex items-center justify-between text-white/80">
-              <span className="text-white/55">Summer Price ({ICEFIELD_SEASONS.summer}):</span>
-              <span className="font-medium text-summit-200">CAD $486/guest</span>
+        <div className="mt-auto border-t border-obsidian-900/[0.1] pt-4">
+          <div className="mb-3 space-y-1 rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] p-2.5 text-xs">
+            <div className="flex items-center justify-between text-obsidian-900/80">
+              <span className="text-obsidian-900/70">Summer Price ({ICEFIELD_SEASONS.summer}):</span>
+              <span className="font-medium text-summit-700">CAD $486/guest</span>
             </div>
-            <div className="flex items-center justify-between text-white/80">
-              <span className="text-white/55">Winter Price ({ICEFIELD_SEASONS.winter}):</span>
-              <span className="font-medium text-white">CAD $396/guest</span>
+            <div className="flex items-center justify-between text-obsidian-900/80">
+              <span className="text-obsidian-900/70">Winter Price ({ICEFIELD_SEASONS.winter}):</span>
+              <span className="font-medium text-obsidian-900">CAD $396/guest</span>
             </div>
           </div>
           <PackagePrice price={price} separate={separate} />

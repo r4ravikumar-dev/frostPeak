@@ -127,7 +127,7 @@ function CanmoreTime() {
     return () => window.clearInterval(t);
   }, []);
   return (
-    <p className="inline-flex items-center gap-2 rounded-none border border-white/15 px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] text-white/85">
+    <p className="inline-flex items-center gap-2 rounded-none border border-obsidian-900/15 px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] text-obsidian-900/85">
       <span className="relative flex h-2 w-2" aria-hidden="true">
         <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -142,7 +142,7 @@ function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] })
   const [open, setOpen] = useState(false);
   const id = `footer-${heading.toLowerCase().replace(/\W+/g, "-")}`;
   return (
-    <div className="border-b border-white/10 lg:border-0">
+    <div className="border-b border-obsidian-900/10 lg:border-0">
       {/* Phones: an accordion button. Desktop: a plain heading over an always-open list. */}
       <h2 className="lg:mb-4">
         <button
@@ -150,12 +150,12 @@ function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] })
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center justify-between py-4 text-left text-base text-white lg:hidden"
+          className="flex w-full items-center justify-between py-4 text-left text-base text-obsidian-900 lg:hidden"
         >
           {heading}
           <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
         </button>
-        <span className="hidden font-serif text-base italic tracking-wide text-summit-200 lg:block">{heading}</span>
+        <span className="hidden font-serif text-base italic tracking-wide text-summit-700 lg:block">{heading}</span>
       </h2>
       <ul id={id} className={`space-y-1 pb-4 lg:block lg:space-y-1.5 lg:pb-0 ${open ? "block" : "hidden"}`}>
         {links.map((link) => (
@@ -164,7 +164,7 @@ function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] })
               href={link.href}
               rel={link.external ? "noopener noreferrer" : link.nofollow ? "nofollow" : undefined}
               target={link.external ? "_blank" : undefined}
-              className="group inline-flex items-center gap-1.5 py-1 text-sm font-light tracking-wide text-white/75 transition-colors hover:text-white"
+              className="group inline-flex items-center gap-1.5 py-1 text-sm font-light tracking-wide text-obsidian-900/75 transition-colors hover:text-obsidian-900"
             >
               {link.label}
               {link.external && <span className="sr-only"> (opens in a new tab)</span>}
@@ -195,7 +195,7 @@ export function SiteFooter() {
   };
 
   return (
-    <div className="bg-[#0b0c0d] text-white">
+    <div className="bg-alabaster text-obsidian-900">
       {/* 1. Closing banner */}
       {!task && (
       <div className="mx-auto max-w-7xl px-page pt-12 sm:pt-16">
@@ -258,9 +258,9 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-page py-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,3fr)] lg:gap-14">
         <div className="min-w-0 max-w-md space-y-6">
           <Link href="/" aria-label="Frost Peak home" className="inline-block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-500">
-            <BrandLogo variant="white" height={84} alt="Frost Peak" />
+            <BrandLogo variant="ink" height={84} alt="Frost Peak" />
           </Link>
-          <p className="text-base font-light leading-relaxed text-white/75">
+          <p className="text-base font-light leading-relaxed text-obsidian-900/75">
             Small-group, private and shuttle tours of Banff and the Canadian Rockies, run from Canmore by local guides since 2018.
           </p>
           <CanmoreTime />
@@ -269,20 +269,20 @@ export function SiteFooter() {
             href="https://www.tripadvisor.ca/Attraction_Review-g154911-d26518659-Reviews-Frost_Peak-Banff_Banff_National_Park_Alberta.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex items-center gap-4 rounded-none border border-white/10 bg-white/[0.04] p-3 pr-10 transition-colors hover:border-summit-500/60 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500"
+            className="group relative flex items-center gap-4 rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] p-3 pr-10 transition-colors hover:border-summit-500/60 hover:bg-obsidian-900/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500"
           >
             <AwardMark />
             <span className="min-w-0">
-              <span className="block text-base text-white sm:whitespace-nowrap">#6 experience in Canada</span>
-              <span className="block text-xs text-white/70 sm:whitespace-nowrap">TripAdvisor Best of the Best 2026</span>
-              <span className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm text-white/85 sm:whitespace-nowrap">
+              <span className="block text-base text-obsidian-900 sm:whitespace-nowrap">#6 experience in Canada</span>
+              <span className="block text-xs text-obsidian-900/70 sm:whitespace-nowrap">TripAdvisor Best of the Best 2026</span>
+              <span className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm text-obsidian-900/85 sm:whitespace-nowrap">
                 <span className="flex" aria-hidden="true">
                   {[0, 1, 2, 3, 4].map((i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-summit-500 text-summit-500" />
                   ))}
                 </span>
                 5.0<span className="sr-only"> out of 5</span> · 1,700+ reviews
-                <ArrowUpRight className="absolute right-3.5 top-3.5 h-4 w-4 text-white/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowUpRight className="absolute right-3.5 top-3.5 h-4 w-4 text-obsidian-900/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 <span className="sr-only">(opens TripAdvisor in a new tab)</span>
               </span>
             </span>
@@ -295,7 +295,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${s.name} (opens in a new tab)`}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/15 text-white/80 transition-all duration-300 hover:border-summit-200 hover:bg-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-obsidian-900/15 text-obsidian-900/80 transition-all duration-300 hover:border-summit-200 hover:bg-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300"
                 >
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
                     <path d={s.path} />
@@ -309,7 +309,7 @@ export function SiteFooter() {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-none border border-white/15 px-4 py-2.5 text-sm text-white/85 transition-colors hover:border-summit-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 lg:hidden"
+            className="inline-flex w-fit items-center gap-2 rounded-none border border-obsidian-900/15 px-4 py-2.5 text-sm text-obsidian-900/85 transition-colors hover:border-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 lg:hidden"
           >
             <Star className="h-4 w-4 fill-summit-500 text-summit-500" aria-hidden="true" />
             Leave a review on Google
@@ -317,7 +317,7 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <nav aria-label="Footer" className="grid border-t border-white/10 lg:grid-cols-4 lg:gap-8 lg:border-0">
+        <nav aria-label="Footer" className="grid border-t border-obsidian-900/10 lg:grid-cols-4 lg:gap-8 lg:border-0">
           {GROUPS.map((g) => (
             <LinkGroup key={g.heading} heading={g.heading} links={g.links} />
           ))}
@@ -326,34 +326,34 @@ export function SiteFooter() {
 
       {/* 3. Trust: promises as three equal columns, then the review platforms in equal cells */}
       <div className="mx-auto max-w-7xl px-page">
-        <ul className="grid gap-px overflow-hidden rounded-none border border-white/10 bg-white/10 sm:grid-cols-3" aria-label="Booking with Frost Peak">
+        <ul className="grid gap-px overflow-hidden rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] sm:grid-cols-3" aria-label="Booking with Frost Peak">
           {PROMISES.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-3.5 bg-obsidian-950 px-5 py-5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-white/15 text-summit-200">
+            <li key={text} className="flex items-center gap-3.5 bg-white px-5 py-5">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-obsidian-900/15 text-summit-700">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-sm leading-snug text-white/85">{text}</span>
+              <span className="text-sm leading-snug text-obsidian-900/85">{text}</span>
             </li>
           ))}
         </ul>
         <div className="flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:gap-10">
-          <p className="shrink-0 text-sm uppercase tracking-[0.18em] text-white/65">Reviewed on</p>
+          <p className="shrink-0 text-sm uppercase tracking-[0.18em] text-obsidian-900/70">Reviewed on</p>
           <ul className="grid flex-1 grid-cols-3 gap-3 sm:grid-cols-5">
             {LISTED_ON.map((l) => (
-              <li key={l.name} className="flex h-16 items-center justify-center rounded-none border border-white/[0.08] px-3">
+              <li key={l.name} className="flex h-16 items-center justify-center rounded-none border border-obsidian-900/[0.08] px-3">
                 <Image
                   src={l.src}
                   alt={l.name}
                   width={l.w}
                   height={l.hh}
                   sizes="160px"
-                  className={`${l.h} w-auto max-w-full object-contain opacity-75 brightness-0 invert transition-opacity hover:opacity-100`}
+                  className={`${l.h} w-auto max-w-full object-contain opacity-60 brightness-0 transition-opacity hover:opacity-100`}
                 />
               </li>
             ))}
           </ul>
         </div>
-        <div className="border-t border-white/10" />
+        <div className="border-t border-obsidian-900/10" />
       </div>
 
       {/* 4. Wordmark */}
@@ -370,14 +370,14 @@ export function SiteFooter() {
 
       {/* 5. Bottom bar */}
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-page pb-[calc(6.5rem+var(--vc-bottom-bar-h,0px))] pt-6 lg:flex-row lg:items-center lg:justify-between">
-        <p className="text-sm text-white/65">
+        <p className="text-sm text-obsidian-900/70">
           © {year} Frost Peak Tours Ltd. · Prices in CAD
         </p>
         <div className="flex flex-col items-end gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-x-6 sm:gap-y-3">
           <ul className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm">
             {LEGAL.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="text-white/65 hover:text-white hover:underline hover:underline-offset-4">
+                <Link href={link.href} className="text-obsidian-900/70 hover:text-obsidian-900 hover:underline hover:underline-offset-4">
                   {link.label}
                 </Link>
               </li>
@@ -386,7 +386,7 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={toTop}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-none border border-white/15 px-4 text-xs uppercase tracking-[0.14em] text-white/85 transition-colors hover:border-white/40 hover:text-white self-end ml-auto"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-none border border-obsidian-900/15 px-4 text-xs uppercase tracking-[0.14em] text-obsidian-900/85 transition-colors hover:border-obsidian-900/40 hover:text-obsidian-900 self-end ml-auto"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
             Back to top

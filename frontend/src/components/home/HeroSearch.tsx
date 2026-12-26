@@ -12,7 +12,7 @@ import { openDatePicker } from "@/lib/utils/datePicker";
 import { guestOptions } from "@/lib/experiences";
 import { ACTIVITY_TICKETS_VISIBLE } from "@/lib/activityTickets";
 
-const SEGMENT = "group relative flex min-w-0 flex-col justify-center rounded-none px-4 py-2 transition-colors hover:bg-white/60 focus-within:bg-white/60";
+const SEGMENT = "group relative flex min-w-0 flex-col justify-center rounded-none px-4 py-2 transition-colors hover:bg-obsidian-50 focus-within:bg-obsidian-50";
 const LABEL = "flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-obsidian-700";
 // Dropdown's bare trigger is text-base with a top margin; the compact bar wants text-sm.
 const TRIGGER = "!mt-0 !text-sm";
@@ -26,7 +26,7 @@ export function HeroSearch({ className = "", category }: { className?: string; c
       method="get"
       role="search"
       aria-label="Find a tour"
-      className={`grid gap-1 rounded-none border border-white/25 bg-[#f3eee7]/95 p-1.5 text-left backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.85fr_auto] lg:items-stretch lg:rounded-none ${className}`}
+      className={`grid gap-1 rounded-none border-t border-obsidian-900/10 bg-white p-1.5 text-left sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.85fr_auto] lg:items-stretch lg:rounded-none ${className}`}
     >
       <div className={SEGMENT}>
         <Dropdown

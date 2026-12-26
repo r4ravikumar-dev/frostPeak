@@ -72,18 +72,17 @@ const CHAPTERS: StoryChapter[] = [
 
 export function DestinationStoryStream() {
   return (
-    <section id="destinations" aria-labelledby="destinations-heading" className="relative border-t border-white/10 bg-[#0b0c0d] py-20 sm:py-28">
+    <section id="destinations" aria-labelledby="destinations-heading" className="relative border-t border-obsidian-900/10 bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-page">
         <SectionHeading
           id="destinations-heading"
-          tone="dark"
           eyebrow="The Canadian Rockies"
           title="Iconic places, without the rush"
           intro="Five places at the heart of every Frost Peak day. Scroll through them."
           link={{ label: "All destinations", href: "/destinations" }}
         />
-        <StickyStory chapters={CHAPTERS} />
-        <p className="mt-8 text-center text-sm text-slate-400 lg:text-right">Destinations and stops vary by tour and season.</p>
+        <StickyStory chapters={CHAPTERS} tone="light" />
+        <p className="mt-8 text-center text-sm text-obsidian-600 lg:text-right">Destinations and stops vary by tour and season.</p>
       </div>
     </section>
   );

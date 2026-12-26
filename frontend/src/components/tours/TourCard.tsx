@@ -129,7 +129,7 @@ export function TourCard({
       : null;
 
   return (
-    <article className="group relative flex h-full flex-col text-white transition-transform duration-500 ease-out hover:-translate-y-1">
+    <article className="group relative flex h-full flex-col text-obsidian-900 transition-transform duration-500 ease-out hover:-translate-y-1">
       {/* Image block: square corners, nothing over the photo but the badges */}
       <div className="relative aspect-[5/4] w-full overflow-hidden bg-obsidian-900">
         <Image
@@ -157,7 +157,7 @@ export function TourCard({
         {/* Content panel: separate from the photo, square, hairline border */}
         <div className={CARD_PANEL}>
           <p className={CARD_EYEBROW}>
-            <MapPin className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+            <MapPin className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
             <span className="truncate">{tour.destination.name}</span>
           </p>
           <TitleTag className={CARD_TITLE}>
@@ -177,34 +177,34 @@ export function TourCard({
             )}
           </TitleTag>
 
-          <ul className="mt-3 flex gap-x-3 text-xs text-white/75" aria-label="Key details">
+          <ul className="mt-3 flex gap-x-3 text-xs text-obsidian-900/75" aria-label="Key details">
             <li className="flex shrink-0 items-center gap-1 whitespace-nowrap">
-              <Clock className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+              <Clock className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
               {durationLabel(tour)}
             </li>
             {/* Capacity and rating stay together on one line (rating right after capacity, no review count). */}
             <li className="flex min-w-0 items-center gap-3">
               <span className="flex min-w-0 items-center gap-1">
-                <Users className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+                <Users className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
                 <span className="truncate">{groupLabel(tour)}</span>
               </span>
               {tour.reviewCount > 0 ? (
                 <span className="flex shrink-0 items-center gap-1 whitespace-nowrap">
-                  <Star className="h-3 w-3 shrink-0 fill-summit-300 text-summit-300" aria-hidden="true" />
+                  <Star className="h-3 w-3 shrink-0 fill-summit-300 text-summit-700" aria-hidden="true" />
                   <span>
                     {tour.rating.toFixed(1)}
                     <span className="sr-only"> out of 5</span>
                   </span>
                 </span>
               ) : (
-                <span className="shrink-0 whitespace-nowrap text-white/60">New on Frost Peak</span>
+                <span className="shrink-0 whitespace-nowrap text-obsidian-900/70">New on Frost Peak</span>
               )}
             </li>
           </ul>
 
-          <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-white/55">
+          <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-obsidian-900/70">
             <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+              <CheckCircle2 className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
               <span aria-hidden="true">{cancelLabel}</span>
               <span className="sr-only">
                 {tour.slug === "banff-private-tour"
@@ -213,50 +213,49 @@ export function TourCard({
               </span>
             </span>
             <span className={`inline-flex items-center gap-1 ${status.variant === "error" ? "text-red-300" : ""}`}>
-              <CalendarDays className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+              <CalendarDays className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
               {status.text}
             </span>
           </p>
 
           {ticket ? (
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.1] pt-3">
-              <span className="text-sm uppercase tracking-[0.14em] text-summit-200">Book Now</span>
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-summit-200/40 text-summit-200 transition-colors duration-300 group-hover:bg-summit-200 group-hover:text-obsidian-900" aria-hidden="true">
+            <div className="mt-auto flex items-center justify-between gap-3 border-t border-obsidian-900/[0.1] pt-3">
+              <span className="text-sm uppercase tracking-[0.14em] text-summit-700">Book Now</span>
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-summit-200/40 text-summit-700 transition-colors duration-300 group-hover:bg-summit-200 group-hover:text-obsidian-900" aria-hidden="true">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </div>
           ) : (
-          <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/[0.1] pt-3">
+          <div className="mt-auto flex items-end justify-between gap-3 border-t border-obsidian-900/[0.1] pt-3">
             <div className="min-w-0">
               <div className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap">
-                {hasPrice(price) && <span className="text-xs text-white/55">From</span>}
+                {hasPrice(price) && <span className="text-xs text-obsidian-900/70">From</span>}
                 <PriceTag
                   price={price}
                   currency={tour.currency}
                   unit={`per ${unitLabel}`}
                   size="sm"
-                  tone="dark"
                   layout="inline"
                   showOriginal={!isExcludedStrikethrough}
                 />
               </div>
               {hasPrice(price) && (
-                <p className="mt-0.5 text-xs text-white/55">
+                <p className="mt-0.5 text-xs text-obsidian-900/70">
                   {tour.slug === "banff-private-tour" ? "Taxes and mandatory fees included" : "Taxes and required fees included"}
                 </p>
               )}
               {seasonal && (
-                <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-white/60">
+                <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-obsidian-900/70">
                   <span>
-                    Summer: <strong className="font-medium text-summit-200">{seasonal.summer}</strong>
+                    Summer: <strong className="font-medium text-summit-700">{seasonal.summer}</strong>
                   </span>
                   <span>
-                    · Winter: <strong className="font-medium text-white/80">{seasonal.winter}</strong>
+                    · Winter: <strong className="font-medium text-obsidian-900/80">{seasonal.winter}</strong>
                   </span>
                 </div>
               )}
             </div>
-            <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-white/25 text-summit-200 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900" aria-hidden="true">
+            <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-obsidian-900/25 text-summit-700 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900" aria-hidden="true">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </div>

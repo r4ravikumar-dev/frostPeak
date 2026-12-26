@@ -37,21 +37,9 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
   return (
     <section
       aria-labelledby="top-experiences"
-      className="relative isolate overflow-hidden bg-[#0b0c0d] py-20 sm:py-28 border-y border-white/10"
+      className="relative isolate overflow-hidden bg-white py-20 sm:py-28 border-y border-obsidian-900/10"
     >
       {/* Rolls-Royce atmospheric smoke / spotlight ambient lighting */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(55,70,85,0.35),transparent_75%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(22,30,38,0.4),transparent_80%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-30 bg-[radial-gradient(ellipse_at_bottom,rgba(40,55,70,0.3),transparent_70%)]"
-        aria-hidden="true"
-      />
 
       <div className="mx-auto max-w-7xl px-page">
         <SectionHeading
@@ -60,7 +48,7 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
           title="Experiences Travellers Love"
           intro="Explore with a small group, plan a private tour or book your ride to Moraine Lake and Lake Louise. Find the experience that fits your journey."
           link={{ label: "View All Experiences", href: "/search" }}
-          tone="dark"
+         
         />
 
         <div
@@ -78,7 +66,7 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
               className={`min-h-11 shrink-0 rounded-none border px-5 text-xs uppercase tracking-[0.16em] transition-colors duration-300 ${
                 filter === f.id
                   ? "border-alabaster bg-alabaster text-[#0b0c0d] font-medium"
-                  : "border-white/15 bg-transparent text-white/80 hover:border-white/40 hover:text-white"
+                  : "border-obsidian-900/15 bg-transparent text-obsidian-900/80 hover:border-obsidian-900/40 hover:text-obsidian-900"
               }`}
             >
               {f.label}
@@ -89,7 +77,7 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
           {shown.length} experiences shown
         </p>
 
-        <Rail key={filter} label="Top experiences" itemClassName={TOUR_CARD_RAIL_ITEM} tone="dark">
+        <Rail key={filter} label="Top experiences" itemClassName={TOUR_CARD_RAIL_ITEM}>
           {shown.map((card) =>
             card.kind === "tour" ? (
               <TourCard key={card.key} tour={card.tour} title={card.title} image={card.image} />
@@ -122,7 +110,7 @@ export function ExperienceCard({ card, priority = false }: { card: LinkCard; pri
       : null;
 
   return (
-    <article className="group relative flex h-full flex-col text-white transition-transform duration-500 ease-out hover:-translate-y-1">
+    <article className="group relative flex h-full flex-col text-obsidian-900 transition-transform duration-500 ease-out hover:-translate-y-1">
       <div className="relative aspect-[5/4] w-full overflow-hidden bg-obsidian-900">
         <Image
           src={image}
@@ -139,7 +127,7 @@ export function ExperienceCard({ card, priority = false }: { card: LinkCard; pri
 
       <div className={CARD_PANEL}>
         <p className={CARD_EYEBROW}>
-          <MapPin className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+          <MapPin className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
           <span className="truncate">{eyebrow}</span>
         </p>
         <h3 className={CARD_TITLE}>
@@ -154,10 +142,10 @@ export function ExperienceCard({ card, priority = false }: { card: LinkCard; pri
           </Link>
         </h3>
 
-        <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/75" aria-label="Key details">
+        <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-obsidian-900/75" aria-label="Key details">
           {facts.map(({ icon: Icon, text }) => (
             <li key={text} className="flex min-w-0 items-center gap-1">
-              <Icon className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+              <Icon className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
               <span className="truncate">{text}</span>
             </li>
           ))}
@@ -165,62 +153,62 @@ export function ExperienceCard({ card, priority = false }: { card: LinkCard; pri
 
         {/* Same row as TourCard's cancellation + availability line (multi-day cards, 2026-11-27). */}
         {cancellation || season ? (
-          <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-white/55">
+          <p className="mb-4 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-obsidian-900/70">
             {cancellation && (
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+                <CheckCircle2 className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
                 {cancellation}
               </span>
             )}
             {season && (
               <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+                <CalendarDays className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
                 {season}
               </span>
             )}
             {note && (
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+                <CheckCircle2 className="h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
                 {note}
               </span>
             )}
           </p>
         ) : note ? (
-          <p className="mb-4 mt-1.5 flex items-start gap-1 text-xs text-white/55">
-            <CheckCircle2 className="mt-px h-3 w-3 shrink-0 text-summit-300" aria-hidden="true" />
+          <p className="mb-4 mt-1.5 flex items-start gap-1 text-xs text-obsidian-900/70">
+            <CheckCircle2 className="mt-px h-3 w-3 shrink-0 text-summit-700" aria-hidden="true" />
             {note}
           </p>
         ) : (
           <div className="mb-4" aria-hidden="true" />
         )}
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/[0.1] pt-3">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-obsidian-900/[0.1] pt-3">
           <div className="min-w-0">
             {hasPrice(price) ? (
               <>
                 {original && (
-                  <p className="text-xs text-white/55">
+                  <p className="text-xs text-obsidian-900/70">
                     <span className="sr-only">Original price </span>
                     <del>{money(original, "CAD")}</del>
                   </p>
                 )}
                 <div className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap">
-                  <span className="text-xs text-white/55">From</span>
-                  <PriceTag price={price} currency="CAD" unit={unit} size="sm" tone="dark" layout="inline" showOriginal={false} />
+                  <span className="text-xs text-obsidian-900/70">From</span>
+                  <PriceTag price={price} currency="CAD" unit={unit} size="sm" layout="inline" showOriginal={false} />
                 </div>
-                <p className="mt-0.5 text-xs text-white/55">Taxes and required fees included</p>
+                <p className="mt-0.5 text-xs text-obsidian-900/70">Taxes and required fees included</p>
                 {seasonal && (
-                  <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-white/60">
-                    <span>Summer: <strong className="font-medium text-summit-200">{seasonal.summer}</strong></span>
-                    <span>· Winter: <strong className="font-medium text-white/80">{seasonal.winter}</strong></span>
+                  <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-obsidian-900/70">
+                    <span>Summer: <strong className="font-medium text-summit-700">{seasonal.summer}</strong></span>
+                    <span>· Winter: <strong className="font-medium text-obsidian-900/80">{seasonal.winter}</strong></span>
                   </div>
                 )}
               </>
             ) : (
-              <p className="text-sm text-white/80">{noPrice}</p>
+              <p className="text-sm text-obsidian-900/80">{noPrice}</p>
             )}
           </div>
-          <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-white/25 text-summit-200 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900" aria-hidden="true">
+          <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-obsidian-900/25 text-summit-700 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900" aria-hidden="true">
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>

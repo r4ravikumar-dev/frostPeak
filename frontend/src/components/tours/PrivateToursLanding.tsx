@@ -199,14 +199,14 @@ export function PrivateToursLanding({
       </section>
 
       {/* 3 · The 6 Private Options Grid */}
-      <section id="private-tours" aria-labelledby="options-heading" className="scroll-mt-24 bg-[#0b0c0d] text-white py-16 sm:py-24">
+      <section id="private-tours" aria-labelledby="options-heading" className="scroll-mt-24 bg-white text-obsidian-900 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-page">
           <SectionHeading
             id="options-heading"
             eyebrow="ONE DAY TO FOUR"
             title="Find Your Private Rockies Journey"
             intro="Choose a day of discovery or explore further over several days, with your own guide, private vehicle and doorstep pickup. Select optional activities at checkout, and add airport transfers when booking two or more tour days."
-            tone="dark"
+           
           />
 
           <ul className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
@@ -300,15 +300,15 @@ export function PrivateToursLanding({
       </section>
 
       {/* 8 · Closing Call to Action */}
-      <section aria-labelledby="closing-heading" className="bg-[#0b0c0d] text-white">
+      <section aria-labelledby="closing-heading" className="bg-white text-obsidian-900">
         <div className="mx-auto flex max-w-4xl flex-col items-center px-page py-16 text-center sm:py-24" data-reveal>
-          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-200 font-medium">
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-700 font-medium">
             {PRIVATE_CLOSING.eyebrow}
           </p>
-          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-white sm:text-5xl">
+          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-5xl">
             {PRIVATE_CLOSING.title}
           </h2>
-          <p className="mt-5 max-w-2xl text-base sm:text-lg font-light leading-relaxed text-white/80">
+          <p className="mt-5 max-w-2xl text-base sm:text-lg font-light leading-relaxed text-obsidian-900/80">
             {PRIVATE_CLOSING.body}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -320,18 +320,18 @@ export function PrivateToursLanding({
             </Link>
             <Link
               href={PRIVATE_CLOSING.buttons[1].href}
-              className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 px-8 text-xs uppercase tracking-[0.16em] text-white transition-colors hover:bg-white/10"
+              className="inline-flex h-12 items-center gap-2 rounded-none border border-obsidian-900/30 px-8 text-xs uppercase tracking-[0.16em] text-obsidian-900 transition-colors hover:bg-obsidian-900/[0.04]"
             >
               {PRIVATE_CLOSING.buttons[1].label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-10 flex flex-col items-center gap-3 text-sm sm:text-base text-white/80 sm:flex-row sm:gap-8">
-            <a href={PRIVATE_CLOSING.phone.href} className="inline-flex items-center gap-2 hover:text-white transition-colors">
-              <Phone className="h-4 w-4 text-summit-300" aria-hidden="true" />
+          <div className="mt-10 flex flex-col items-center gap-3 text-sm sm:text-base text-obsidian-900/80 sm:flex-row sm:gap-8">
+            <a href={PRIVATE_CLOSING.phone.href} className="inline-flex items-center gap-2 hover:text-obsidian-900 transition-colors">
+              <Phone className="h-4 w-4 text-summit-700" aria-hidden="true" />
               Call {PRIVATE_CLOSING.phone.label}
             </a>
-            <a href={PRIVATE_CLOSING.email.href} className="inline-flex items-center gap-2 hover:text-white transition-colors">
-              <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
+            <a href={PRIVATE_CLOSING.email.href} className="inline-flex items-center gap-2 hover:text-obsidian-900 transition-colors">
+              <Mail className="h-4 w-4 text-summit-700" aria-hidden="true" />
               Email {PRIVATE_CLOSING.email.label}
             </a>
           </div>

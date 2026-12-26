@@ -4,6 +4,13 @@
  * next/font can't be used here: the StyleX Babel config disables SWC, which next/font requires.
  * Weights loaded: the ones the UI uses (light 300 to bold 700; extrabold falls back to 700).
  */
+/* Four Seasons-style type (2026-12-26): Cormorant Garamond for headings, Jost for text. */
+@import "@fontsource/cormorant-garamond/300.css";
+@import "@fontsource/cormorant-garamond/300-italic.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource-variable/jost/index.css";
 @import "@fontsource/ibm-plex-sans/300.css";
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/400-italic.css";
@@ -21,6 +28,8 @@
 @import "@fontsource/caveat/400.css";
 
 :root {
+  --font-fs-serif: "Cormorant Garamond";
+  --font-fs-sans: "Jost Variable";
   --font-plex-sans: "IBM Plex Sans";
   --font-plex-mono: "IBM Plex Mono";
   --font-plex-serif: "IBM Plex Serif";
