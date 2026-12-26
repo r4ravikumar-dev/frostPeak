@@ -181,27 +181,27 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_180px_rgba(0,0,0,0.4)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-page pb-4 pt-[calc(var(--vc-nav-open-h,100px)+1rem)] text-center" data-scroll-fade>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-start sm:justify-center px-page pb-20 sm:pb-12 pt-[calc(var(--vc-nav-open-h,100px)+0.75rem)] text-center" data-scroll-fade>
         {/* 1 · Message */}
-        <p className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-summit-300 sm:tracking-[0.32em] motion-safe:animate-[fadeUp_700ms_ease-out]">
-          <span className="hidden h-px w-8 bg-summit-300/70 sm:block" aria-hidden="true" />
+        <p className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-summit-200 sm:tracking-[0.34em] motion-safe:animate-[fadeUp_700ms_ease-out]">
+          <span className="hidden h-px w-8 bg-summit-200/70 sm:block" aria-hidden="true" />
           Explore more. We&rsquo;ll handle the details.
-          <span className="hidden h-px w-8 bg-summit-300/70 sm:block" aria-hidden="true" />
+          <span className="hidden h-px w-8 bg-summit-200/70 sm:block" aria-hidden="true" />
         </p>
-        <h1 className="mt-5 max-w-6xl text-balance uppercase text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.45)] motion-safe:animate-[fadeUp_900ms_ease-out]">
-          <span className="block text-[clamp(2.125rem,6.5vw,4.5rem)] font-light leading-[1.02] tracking-[0.06em]">The Canadian Rockies.</span>
-          <span className="mx-auto mt-4 block h-px w-16 bg-gradient-to-r from-transparent via-summit-300 to-transparent sm:mt-5" aria-hidden="true" />
-          <span className="mt-4 block text-[clamp(0.9375rem,2.1vw,1.375rem)] font-light leading-snug tracking-[0.22em] text-white/90 sm:mt-5">
+        <h1 className="mt-3 sm:mt-5 max-w-6xl text-balance text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.45)] motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <span className="block font-serif text-[clamp(2.25rem,6.8vw,4.75rem)] font-light leading-[1.02] tracking-[0.02em]">The Canadian Rockies.</span>
+          <span className="mx-auto mt-3 block h-px w-16 bg-gradient-to-r from-transparent via-summit-200 to-transparent sm:mt-5" aria-hidden="true" />
+          <span className="mt-3 block text-[clamp(0.875rem,1.9vw,1.25rem)] font-light uppercase leading-snug tracking-[0.26em] text-white/90 sm:mt-5">
             Extraordinary Places. Exceptional Guides.
           </span>
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty text-sm font-light leading-relaxed text-white/80 sm:text-base [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] motion-safe:animate-[fadeUp_1100ms_ease-out]">
+        <p className="mt-3 sm:mt-5 max-w-2xl text-pretty text-sm font-light leading-relaxed text-white/85 sm:text-base [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] motion-safe:animate-[fadeUp_1100ms_ease-out]">
           Discover Banff, Lake Louise, Moraine Lake and beyond with passionate local guides. Join a small-group tour, enjoy a
           private journey, or explore the lakes with our convenient shuttles.
         </p>
 
         {/* 2 · Booking panel: experience tabs on its top edge, the search below them */}
-        <div className="mt-9 w-full max-w-4xl rounded-none border border-white/15 bg-obsidian-950/35 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:mt-8 motion-safe:animate-[fadeUp_1300ms_ease-out]">
+        <div className="mt-5 w-full max-w-4xl rounded-none border border-white/20 bg-[#0b0c0d]/60 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:mt-8 motion-safe:animate-[fadeUp_1300ms_ease-out]">
           <div
             onMouseEnter={() => setHovering(true)}
             onMouseLeave={() => setHovering(false)}
@@ -213,7 +213,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
             <div
               role="tablist"
               aria-label="Tour categories"
-              className="vc-rail flex gap-6 overflow-x-auto px-4 pt-1.5 sm:gap-9 sm:overflow-visible sm:px-6 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto"
+              className="flex flex-wrap justify-center gap-x-5 gap-y-1 px-2 pt-1.5 sm:flex-nowrap sm:gap-9 sm:px-6"
             >
               {items.map((s, i) => {
                 const on = i === index;
@@ -236,10 +236,10 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
                   >
                     {TAB_LABEL[s.id] ?? s.title}
                     {on && (
-                      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white/20" aria-hidden="true">
+                      <span className="absolute inset-x-0 bottom-0 h-px rounded-none bg-white/20" aria-hidden="true">
                         <span
                           key={`${index}-${rotating}`}
-                          className={`block h-full rounded-full bg-summit-400 ${rotating ? "animate-[heroProgress_8000ms_linear_forwards]" : "w-full"}`}
+                          className={`block h-full rounded-none bg-summit-200 ${rotating ? "animate-[heroProgress_8000ms_linear_forwards]" : "w-full"}`}
                         />
                       </span>
                     )}
@@ -293,7 +293,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
           </div>
           <Link
             href={slide.href}
-            className="group inline-flex min-h-11 items-center gap-1.5 text-summit-300 underline decoration-summit-300/40 underline-offset-4 hover:decoration-summit-300"
+            className="group inline-flex min-h-11 items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-summit-200 underline decoration-summit-200/40 underline-offset-[6px] hover:decoration-summit-200"
           >
             Explore {(TAB_LABEL[slide.id] ?? slide.title).toLowerCase()}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -303,12 +303,12 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         {/* 3 · Trust indicators, compact, under the offer */}
         <ul
           aria-label="Reviews and recognition"
-          className="mt-7 flex w-full max-w-5xl flex-col items-center gap-2 border-t border-summit-300/20 pt-5 text-xs text-white/85 sm:mt-8 sm:text-sm lg:flex-row lg:justify-center lg:gap-0 lg:text-xs [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]"
+          className="mt-7 flex w-full max-w-4xl flex-col items-center gap-2 border-t border-summit-300/20 pt-5 text-xs text-white/85 sm:mt-8 sm:text-sm lg:flex-row lg:justify-center lg:gap-0 lg:text-xs [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]"
         >
           {TRUST.map(({ icon: Icon, text, stars }, i) => (
             <li
               key={text}
-              className={`flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center lg:flex-nowrap lg:whitespace-nowrap lg:px-5 ${i > 0 ? "lg:border-l lg:border-summit-300/30" : ""}`}
+              className={`flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center lg:flex-nowrap lg:whitespace-nowrap lg:px-3.5 ${i > 0 ? "lg:border-l lg:border-summit-300/30" : ""}`}
             >
               {stars ? (
                 <span className="inline-flex gap-0.5" role="img" aria-label="Five stars">

@@ -29,9 +29,9 @@ export function PrivateTourCard({
   const isCustom = option.isCustomPartner;
 
   return (
-    <article className="group flex w-full flex-col overflow-hidden rounded-none border border-white/[0.12] bg-[#12161a] transition-all duration-300 hover:-translate-y-1 hover:border-summit-500/40 hover:shadow-2xl">
+    <article className="group flex w-full flex-col overflow-hidden rounded-none border border-white/[0.14] bg-[#121315] transition-colors duration-300 hover:border-summit-300/45">
       {/* Photograph */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian-900">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0c0d]">
         <Image
           src={option.image}
           alt={option.imageAlt}
@@ -41,7 +41,7 @@ export function PrivateTourCard({
         />
         {isCustom ? (
           <div className="absolute left-3 top-3">
-            <span className="bg-summit-200 px-2.5 py-1 text-[0.7rem] uppercase tracking-[0.12em] text-obsidian-900 font-medium rounded-sm">
+            <span className="bg-alabaster px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.14em] text-obsidian-900 font-medium rounded-none">
               PREMIUM CUSTOM JOURNEYS
             </span>
           </div>
@@ -54,7 +54,7 @@ export function PrivateTourCard({
 
       {/* Card Details Panel */}
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-normal tracking-wide text-white group-hover:text-summit-200 transition-colors">
+        <h3 className="font-serif text-xl font-light tracking-wide text-white group-hover:text-summit-200 transition-colors">
           {name ?? privateOptionName(option)}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-white/75">{option.description}</p>
@@ -213,7 +213,7 @@ export function PrivateTourCard({
                       );
                     }
                   }}
-                  className="golden-summit-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm uppercase tracking-[0.14em] font-medium"
+                  className="golden-summit-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-none px-5 text-xs uppercase tracking-[0.14em] font-medium"
                 >
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span>Request Personalised Tours</span>
@@ -222,10 +222,10 @@ export function PrivateTourCard({
                   href="https://banffelite.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 text-sm uppercase tracking-[0.14em] text-white transition-all hover:bg-white/10 hover:border-white/40 font-medium"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-none border border-white/25 bg-white/[0.04] px-5 text-xs uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10 hover:border-white/50 font-medium"
                 >
                   <span>Explore Banff Elite</span>
-                  <ArrowUpRight className="h-4 w-4 text-summit-300" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-summit-200" aria-hidden="true" />
                   <span className="sr-only">(opens banffelite.com in a new tab)</span>
                 </a>
               </div>
@@ -235,14 +235,14 @@ export function PrivateTourCard({
               <div className="mb-4">
                 {calculatedPrice <= 0 ? (
                   <div>
-                    <p className="text-lg font-light text-white">Price on request</p>
+                    <p className="font-serif text-lg font-light text-white">Price on request</p>
                     <p className="text-xs text-white/55">Per vehicle, confirmed with your dates and group size</p>
                   </div>
                 ) : (
                   <div>
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-xs text-white/55">From</span>
-                      <span className="text-2xl font-light tabular-nums text-white">{money(calculatedPrice > 0 ? calculatedPrice : option.priceFrom)}</span>
+                      <span className="font-serif text-2xl font-light tabular-nums text-white">{money(calculatedPrice > 0 ? calculatedPrice : option.priceFrom)}</span>
                       <span className="text-xs text-white/70">{option.priceUnit}</span>
                     </div>
                     <p className="mt-0.5 text-xs text-white/55">
@@ -251,7 +251,7 @@ export function PrivateTourCard({
                         : "Taxes and required fees included"}
                     </p>
                     {option.seasonLabel || option.savings ? (
-                      <div className="mt-2.5 space-y-1 rounded-lg bg-white/[0.04] p-2.5 text-xs">
+                      <div className="mt-2.5 space-y-1 rounded-none border border-white/10 bg-white/[0.04] p-2.5 text-xs">
                         {option.savings && (
                           <div className="flex items-start justify-between gap-3 text-white/80">
                             <span className="shrink-0 text-white/55">Savings:</span>
@@ -279,7 +279,7 @@ export function PrivateTourCard({
                         )}
                       </div>
                     ) : option.seasonalPricing ? (
-                      <div className="mt-2.5 space-y-1 rounded-lg bg-white/[0.04] p-2.5 text-xs">
+                      <div className="mt-2.5 space-y-1 rounded-none border border-white/10 bg-white/[0.04] p-2.5 text-xs">
                         <div className="flex items-center justify-between text-white/80">
                           <span className="text-white/55">Summer Price:</span>
                           <span className="font-medium text-summit-200">{option.seasonalPricing.summer}</span>
@@ -290,7 +290,7 @@ export function PrivateTourCard({
                         </div>
                       </div>
                     ) : option.priceNote ? (
-                      <p className="mt-1 text-xs text-summit-300 font-medium">{option.priceNote}</p>
+                      <p className="mt-1 text-xs text-summit-200 font-medium">{option.priceNote}</p>
                     ) : null}
                   </div>
                 )}
@@ -298,7 +298,7 @@ export function PrivateTourCard({
 
               <Link
                 href={option.buttonHref}
-                className="golden-summit-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm uppercase tracking-[0.14em] font-medium"
+                className="golden-summit-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-none px-5 text-xs uppercase tracking-[0.14em] font-medium"
               >
                 {option.buttonLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

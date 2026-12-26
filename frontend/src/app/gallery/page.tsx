@@ -50,13 +50,13 @@ export default function GalleryPage() {
   return (
     <>
       <PageSeoExtras path="/gallery" />
-    <div className="bg-obsidian-50 text-obsidian-900">
-      <section data-nav-hero className="relative isolate flex min-h-[52vh] items-end overflow-hidden bg-obsidian-950 text-white">
+    <div className="bg-alabaster text-obsidian-900">
+      <section data-nav-hero className="relative isolate flex min-h-[52vh] items-end overflow-hidden bg-[#0b0c0d] text-white">
         <Image src="/media/photos/lake-louise-from-big-beehive.webp" alt="Lake Louise seen from the Big Beehive" fill priority sizes="100vw" className="-z-10 object-cover" data-parallax="10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/40 to-ocean-950/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/45 to-[#0b0c0d]/15" />
         <div className="mx-auto flex w-full flex-col items-center text-center max-w-7xl px-page pb-12 pt-[calc(var(--vc-nav-open-h,100px)+1.5rem)]" data-scroll-fade>
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-200">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-200">
               <li>
                 <Link href="/" className="hover:text-white hover:underline">
                   Home
@@ -70,7 +70,7 @@ export default function GalleryPage() {
               </li>
             </ol>
           </nav>
-          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="mx-auto max-w-3xl text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl motion-safe:animate-[fadeUp_900ms_ease-out]">
             The Rockies, as our guests see them
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">

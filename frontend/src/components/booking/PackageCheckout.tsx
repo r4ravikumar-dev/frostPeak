@@ -729,11 +729,11 @@ export function PackageCheckout({
 
   if (confirmed) {
     return (
-      <section className={`mx-auto max-w-2xl rounded-none bg-white text-center ring-1 ring-obsidian-900/[0.07] ${compact ? "p-4" : "p-6 sm:p-10"}`} aria-live="polite">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
-          <Check className="h-7 w-7" aria-hidden="true" />
+      <section className={`mx-auto max-w-2xl rounded-none border border-obsidian-900/15 bg-white text-center ${compact ? "p-4" : "p-6 sm:p-10"}`} aria-live="polite">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-none border border-emerald-700/20 bg-emerald-50 text-emerald-700">
+          <Check className="h-6 w-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-5 text-3xl font-light text-obsidian-900">You&rsquo;re booked for {dayWord}</h2>
+        <h2 className="mt-5 font-serif text-3xl font-light text-obsidian-900">You&rsquo;re booked for {dayWord}</h2>
         <p className="mt-3 text-base text-slate-600">
           We&rsquo;ve emailed a confirmation and voucher for each day to {email.trim()}. Show the voucher to your guide at pickup.
         </p>
@@ -742,23 +742,23 @@ export function PackageCheckout({
         </p>
         <ul className="mt-6 space-y-3 text-left">
           {confirmed.map((b, i) => (
-            <li key={b.bookingReference} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-obsidian-50 px-4 py-3">
+            <li key={b.bookingReference} className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-obsidian-900/10 bg-alabaster px-4 py-3">
               <span>
-                <span className="block text-base font-medium text-obsidian-900">{days[i].title}</span>
+                <span className="block font-serif text-base font-medium text-obsidian-900">{days[i].title}</span>
                 <span className="block text-sm text-slate-600">
                   {chosen[i] ? `${dayLabel(chosen[i]!.date)} · ${timeLabel(chosen[i]!.departureTime)} · ` : ""}
                   {b.bookingReference}
                 </span>
               </span>
               <span className="flex flex-wrap gap-2">
-                <a href={b.voucherUrl} {...newTab} className="inline-flex h-10 items-center rounded-full bg-obsidian-950 px-5 text-sm text-white hover:bg-obsidian-900">
+                <a href={b.voucherUrl} {...newTab} className="inline-flex h-10 items-center rounded-none bg-obsidian-900 px-5 text-xs uppercase tracking-[0.14em] text-alabaster hover:bg-obsidian-800">
                   Open voucher
                 </a>
                 {compact && (
                   <a
                     href={`/api/bookings/voucher.pdf?ref=${encodeURIComponent(b.bookingReference)}&t=${encodeURIComponent(b.voucherToken)}`}
                     download={`frost-peak-voucher-${b.bookingReference}.pdf`}
-                    className="inline-flex h-10 items-center rounded-full px-5 text-sm text-ocean-700 ring-1 ring-obsidian-900/15 hover:bg-ocean-50"
+                    className="inline-flex h-10 items-center rounded-none border border-obsidian-900/20 px-5 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-white"
                   >
                     Download PDF
                   </a>
@@ -804,14 +804,14 @@ export function PackageCheckout({
             <a
               href={requestHref}
               {...newTab}
-              className="inline-flex h-11 items-center rounded-full bg-obsidian-950 px-6 text-sm text-white hover:bg-obsidian-900"
+              className="inline-flex h-11 items-center rounded-none bg-obsidian-900 px-6 text-xs uppercase tracking-[0.14em] text-alabaster hover:bg-obsidian-800"
             >
               Contact us
             </a>
             <button
               type="button"
               onClick={() => setUnavailableDismissed(blockedKey)}
-              className="inline-flex h-11 items-center rounded-full px-6 text-sm text-ocean-700 ring-1 ring-obsidian-900/15 hover:bg-ocean-50"
+              className="inline-flex h-11 items-center rounded-none border border-obsidian-900/20 px-6 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-alabaster"
             >
               {picks.some(Boolean) ? "Change my dates" : "Close"}
             </button>

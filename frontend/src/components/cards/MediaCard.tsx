@@ -13,13 +13,13 @@ import { ArrowRight } from "lucide-react";
 
 /** The dark content panel under a card photo: square, hairline border, no top border. */
 export const CARD_PANEL =
-  "flex flex-1 flex-col border border-t-0 border-white/[0.12] bg-[#161a1d] px-5 pb-5 pt-5 text-white transition-colors duration-500 group-hover:border-summit-400/40 sm:px-6";
+  "flex flex-1 flex-col border border-t-0 border-white/[0.14] bg-[#121315] px-5 pb-5 pt-5 text-white transition-colors duration-500 group-hover:border-summit-300/45 sm:px-6";
 /** Small uppercase line above a card title (location or category). */
-export const CARD_EYEBROW = "mb-2 flex min-w-0 items-center gap-1 text-[0.7rem] uppercase tracking-[0.16em] text-white/60";
-/** Card title: uppercase, tracked, two lines at most. */
-export const CARD_TITLE = "line-clamp-2 text-base font-normal uppercase leading-snug tracking-[0.14em] text-white";
+export const CARD_EYEBROW = "mb-2 flex min-w-0 items-center gap-1 text-[0.7rem] uppercase tracking-[0.18em] text-summit-200/80";
+/** Card title: editorial serif display, two lines at most. */
+export const CARD_TITLE = "line-clamp-2 font-serif text-lg font-light leading-snug tracking-wide text-white";
 /** Label over a card photo. */
-export const CARD_BADGE = "bg-obsidian-950/70 px-2.5 py-1 text-[0.7rem] uppercase tracking-[0.12em] text-white backdrop-blur-md";
+export const CARD_BADGE = "bg-[#0b0c0d]/80 px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.16em] text-[#f3eee7] backdrop-blur-md";
 
 /** Rectangular photo block at the top of a card; zooms slightly on hover of the card (group). */
 export function CardMedia({
@@ -123,7 +123,7 @@ export function MediaCard({
             <span className="flex items-center justify-between gap-3 border-t border-white/[0.1] pt-3">
               <span className="text-xs uppercase tracking-[0.16em] text-white/85">{cta}</span>
               <span
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-summit-200 ring-1 ring-summit-200/40 transition-colors duration-300 group-hover:bg-summit-200 group-hover:text-obsidian-900"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-summit-200 ring-1 ring-white/25 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900"
                 aria-hidden="true"
               >
                 <ArrowRight className="h-3.5 w-3.5" />

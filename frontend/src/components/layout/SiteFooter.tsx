@@ -127,7 +127,7 @@ function CanmoreTime() {
     return () => window.clearInterval(t);
   }, []);
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/85">
+    <p className="inline-flex items-center gap-2 rounded-none border border-white/15 px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] text-white/85">
       <span className="relative flex h-2 w-2" aria-hidden="true">
         <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -155,7 +155,7 @@ function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] })
           {heading}
           <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
         </button>
-        <span className="hidden text-sm uppercase tracking-[0.18em] text-summit-300 lg:block">{heading}</span>
+        <span className="hidden font-serif text-base italic tracking-wide text-summit-200 lg:block">{heading}</span>
       </h2>
       <ul id={id} className={`space-y-1 pb-4 lg:block lg:space-y-1.5 lg:pb-0 ${open ? "block" : "hidden"}`}>
         {links.map((link) => (
@@ -164,7 +164,7 @@ function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] })
               href={link.href}
               rel={link.external ? "noopener noreferrer" : link.nofollow ? "nofollow" : undefined}
               target={link.external ? "_blank" : undefined}
-              className="group inline-flex items-center gap-1.5 py-1 text-base font-light text-white/75 transition-colors hover:text-white"
+              className="group inline-flex items-center gap-1.5 py-1 text-sm font-light tracking-wide text-white/75 transition-colors hover:text-white"
             >
               {link.label}
               {link.external && <span className="sr-only"> (opens in a new tab)</span>}
@@ -195,13 +195,13 @@ export function SiteFooter() {
   };
 
   return (
-    <div className="bg-obsidian-950 text-white">
+    <div className="bg-[#0b0c0d] text-white">
       {/* 1. Closing banner */}
       {!task && (
       <div className="mx-auto max-w-7xl px-page pt-12 sm:pt-16">
         <section
           aria-labelledby="footer-plan-heading"
-          className="relative isolate overflow-hidden rounded-none px-6 py-12 sm:px-12 sm:py-16"
+          className="relative isolate overflow-hidden rounded-none border border-white/15 px-6 py-12 sm:px-12 sm:py-16"
           data-reveal="clip"
         >
           <Image
@@ -212,10 +212,10 @@ export function SiteFooter() {
             className="-z-10 object-cover"
             data-parallax="10"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-950/80 via-ocean-950/65 to-ocean-950/20" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d]/85 via-[#0b0c0d]/65 to-[#0b0c0d]/20" />
           <div className="max-w-xl">
-            <p className="text-sm uppercase tracking-[0.22em] text-summit-300">Your Rockies experience starts here</p>
-            <h2 id="footer-plan-heading" className="mt-3 text-balance text-3xl font-light leading-tight tracking-tight text-white sm:text-5xl">
+            <p className="text-xs uppercase tracking-[0.26em] text-summit-200">Your Rockies experience starts here</p>
+            <h2 id="footer-plan-heading" className="mt-3 text-balance font-serif text-3xl font-light leading-tight tracking-tight text-white sm:text-5xl">
               Where Will Your Journey Take You?
             </h2>
             <p className="mt-4 text-lg font-light leading-relaxed text-white/85">
@@ -223,13 +223,13 @@ export function SiteFooter() {
               you choose.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/search" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-full px-6 text-base">
+              <Link href="/search" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
                 <Search className="h-4 w-4" aria-hidden="true" />
                 Find a tour
               </Link>
               <Link
                 href="/concierge"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 text-base text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 bg-white/[0.06] px-6 text-xs uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:bg-white/15"
               >
                 <Sparkles className="h-4 w-4 text-summit-300" aria-hidden="true" />
                 Ask AI concierge
@@ -237,13 +237,13 @@ export function SiteFooter() {
             </div>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Contact Frost Peak">
               <li>
-                <a href="tel:+13688899988" className="inline-flex h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm text-white backdrop-blur-md hover:bg-white/20">
+                <a href="tel:+13688899988" className="inline-flex h-10 items-center gap-2 rounded-none border border-white/15 bg-white/[0.05] px-4 text-sm text-white backdrop-blur-md hover:border-white/35 hover:bg-white/10">
                   <Phone className="h-4 w-4 text-summit-300" aria-hidden="true" />
                   +1 (368) 889-9988
                 </a>
               </li>
               <li>
-                <a href="mailto:support@frostpeaktours.com" className="inline-flex h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm text-white backdrop-blur-md hover:bg-white/20">
+                <a href="mailto:support@frostpeaktours.com" className="inline-flex h-10 items-center gap-2 rounded-none border border-white/15 bg-white/[0.05] px-4 text-sm text-white backdrop-blur-md hover:border-white/35 hover:bg-white/10">
                   <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
                   support@frostpeaktours.com
                 </a>
@@ -295,7 +295,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${s.name} (opens in a new tab)`}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-summit-200 hover:bg-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/15 text-white/80 transition-all duration-300 hover:border-summit-200 hover:bg-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300"
                 >
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
                     <path d={s.path} />
@@ -309,7 +309,7 @@ export function SiteFooter() {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm text-white/85 transition-colors hover:border-summit-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500 lg:hidden"
+            className="inline-flex w-fit items-center gap-2 rounded-none border border-white/15 px-4 py-2.5 text-sm text-white/85 transition-colors hover:border-summit-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 lg:hidden"
           >
             <Star className="h-4 w-4 fill-summit-500 text-summit-500" aria-hidden="true" />
             Leave a review on Google
@@ -329,7 +329,7 @@ export function SiteFooter() {
         <ul className="grid gap-px overflow-hidden rounded-none border border-white/10 bg-white/10 sm:grid-cols-3" aria-label="Booking with Frost Peak">
           {PROMISES.map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-center gap-3.5 bg-obsidian-950 px-5 py-5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-summit-500/15 text-summit-400">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-white/15 text-summit-200">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="text-sm leading-snug text-white/85">{text}</span>
@@ -360,7 +360,7 @@ export function SiteFooter() {
       {!task && (
       <div className="overflow-hidden" aria-hidden="true">
         <p
-          className="mx-auto max-w-7xl select-none whitespace-nowrap px-page pt-8 text-center text-[17vw] font-light leading-none tracking-tighter text-transparent [-webkit-background-clip:text] [background-clip:text] [background-image:linear-gradient(180deg,rgba(255,255,255,0.18),rgba(255,255,255,0.02))] lg:text-[13.5rem]"
+          className="mx-auto max-w-7xl select-none whitespace-nowrap px-page pt-8 text-center font-serif text-[16vw] font-light leading-none tracking-tight text-transparent [-webkit-background-clip:text] [background-clip:text] [background-image:linear-gradient(180deg,rgba(243,238,231,0.16),rgba(243,238,231,0.02))] lg:text-[12.5rem]"
           data-reveal
         >
           Frost Peak
@@ -386,7 +386,7 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={toTop}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/15 px-4 text-sm text-white/85 transition-colors hover:border-white/40 hover:text-white self-end ml-auto"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-none border border-white/15 px-4 text-xs uppercase tracking-[0.14em] text-white/85 transition-colors hover:border-white/40 hover:text-white self-end ml-auto"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
             Back to top

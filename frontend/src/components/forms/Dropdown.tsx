@@ -26,9 +26,9 @@ type Variant = "field" | "pill" | "bare";
 
 const TRIGGER: Record<Variant, string> = {
   field:
-    "h-12 w-full rounded-2xl border border-obsidian-900/10 bg-white px-4 text-base text-obsidian-900 hover:border-obsidian-900/30 focus-visible:border-ocean-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600/30",
-  pill: "h-11 w-full rounded-full border border-obsidian-900/10 bg-white px-4 text-sm text-obsidian-900 hover:border-obsidian-900/30 focus-visible:border-ocean-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600/30",
-  bare: "mt-0.5 w-full rounded-md bg-transparent text-base text-obsidian-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600/40",
+    "h-12 w-full rounded-none border border-obsidian-900/15 bg-white px-4 text-base text-obsidian-900 hover:border-obsidian-900/45 focus-visible:border-obsidian-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-obsidian-900",
+  pill: "h-11 w-full rounded-none border border-obsidian-900/15 bg-white px-4 text-sm text-obsidian-900 hover:border-obsidian-900/45 focus-visible:border-obsidian-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-obsidian-900",
+  bare: "mt-0.5 w-full rounded-none bg-transparent text-base text-obsidian-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-obsidian-900/50",
 };
 
 export function Dropdown({
@@ -294,12 +294,12 @@ export function Dropdown({
           <div
             ref={panel}
             style={{ position: "fixed", left: pos.left, width: pos.width, maxHeight: pos.maxHeight, ...(pos.up ? { bottom: window.innerHeight - pos.top } : { top: pos.top }) }}
-            className={`z-[60] flex flex-col overflow-hidden rounded-2xl bg-white text-obsidian-900 shadow-[0_24px_60px_-20px_rgba(12,31,33,0.45)] ring-1 ring-obsidian-900/10 motion-safe:animate-[vcDropIn_160ms_ease-out] ${
+            className={`z-[60] flex flex-col overflow-hidden rounded-none border border-obsidian-900/15 bg-white text-obsidian-900 shadow-[0_24px_60px_-20px_rgba(12,31,33,0.45)] motion-safe:animate-[vcDropIn_160ms_ease-out] ${
               pos.up ? "origin-bottom" : "origin-top"
             }`}
           >
             {searchable && (
-              <div className="border-b border-obsidian-900/[0.06] p-2">
+              <div className="border-b border-obsidian-900/10 p-2">
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
                   <input
@@ -314,7 +314,7 @@ export function Dropdown({
                     aria-controls={listId}
                     aria-activedescendant={activeId}
                     autoComplete="off"
-                    className="h-10 w-full rounded-xl bg-obsidian-50 pl-9 pr-3 text-base text-obsidian-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600/40"
+                    className="h-10 w-full rounded-none bg-alabaster pl-9 pr-3 text-base text-obsidian-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-obsidian-900"
                   />
                 </div>
               </div>
@@ -333,11 +333,11 @@ export function Dropdown({
                     aria-disabled={o.disabled || undefined}
                     onPointerMove={() => !o.disabled && setActive(i)}
                     onClick={() => choose(o)}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-xl px-3 py-2.5 text-base ${i === active ? "bg-ocean-50" : ""} ${
+                    className={`flex cursor-pointer items-start gap-2.5 rounded-none px-3 py-2.5 text-base ${i === active ? "bg-alabaster" : ""} ${
                       o.disabled ? "cursor-not-allowed text-slate-400" : ""
                     }`}
                   >
-                    <Check className={`mt-1 h-4 w-4 shrink-0 text-ocean-600 ${isSel ? "" : "invisible"}`} aria-hidden="true" />
+                    <Check className={`mt-1 h-4 w-4 shrink-0 text-obsidian-900 ${isSel ? "" : "invisible"}`} aria-hidden="true" />
                     <span className="min-w-0">
                       <span className={`block ${isSel ? "text-obsidian-900" : ""}`}>{o.label}</span>
                       {o.description && <span className={`block text-sm ${o.disabled ? "text-slate-400" : "text-slate-600"}`}>{o.description}</span>}

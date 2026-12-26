@@ -24,8 +24,8 @@ export function TrustBar() {
     </ul>
   );
   return (
-    <section aria-labelledby="trust-heading" className="border-y border-obsidian-900/[0.06] bg-white py-12">
-      <h2 id="trust-heading" className="mb-8 px-page text-center text-sm uppercase tracking-[0.22em] text-slate-600">
+    <section aria-labelledby="trust-heading" className="border-y border-obsidian-900/10 bg-alabaster py-12">
+      <h2 id="trust-heading" className="mb-8 px-page text-center text-xs uppercase tracking-[0.26em] text-obsidian-700">
         Reviewed and booked by travellers on
       </h2>
       <div className="vc-marquee relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">

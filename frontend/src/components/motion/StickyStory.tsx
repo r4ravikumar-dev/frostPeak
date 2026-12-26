@@ -103,11 +103,11 @@ export function StickyStory({ chapters, tone = "dark" }: { chapters: StoryChapte
               <CardMedia src={c.image} alt={c.imageAlt} sizes="100vw" aspect="aspect-[4/3] sm:aspect-[16/9]" blurDataURL={c.blurDataURL} />
             </div>
             <div
-              className={`border border-t-0 px-5 py-6 sm:px-6 lg:border-0 lg:bg-transparent lg:p-0 ${dark ? "border-white/[0.12] bg-[#161a1d]" : "border-obsidian-900/[0.08] bg-white"}`}
+              className={`border border-t-0 px-5 py-6 sm:px-6 lg:border-0 lg:bg-transparent lg:p-0 ${dark ? "border-white/[0.14] bg-[#121315]" : "border-obsidian-900/12 bg-white"}`}
               data-reveal
             >
-              <p className={`text-sm uppercase tracking-[0.22em] ${dark ? "text-summit-300" : "text-ocean-600"}`}>{c.eyebrow}</p>
-              <h3 className={`mt-3 text-2xl font-light leading-tight sm:text-4xl lg:text-5xl ${dark ? "text-white" : "text-obsidian-900"}`}>
+              <p className={`text-xs uppercase tracking-[0.26em] ${dark ? "text-summit-200" : "text-obsidian-700"}`}>{c.eyebrow}</p>
+              <h3 className={`mt-3 font-serif text-2xl font-light leading-tight sm:text-4xl lg:text-5xl ${dark ? "text-white" : "text-obsidian-900"}`}>
                 {c.title}
               </h3>
               <p className={`mt-4 max-w-xl text-base font-light sm:text-lg lg:mt-5 leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"}`}>{c.body}</p>
@@ -116,7 +116,7 @@ export function StickyStory({ chapters, tone = "dark" }: { chapters: StoryChapte
                   {c.facts.map((f) => (
                     <li
                       key={f}
-                      className={`rounded-full border px-3.5 py-1.5 text-sm ${dark ? "border-white/20 text-slate-200" : "border-obsidian-900/10 text-obsidian-700"}`}
+                      className={`rounded-none border px-3.5 py-1.5 text-xs uppercase tracking-[0.12em] ${dark ? "border-white/20 text-slate-200" : "border-obsidian-900/15 text-obsidian-800"}`}
                     >
                       {f}
                     </li>
@@ -128,8 +128,8 @@ export function StickyStory({ chapters, tone = "dark" }: { chapters: StoryChapte
                   {c.cta && (
                     <Link
                       href={c.cta.href}
-                      className={`group inline-flex items-center gap-2 border-b pb-1 text-base ${
-                        dark ? "border-summit-500 text-white" : "border-ocean-600 text-obsidian-900"
+                      className={`group inline-flex items-center gap-2 border-b pb-1 text-xs uppercase tracking-[0.16em] ${
+                        dark ? "border-summit-300 text-white" : "border-obsidian-900 text-obsidian-900"
                       }`}
                     >
                       {c.cta.label}

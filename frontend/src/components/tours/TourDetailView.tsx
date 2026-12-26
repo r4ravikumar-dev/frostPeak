@@ -101,7 +101,7 @@ function EnquiryPanel({ tour }: { tour: TourWithAvailability }) {
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-ocean-500/10 border border-ocean-500/30 text-obsidian-900 text-xs space-y-1.5">
+      <div className="p-4 rounded-none bg-alabaster border border-obsidian-900/15 text-obsidian-900 text-xs space-y-1.5">
         <div className="flex items-center gap-2 font-bold">
           <Calendar className="w-4 h-4 text-ocean-600" />
           <span>Built Around Your Dates</span>
@@ -122,10 +122,10 @@ function EnquiryPanel({ tour }: { tour: TourWithAvailability }) {
                 role="radio"
                 aria-checked={v.id === vehicleId}
                 onClick={() => setVehicleId(v.id)}
-                className={`p-3 rounded-xl border text-left text-sm transition-colors ${
+                className={`p-3 rounded-none border text-left text-sm transition-colors ${
                   v.id === vehicleId
-                    ? "border-ocean-500 bg-ocean-500/10 text-obsidian-900"
-                    : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-obsidian-900 bg-alabaster text-obsidian-900"
+                    : "border-obsidian-900/15 bg-white text-slate-600 hover:bg-alabaster-50"
                 }`}
               >
                 <span className="font-semibold block">{v.label}</span>
@@ -141,16 +141,16 @@ function EnquiryPanel({ tour }: { tour: TourWithAvailability }) {
       <div className="space-y-3 pt-2">
         <Link
           href={`/contact-us?${params.toString()}`}
-          className="w-full py-4 rounded-xl font-bold text-xs uppercase tracking-widest text-obsidian-900 golden-summit-btn flex items-center justify-center gap-2 shadow-lg transition-all"
+          className="w-full py-4 rounded-none font-medium text-xs uppercase tracking-[0.16em] text-alabaster bg-obsidian-900 hover:bg-obsidian-800 flex items-center justify-center gap-2 transition-colors"
         >
           <Send className="w-4 h-4" />
           <span>Request This Tour</span>
         </Link>
         <Link
           href="/concierge"
-          className="w-full py-3 rounded-xl font-medium text-xs text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-2 transition-colors"
+          className="w-full py-3 rounded-none font-medium text-xs uppercase tracking-[0.14em] text-obsidian-900 bg-white border border-obsidian-900/20 hover:bg-alabaster flex items-center justify-center gap-2 transition-colors"
         >
-          <Sparkles className="w-4 h-4 text-ocean-600" />
+          <Sparkles className="w-4 h-4 text-obsidian-700" />
           <span>Plan with the AI Concierge</span>
         </Link>
         {tour.category === "MULTIDAY" && BANFF_ELITE_URL && (
@@ -158,10 +158,10 @@ function EnquiryPanel({ tour }: { tour: TourWithAvailability }) {
             href={BANFF_ELITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3 rounded-xl font-medium text-xs text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 rounded-none font-medium text-xs uppercase tracking-[0.14em] text-obsidian-900 bg-white border border-obsidian-900/20 hover:bg-alabaster flex items-center justify-center gap-2 transition-colors"
           >
             <span>Plan Your Journey with Banff Elite</span>
-            <ArrowUpRight className="w-4 h-4 text-ocean-600" aria-hidden="true" />
+            <ArrowUpRight className="w-4 h-4 text-obsidian-700" aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         )}
@@ -192,18 +192,18 @@ function PartySizeStepper({
 }) {
   if (compact) {
     const btn =
-      "w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40";
+      "w-9 h-9 rounded-none bg-white border border-obsidian-900/15 flex items-center justify-center font-medium text-obsidian-900 hover:bg-alabaster disabled:opacity-40";
     return (
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="block text-xs font-bold uppercase tracking-wider text-slate-700">{label}</span>
+          <span className="block text-xs font-medium uppercase tracking-[0.14em] text-obsidian-900">{label}</span>
           <span className="block text-xs text-slate-500">{hint}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 p-1">
+        <div className="flex shrink-0 items-center gap-2 rounded-none border border-obsidian-900/15 bg-alabaster-50 p-1">
           <button type="button" aria-label={`Fewer ${unit[1].toLowerCase()}`} onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className={btn}>
             -
           </button>
-          <span className="w-6 text-center text-base font-bold tabular-nums text-slate-900" aria-live="polite">
+          <span className="w-6 text-center text-base font-medium tabular-nums text-obsidian-900" aria-live="polite">
             {value}
             <span className="sr-only"> {value === 1 ? unit[0] : unit[1]}</span>
           </span>
@@ -216,21 +216,21 @@ function PartySizeStepper({
   }
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700">
+      <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.14em] text-obsidian-900">
         <span>{label}</span>
         <span className="text-slate-500 font-normal normal-case tracking-normal">{hint}</span>
       </div>
-      <div className="flex items-center justify-between p-1.5 rounded-xl border border-slate-300 bg-slate-50">
+      <div className="flex items-center justify-between p-1.5 rounded-none border border-obsidian-900/15 bg-alabaster-50">
         <button
           type="button"
           aria-label={`Fewer ${unit[1].toLowerCase()}`}
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={value <= min}
-          className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+          className="w-10 h-10 rounded-none bg-white border border-obsidian-900/15 flex items-center justify-center font-medium text-obsidian-900 hover:bg-alabaster disabled:opacity-40"
         >
           -
         </button>
-        <span className="font-bold text-base text-slate-900" aria-live="polite">
+        <span className="font-medium text-base text-obsidian-900" aria-live="polite">
           {value} {value === 1 ? unit[0] : unit[1]}
         </span>
         <button
@@ -238,7 +238,7 @@ function PartySizeStepper({
           aria-label={`More ${unit[1].toLowerCase()}`}
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={value >= max}
-          className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+          className="w-10 h-10 rounded-none bg-white border border-obsidian-900/15 flex items-center justify-center font-medium text-obsidian-900 hover:bg-alabaster disabled:opacity-40"
         >
           +
         </button>
@@ -492,7 +492,7 @@ export function TourDetailView({
         ];
 
   return (
-    <div className="min-h-screen bg-obsidian-50 text-obsidian-900">
+    <div className="min-h-screen bg-alabaster text-obsidian-900">
       {/* Tour text is editable in the admin, so "<" is escaped (JsonLd) and can't close the script. */}
       <JsonLd data={jsonLd} />
       {siteOrigin && (
@@ -511,7 +511,7 @@ export function TourDetailView({
           (GetYourGuide / Viator product page order). */}
       <section className="mx-auto max-w-7xl px-page pb-8 pt-8 sm:pt-10">
         <nav aria-label="Breadcrumb" className="mb-5">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
+          <ol className="flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-600">
             <li>
               <Link href="/" className="hover:text-obsidian-900 hover:underline">
                 Home
@@ -536,7 +536,7 @@ export function TourDetailView({
 
         <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-4xl">
-            <h1 className="text-balance text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl motion-safe:animate-[fadeUp_800ms_ease-out]">
+            <h1 className="font-serif text-balance text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl motion-safe:animate-[fadeUp_800ms_ease-out]">
               {tour.title}
             </h1>
             {/* Trust signals (owner's doc, 2026-11-04): rating · reviews · group size · free cancellation */}
@@ -578,18 +578,18 @@ export function TourDetailView({
             {/* The "On this page" bar spans this column only, so it never slides over the booking panel. */}
             <TourSectionNav />
             {/* Key facts as icon rows (Civitatis / Expedia "Features") */}
-            <ul aria-label="Key facts" className="grid grid-cols-1 gap-x-8 gap-y-5 rounded-none bg-white p-6 ring-1 ring-obsidian-900/[0.07] sm:grid-cols-2 sm:p-8" data-stagger>
+            <ul aria-label="Key facts" className="grid grid-cols-1 gap-x-8 gap-y-5 rounded-none border border-obsidian-900/12 bg-white p-6 sm:grid-cols-2 sm:p-8" data-stagger>
               {facts.map((fact) => (
                 <li key={fact.label} className="flex items-start gap-3.5">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ocean-50 text-ocean-700">
-                    <fact.icon className="h-5 w-5" aria-hidden="true" />
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-obsidian-900/15 bg-alabaster text-obsidian-900">
+                    <fact.icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-sm text-slate-600">
+                    <span className="block text-xs uppercase tracking-[0.14em] text-slate-600">
                       {fact.label}
                       <span className="sr-only">:</span>
                     </span>
-                    <span className="block text-base text-obsidian-900">{fact.value}</span>
+                    <span className="block font-serif text-base text-obsidian-900">{fact.value}</span>
                   </span>
                 </li>
               ))}
@@ -597,10 +597,10 @@ export function TourDetailView({
                 .filter((x): x is string => Boolean(x))
                 .map((chip) => (
                   <li key={chip} className="flex items-start gap-3.5">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
-                      <Check className="h-5 w-5" aria-hidden="true" />
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-obsidian-900/15 bg-alabaster text-obsidian-900">
+                      <Check className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <span className="pt-2.5 text-base text-obsidian-900">{chip}</span>
+                    <span className="pt-2 font-serif text-base text-obsidian-900">{chip}</span>
                   </li>
                 ))}
             </ul>
@@ -616,7 +616,7 @@ export function TourDetailView({
           >
             <div
               ref={panelRef}
-              className={`${panelScrolls ? "lg:max-h-[calc(100vh-var(--vc-header-h,96px)-2rem)] lg:overflow-y-auto lg:overscroll-contain" : ""} rounded-none bg-white ring-1 ring-obsidian-900/[0.07] shadow-[0_30px_60px_-35px_rgba(12,31,33,0.4)] p-6 space-y-3.5`}
+              className={`${panelScrolls ? "lg:max-h-[calc(100vh-var(--vc-header-h,96px)-2rem)] lg:overflow-y-auto lg:overscroll-contain" : ""} rounded-none border border-obsidian-900/18 bg-white p-6 space-y-3.5`}
             >
               <div className="border-b border-slate-100 pb-3">
                 <PriceTag
@@ -663,22 +663,22 @@ export function TourDetailView({
                   />
                   <Link
                     href={`/contact-us?${new URLSearchParams({ tour: tour.slug, guests: String(partySize) }).toString()}`}
-                    className="golden-summit-btn flex h-14 w-full items-center justify-center gap-2 rounded-full text-base text-obsidian-900"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-none bg-obsidian-900 text-xs font-medium uppercase tracking-[0.16em] text-alabaster transition-colors hover:bg-obsidian-800"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Request your date
                   </Link>
                   <Link
                     href="/concierge"
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white text-base text-slate-700 transition-colors hover:bg-slate-50"
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-none border border-obsidian-900/20 bg-white text-xs font-medium uppercase tracking-[0.14em] text-obsidian-900 transition-colors hover:bg-alabaster"
                   >
-                    <Sparkles className="h-4 w-4 text-ocean-600" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 text-obsidian-700" aria-hidden="true" />
                     Ask the AI concierge
                   </Link>
-                  <p className="flex items-start gap-2.5 rounded-2xl bg-ocean-50 p-4 text-sm leading-relaxed text-obsidian-800">
-                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-ocean-700" aria-hidden="true" />
+                  <p className="flex items-start gap-2.5 rounded-none border border-obsidian-900/15 bg-alabaster p-4 text-sm leading-relaxed text-obsidian-900">
+                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-obsidian-800" aria-hidden="true" />
                     <span>
-                      <span className="block text-base text-obsidian-900">Dates on request</span>
+                      <span className="block font-serif text-base text-obsidian-900">Dates on request</span>
                       This season&rsquo;s dates are being scheduled. Tell us your day and party size and we&rsquo;ll
                       confirm availability, usually within a day.
                     </span>
@@ -848,7 +848,7 @@ export function TourDetailView({
                             }
                           : { guests: String(adults + children), adults: String(adults), children: String(children), ...(infants > 0 ? { infants: String(infants) } : {}) }),
                       }).toString()}`}
-                      className="w-full h-13 py-4 rounded-full text-base font-medium text-obsidian-900 golden-summit-btn flex items-center justify-center gap-2 shadow-lg transition-all hover:scale-[1.01]"
+                      className="w-full h-13 py-4 rounded-none text-xs uppercase tracking-[0.16em] font-medium text-alabaster bg-obsidian-900 hover:bg-obsidian-800 flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>Book now</span>
                       <ChevronRight className="w-4 h-4" />
@@ -856,7 +856,7 @@ export function TourDetailView({
 
                     <Link
                       href="/concierge"
-                      className="w-full min-h-10 py-2.5 rounded-xl font-medium text-xs text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-2 transition-colors"
+                      className="w-full min-h-10 py-2.5 rounded-none font-medium text-xs uppercase tracking-[0.14em] text-obsidian-900 bg-white border border-obsidian-900/20 hover:bg-alabaster flex items-center justify-center gap-2 transition-colors"
                     >
                       <Sparkles className="w-4 h-4 text-ocean-600" />
                       <span>Custom Inquiries &amp; Concierge</span>

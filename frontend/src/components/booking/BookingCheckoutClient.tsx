@@ -1389,10 +1389,10 @@ export function BookingCheckoutClient({
               <HStack gap={3} vAlign="center" wrap="wrap">
                 <StackItem size="fill">
                   <div>
-                    <p className="text-sm uppercase tracking-[0.22em] text-ocean-600">
+                    <p className="text-xs uppercase tracking-[0.26em] text-obsidian-700">
                       {confirmed ? "Booking confirmed" : "Checkout"}
                     </p>
-                    <h1 className="mt-2 text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+                    <h1 className="mt-2 font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
                       {experienceTitle}
                     </h1>
                     <p className="mt-1.5 text-base text-slate-600">
@@ -1817,8 +1817,8 @@ export function BookingCheckoutClient({
                                 ).map((option) => (
                                   <label
                                     key={option.value}
-                                    className={`flex cursor-pointer gap-3 rounded-xl p-3 ring-1 transition-colors ${
-                                      plan === option.value ? "bg-ocean-50 ring-ocean-600" : "ring-obsidian-900/[0.12] hover:bg-obsidian-50"
+                                    className={`flex cursor-pointer gap-3 rounded-none p-3 ring-1 transition-colors ${
+                                      plan === option.value ? "bg-alabaster ring-obsidian-900" : "ring-obsidian-900/15 hover:bg-alabaster-50"
                                     }`}
                                   >
                                     <input
@@ -1827,7 +1827,7 @@ export function BookingCheckoutClient({
                                       value={option.value}
                                       checked={plan === option.value}
                                       onChange={() => setPaymentPlan(option.value)}
-                                      className="mt-1 h-4 w-4 accent-ocean-700"
+                                      className="mt-1 h-4 w-4 accent-obsidian-900"
                                     />
                                     <span className="flex flex-col gap-1">
                                       <span className="text-sm font-semibold text-obsidian-900">{option.title}</span>

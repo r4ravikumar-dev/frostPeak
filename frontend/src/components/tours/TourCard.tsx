@@ -142,7 +142,7 @@ export function TourCard({
         />
         <div className="absolute inset-x-0 top-0 flex flex-wrap gap-1.5 p-3">
           {award ? (
-            <span className="bg-summit-200 px-2.5 py-1 text-[0.7rem] uppercase tracking-[0.12em] text-obsidian-900">{award}</span>
+            <span className="bg-alabaster px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.14em] text-obsidian-900">{award}</span>
           ) : (
               <span className={CARD_BADGE}>
                 {CATEGORY_LABEL[tour.category] ?? tour.category}
@@ -256,7 +256,7 @@ export function TourCard({
                 </div>
               )}
             </div>
-            <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-summit-200/40 text-summit-200 transition-colors duration-300 group-hover:bg-summit-200 group-hover:text-obsidian-900" aria-hidden="true">
+            <span className="mb-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center ring-1 ring-white/25 text-summit-200 transition-colors duration-300 group-hover:bg-alabaster group-hover:text-obsidian-900" aria-hidden="true">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </div>

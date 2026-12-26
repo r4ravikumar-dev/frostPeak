@@ -62,9 +62,9 @@ export function GalleryBrowser({ photos, areas }: { photos: GalleryPhoto[]; area
             type="button"
             aria-pressed={area === a}
             onClick={() => setArea(a)}
-            className={`min-h-11 shrink-0 rounded-full border px-5 text-sm transition-colors ${
-              area === a ? "border-obsidian-900 bg-obsidian-900 text-white" : "border-obsidian-900/10 bg-white text-obsidian-900 hover:border-obsidian-900/40"
-            }`}
+              className={`min-h-11 shrink-0 rounded-none border px-5 text-xs uppercase tracking-[0.14em] transition-colors ${
+                area === a ? "border-obsidian-900 bg-obsidian-900 text-alabaster" : "border-obsidian-900/15 bg-white text-obsidian-900 hover:border-obsidian-900/45"
+              }`}
           >
             {a}
           </button>
@@ -93,7 +93,7 @@ export function GalleryBrowser({ photos, areas }: { photos: GalleryPhoto[]; area
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
                 />
-                <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-obsidian-900 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+                <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-none bg-alabaster text-obsidian-900 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
                   <Expand className="h-4 w-4" />
                 </span>
               </button>

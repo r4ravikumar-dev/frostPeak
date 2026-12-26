@@ -33,22 +33,26 @@ export function MotionRuntime() {
       el.querySelectorAll<HTMLElement>("[data-count-to]").forEach(countUp);
     };
 
-    // An element reveals once 8% of it is in view. A list taller than the screen (the hotel
-    // pickup finder's 43 cards, about 6,000px) may never show 8% of itself at once after a
-    // client-side navigation, so it stayed invisible until a filter shortened it (owner's PDF,
-    // 2026-11-14, Bug #005): tall elements reveal as soon as any part enters the view.
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const tall = entry.boundingClientRect.height > (entry.rootBounds?.height ?? window.innerHeight) * 0.5;
-          if (entry.intersectionRatio < 0.08 && !tall) continue;
           revealNow(entry.target);
           io.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: [0, 0.08] },
+      { rootMargin: "160px 0px 160px 0px", threshold: 0 },
     );
+
+    const revealVisible = () => {
+      const limit = window.innerHeight + 160;
+      document.querySelectorAll<HTMLElement>(`${REVEAL}:not([data-shown])`).forEach((el) => {
+        if (el.getBoundingClientRect().top <= limit) {
+          revealNow(el);
+          io.unobserve(el);
+        }
+      });
+    };
 
     // Per run, not a DOM flag: a remount (Strict Mode, fast refresh) must rebind everything.
     const bound = new WeakSet<Element>();
@@ -60,8 +64,8 @@ export function MotionRuntime() {
           Array.from(el.children).forEach((child, i) => (child as HTMLElement).style.setProperty("--i", String(i)));
         }
         if (el.dataset.revealDelay) el.style.setProperty("--reveal-delay", `${el.dataset.revealDelay}ms`);
-        // On first load, whatever is already on screen stays put rather than blinking out.
-        if (initial && el.getBoundingClientRect().top < window.innerHeight) {
+        // On first load, whatever is already in or above the viewport stays visible.
+        if (initial && el.getBoundingClientRect().top < window.innerHeight + 120) {
           el.setAttribute("data-shown", "");
           return;
         }
@@ -71,6 +75,7 @@ export function MotionRuntime() {
 
     prepare(document, true);
     root.classList.add("vc-motion");
+    revealVisible();
 
     const mo = new MutationObserver((records) => {
       for (const r of records) {
@@ -80,16 +85,19 @@ export function MotionRuntime() {
           else prepare(n, false);
         });
       }
+      revealVisible();
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    // Parallax fallback (only where CSS scroll timelines are missing).
+    // Reveal sweep + parallax fallback on scroll (covers programmatic scrollTo jumps cleanly).
     let raf = 0;
     const cssTimelines = CSS.supports("animation-timeline: view()");
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
+        revealVisible();
+        if (cssTimelines) return;
         const vh = window.innerHeight;
         document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
           const box = (el.parentElement ?? el).getBoundingClientRect();
@@ -100,10 +108,8 @@ export function MotionRuntime() {
         });
       });
     };
-    if (!cssTimelines) {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     // Reduced motion switched on mid-visit: show everything and stop.
     const onReduce = () => {

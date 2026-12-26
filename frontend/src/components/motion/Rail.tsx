@@ -57,7 +57,7 @@ export function Rail({ label, children, itemClassName = "w-[80vw] max-w-[22rem] 
           onClick={() => page(-1)}
           disabled={atStart}
           aria-label={`Scroll ${label} back`}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors disabled:cursor-default disabled:hover:bg-transparent ${btn}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-none border transition-colors disabled:cursor-default disabled:hover:bg-transparent ${btn}`}
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -66,7 +66,7 @@ export function Rail({ label, children, itemClassName = "w-[80vw] max-w-[22rem] 
           onClick={() => page(1)}
           disabled={atEnd}
           aria-label={`Scroll ${label} forward`}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors disabled:cursor-default disabled:hover:bg-transparent ${btn}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-none border transition-colors disabled:cursor-default disabled:hover:bg-transparent ${btn}`}
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>

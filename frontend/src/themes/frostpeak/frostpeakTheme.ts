@@ -32,9 +32,9 @@ export const frostpeakTheme = defineTheme({
       fallbacks: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
     },
     heading: {
-      family: 'var(--font-plex-sans)',
-      fallbacks: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-      weights: {3: 'medium', 4: 'medium'},
+      family: 'var(--font-plex-serif)',
+      fallbacks: '"IBM Plex Serif", Georgia, "Times New Roman", serif',
+      weights: {1: 'light', 2: 'light', 3: 'regular', 4: 'regular'},
     },
     code: {
       family: 'var(--font-plex-mono)',
@@ -43,12 +43,15 @@ export const frostpeakTheme = defineTheme({
   },
 
   tokens: {
-    // Accent — Frost Peak teal
-    '--color-accent': ['#257780', '#6cc9d2'],
-    '--color-accent-muted': ['#2577801a', '#6cc9d226'], // 10% / 15%
-    '--color-text-accent': ['#226d75', '#7fd3db'],
-    '--color-icon-accent': ['#3a9ca6', '#6cc9d2'], // brand teal; icons need 3:1
-    '--color-on-accent': ['#ffffff', '#0e2a2d'],
+    // Accent — Frost Peak architectural charcoal & warm stone
+    '--color-accent': ['#1a1917', '#d1be96'],
+    '--color-accent-muted': ['#1a191714', '#d1be9624'],
+    '--color-text-accent': ['#1a1917', '#d1be96'],
+    '--color-icon-accent': ['#856e40', '#d1be96'],
+    '--color-on-accent': ['#f3eee7', '#0b0c0d'],
+    '--color-background-body': ['#f3eee7', '#0b0c0d'],
+    '--color-background-surface': ['#ffffff', '#121315'],
+    '--radius-element': '0px',
     // No bold type: emphasis comes from size, not weight.
     '--font-weight-semibold': '500',
     '--font-weight-bold': '500',

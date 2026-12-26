@@ -43,7 +43,7 @@ export function ProductGallery({ slides, title }: { slides: GallerySlide[]; titl
         ) : (
           <Image src={main?.src ?? ""} alt={title} fill priority sizes="(max-width: 640px) 100vw, 60vw" className="object-cover" />
         )}
-        <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1.5 text-sm text-white backdrop-blur-md">
+        <span className="pointer-events-none absolute bottom-4 left-4 rounded-none bg-[#0b0c0d]/80 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#f3eee7] backdrop-blur-md">
           {selected + 1} / {slides.length}
         </span>
       </div>
@@ -58,14 +58,14 @@ export function ProductGallery({ slides, title }: { slides: GallerySlide[]; titl
               type="button"
               onClick={() => (last ? dialog.current?.showModal() : setSelected(i))}
               aria-label={last ? `Show all ${slides.length} photos and videos` : label(s, i, slides.length, title)}
-              className={`group relative aspect-square overflow-hidden rounded-2xl bg-obsidian-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-600 lg:aspect-auto ${
+              className={`group relative aspect-square overflow-hidden rounded-none bg-obsidian-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900 lg:aspect-auto ${
                 k >= 2 ? "lg:col-start-4" : "lg:col-start-3"
               } ${k % 2 === 0 ? "lg:row-start-1" : "lg:row-start-2"}`}
             >
               <Image src={thumb(s)} alt={altOf(s, i, title)} fill sizes="(max-width: 640px) 25vw, 20vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               {s.kind === "video" && !last && (
                 <span className="absolute inset-0 flex items-center justify-center bg-black/20" aria-hidden="true">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-obsidian-900">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-none bg-alabaster text-obsidian-900">
                     <Play className="h-4 w-4 translate-x-px" />
                   </span>
                 </span>
@@ -93,7 +93,7 @@ export function ProductGallery({ slides, title }: { slides: GallerySlide[]; titl
             type="button"
             onClick={() => dialog.current?.close()}
             aria-label="Close"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-obsidian-900/10 text-obsidian-900 hover:bg-obsidian-100"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-obsidian-900/15 text-obsidian-900 hover:bg-alabaster"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -105,12 +105,12 @@ export function ProductGallery({ slides, title }: { slides: GallerySlide[]; titl
                 type="button"
                 onClick={() => pick(i)}
                 aria-label={label(s, i, slides.length, title)}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-600"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900"
               >
                 <Image src={thumb(s)} alt={altOf(s, i, title)} fill sizes="(max-width: 640px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 {s.kind === "video" && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/20" aria-hidden="true">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-obsidian-900">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-none bg-alabaster text-obsidian-900">
                       <Play className="h-4 w-4 translate-x-px" />
                     </span>
                   </span>

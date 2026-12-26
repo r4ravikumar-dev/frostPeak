@@ -12,8 +12,8 @@ import { openDatePicker } from "@/lib/utils/datePicker";
 import { guestOptions } from "@/lib/experiences";
 import { ACTIVITY_TICKETS_VISIBLE } from "@/lib/activityTickets";
 
-const SEGMENT = "group relative flex min-w-0 flex-col justify-center rounded-none px-4 py-1.5 transition-colors hover:bg-obsidian-50 focus-within:bg-obsidian-50";
-const LABEL = "flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-slate-600";
+const SEGMENT = "group relative flex min-w-0 flex-col justify-center rounded-none px-4 py-2 transition-colors hover:bg-white/60 focus-within:bg-white/60";
+const LABEL = "flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-obsidian-700";
 // Dropdown's bare trigger is text-base with a top margin; the compact bar wants text-sm.
 const TRIGGER = "!mt-0 !text-sm";
 const CONTROL =
@@ -26,9 +26,9 @@ export function HeroSearch({ className = "", category }: { className?: string; c
       method="get"
       role="search"
       aria-label="Find a tour"
-      className={`grid gap-1 rounded-none bg-white p-1.5 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)] sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.85fr_auto] lg:items-stretch lg:rounded-full ${className}`}
+      className={`grid gap-1 rounded-none border border-white/25 bg-[#f3eee7]/95 p-1.5 text-left backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.85fr_auto] lg:items-stretch lg:rounded-none ${className}`}
     >
-      <div className={`${SEGMENT} lg:rounded-full`}>
+      <div className={SEGMENT}>
         <Dropdown
           key={category ?? ""}
           variant="bare"
@@ -38,7 +38,7 @@ export function HeroSearch({ className = "", category }: { className?: string; c
           triggerClassName={TRIGGER}
           label={
             <>
-              <Compass className="h-3.5 w-3.5 text-ocean-600" aria-hidden="true" />
+              <Compass className="h-3.5 w-3.5 text-obsidian-800" aria-hidden="true" />
               Experience
             </>
           }
@@ -52,14 +52,14 @@ export function HeroSearch({ className = "", category }: { className?: string; c
           ]}
         />
       </div>
-      <label className={`${SEGMENT} lg:rounded-full lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/10`}>
+      <label className={`${SEGMENT} lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/15`}>
         <span className={LABEL}>
-          <CalendarDays className="h-3.5 w-3.5 text-ocean-600" aria-hidden="true" />
+          <CalendarDays className="h-3.5 w-3.5 text-obsidian-800" aria-hidden="true" />
           Date
         </span>
         <input type="date" name="date" onClick={openDatePicker} onFocus={openDatePicker} className={CONTROL} />
       </label>
-      <div className={`${SEGMENT} lg:rounded-full lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/10`}>
+      <div className={`${SEGMENT} lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/15`}>
         <Dropdown
           variant="bare"
           name="seats"
@@ -68,7 +68,7 @@ export function HeroSearch({ className = "", category }: { className?: string; c
           triggerClassName={TRIGGER}
           label={
             <>
-              <Users className="h-3.5 w-3.5 text-ocean-600" aria-hidden="true" />
+              <Users className="h-3.5 w-3.5 text-obsidian-800" aria-hidden="true" />
               Guests
             </>
           }
@@ -78,7 +78,7 @@ export function HeroSearch({ className = "", category }: { className?: string; c
       </div>
       <button
         type="submit"
-        className="golden-summit-btn inline-flex min-h-11 items-center justify-center gap-2 rounded-none px-6 text-sm sm:col-span-2 lg:col-span-1 lg:rounded-full"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-none bg-obsidian-900 px-7 text-xs font-medium uppercase tracking-[0.18em] text-[#f3eee7] transition-colors hover:bg-obsidian-800 sm:col-span-2 lg:col-span-1"
       >
         <Search className="h-4 w-4" aria-hidden="true" />
         Search

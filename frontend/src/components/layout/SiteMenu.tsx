@@ -152,9 +152,9 @@ export function SiteMenu() {
               <X className="h-5 w-5" aria-hidden="true" />
               <span>Close</span>
             </button>
-            <Link href="/" className="inline-flex items-center gap-2.5 rounded-md text-lg text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-300">
+            <Link href="/" className="inline-flex items-center gap-2.5 text-lg text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-300">
               <BrandMark size={26} variant="white" />
-              <span>Frost Peak</span>
+              <span className="font-serif tracking-[0.04em]">Frost Peak</span>
             </Link>
           </div>
 
@@ -170,8 +170,8 @@ export function SiteMenu() {
                       onFocus={() => setActive(s.id)}
                       onClick={() => setActive(s.id)}
                       aria-current={active === s.id ? "true" : undefined}
-                      className={`group flex w-full items-center justify-between py-2.5 text-left text-4xl font-light tracking-tight transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300 ${
-                        active === s.id ? "text-white" : "text-white/45 hover:text-white/80"
+                      className={`group flex w-full items-center justify-between py-2.5 text-left font-serif text-3xl lg:text-4xl font-light tracking-tight transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300 ${
+                        active === s.id ? "text-[#f3eee7]" : "text-white/45 hover:text-white/80"
                       }`}
                     >
                       <span>{s.title}</span>
@@ -225,11 +225,11 @@ export function SiteMenu() {
                     <ul id={`menu-section-${s.id}`} hidden={!isExpanded} className="space-y-1 pb-4 pt-1">
                       {s.links.map((link) => (
                         <li key={link.href}>
-                          <Link
-                            href={link.href}
-                            {...newTab(link)}
-                            className="block rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/[0.06] hover:text-white active:bg-white/[0.1] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-300"
-                          >
+                      <Link
+                        href={link.href}
+                        {...newTab(link)}
+                        className="block px-3 py-3 text-base text-white/85 hover:bg-white/[0.06] hover:text-white active:bg-white/[0.1] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-300"
+                      >
                             <span className="font-medium text-white">{link.title}</span>
                             {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                             {link.description && (
@@ -246,7 +246,7 @@ export function SiteMenu() {
           </div>
 
           {/* Bottom row: book, call, concierge, contact - mobile stacked & responsive */}
-          <div className="flex flex-col gap-3 border-t border-white/[0.08] bg-obsidian-950/90 p-5 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:px-10 lg:px-16 sm:py-6">
+          <div className="flex flex-col gap-3 border-t border-white/[0.12] bg-[#0b0c0d]/95 p-5 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:px-10 lg:px-16 sm:py-6">
             <Link
               href="/#experiences"
               onClick={(e) => {
@@ -264,7 +264,7 @@ export function SiteMenu() {
                   }
                 }
               }}
-              className="golden-summit-btn flex h-12 items-center justify-center rounded-full px-6 text-sm font-medium"
+              className="golden-summit-btn flex h-12 items-center justify-center rounded-none px-7"
             >
               Book a tour
             </Link>

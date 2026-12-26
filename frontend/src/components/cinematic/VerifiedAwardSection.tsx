@@ -94,47 +94,27 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
   return (
     <section
       aria-labelledby="award-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#fbfaf8] via-white to-[#f8f6f0] py-16 sm:py-24 border-b border-obsidian-900/[0.06]"
+      className="relative overflow-hidden border-b border-obsidian-900/10 bg-alabaster py-16 sm:py-24"
     >
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(212,175,55,0.08),transparent_70%)]" />
-
       <div className="mx-auto max-w-7xl px-page">
-        {/* Outer Award Showcase Frame */}
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-b from-[#fffefc] via-[#fcfaf5] to-[#f7f3e8] border-2 border-[#d4af37]/45 shadow-[0_30px_90px_-20px_rgba(15,23,42,0.18),0_0_0_1px_rgba(212,175,55,0.2),inset_0_0_0_1px_rgba(255,255,255,0.9),inset_0_2px_30px_rgba(212,175,55,0.09)] p-6 sm:p-12 lg:p-16">
-          
-          {/* Guilloche Rosette Watermarks */}
-          <AwardRosette className="pointer-events-none absolute -right-24 -top-24 h-[440px] w-[440px] text-[#c99a32] opacity-[0.045] lg:opacity-[0.06]" />
-          <AwardRosette className="pointer-events-none absolute -left-28 -bottom-28 h-[400px] w-[400px] text-[#c99a32] opacity-[0.035] lg:opacity-[0.05]" />
-
-          {/* Inset Outer Hairline Border */}
+        {/* Outer Museum-Grade Architectural Award Frame (Four Seasons x Aman) */}
+        <div className="relative overflow-hidden rounded-none border border-obsidian-900/18 bg-alabaster-50 p-6 sm:p-12 lg:p-16">
+          {/* Subtle Inner Double Hairline Border */}
           <div
-            className="pointer-events-none absolute inset-2 sm:inset-3.5 lg:inset-4 rounded-[2.1rem] border border-[#d4af37]/20"
+            className="pointer-events-none absolute inset-3 sm:inset-4 lg:inset-5 rounded-none border border-summit-500/45"
             aria-hidden="true"
           />
-
-          {/* Inset Inner Certificate Border with Classical Corner Accents */}
-          <div
-            className="pointer-events-none absolute inset-3.5 sm:inset-5 lg:inset-6 rounded-[1.9rem] border border-[#d4af37]/40 border-dashed sm:border-solid"
-            aria-hidden="true"
-          >
-            {/* 4 Ornate Gold Certificate Corner Brackets */}
-            <AwardCorner className="absolute top-2 left-2 h-7 w-7 sm:h-9 sm:w-9 text-summit-500/85" />
-            <AwardCorner className="absolute top-2 right-2 h-7 w-7 sm:h-9 sm:w-9 text-summit-500/85 rotate-90" />
-            <AwardCorner className="absolute bottom-2 right-2 h-7 w-7 sm:h-9 sm:w-9 text-summit-500/85 rotate-180" />
-            <AwardCorner className="absolute bottom-2 left-2 h-7 w-7 sm:h-9 sm:w-9 text-summit-500/85 -rotate-90" />
-          </div>
 
           {/* Top Showcase Banner */}
           <div className="relative mb-6 sm:mb-12 flex items-center justify-center text-center">
             <div className="flex items-center gap-2 sm:gap-4 max-w-full">
-              <span className="hidden sm:block h-px w-8 sm:w-16 lg:w-24 bg-gradient-to-r from-transparent to-[#c99a32]/70" />
-              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-medium uppercase tracking-[0.16em] sm:tracking-[0.24em] text-[#8e6817]">
-                <Sparkles className="h-3 w-3 shrink-0 text-summit-500" />
+              <span className="hidden sm:block h-px w-8 sm:w-16 lg:w-24 bg-obsidian-900/20" />
+              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-medium uppercase tracking-[0.2em] sm:tracking-[0.26em] text-obsidian-700">
+                <Sparkles className="h-3 w-3 shrink-0 text-summit-600" />
                 <span>TripAdvisor Travellers&rsquo; Choice · Best of the Best 2026 Showcase</span>
-                <Sparkles className="h-3 w-3 shrink-0 text-summit-500" />
+                <Sparkles className="h-3 w-3 shrink-0 text-summit-600" />
               </span>
-              <span className="hidden sm:block h-px w-8 sm:w-16 lg:w-24 bg-gradient-to-l from-transparent to-[#c99a32]/70" />
+              <span className="hidden sm:block h-px w-8 sm:w-16 lg:w-24 bg-obsidian-900/20" />
             </div>
           </div>
 
@@ -143,17 +123,17 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
             
             {/* Left Column: Headline, Narrative & Proof Points */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-summit-500/40 bg-summit-500/15 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.2em] text-[#78570f] mb-4 shadow-sm" data-reveal>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-none border border-obsidian-900/15 bg-white px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-obsidian-800" data-reveal>
                 <Trophy className="h-3.5 w-3.5 text-summit-600" />
                 <span>Global Top 1% Excellence</span>
               </div>
 
               <h2
                 id="award-heading"
-                className="text-balance text-3xl font-light leading-[1.15] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl"
+                className="text-balance font-serif text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl"
                 data-reveal
               >
-                Ranked the <span className="font-normal font-serif">#6 Experience</span> in all of Canada
+                Ranked the <span className="font-normal italic font-serif">#6 Experience</span> in all of Canada
               </h2>
 
               <p className="mt-5 text-base sm:text-lg font-light leading-relaxed text-slate-600" data-reveal>
@@ -164,7 +144,7 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
 
               {/* A real guest's words about this tour, with their name and where they wrote it */}
               {quote && (
-                <figure className="mt-6 rounded-none border border-summit-500/25 bg-white/90 p-5 shadow-sm">
+                <figure className="mt-6 rounded-none border border-obsidian-900/12 bg-white p-5">
                   <div className="mb-2 flex gap-0.5" aria-label={`${quote.rating} out of 5 stars`} role="img">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -174,7 +154,7 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
                       />
                     ))}
                   </div>
-                  <blockquote className="text-base font-light leading-relaxed text-obsidian-900">
+                  <blockquote className="font-serif text-base italic font-light leading-relaxed text-obsidian-900">
                     &ldquo;{quote.body.length > 280 ? `${quote.body.slice(0, 277).trimEnd()}…` : quote.body}&rdquo;
                   </blockquote>
                   <figcaption className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
@@ -192,7 +172,7 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
               <div className="mt-8 flex flex-wrap items-center gap-4" data-reveal>
                 <Link
                   href="/banff-highlights-tour"
-                  className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-full px-7 text-sm font-medium shadow-md"
+                  className="inline-flex h-12 items-center gap-2 rounded-none bg-obsidian-900 px-7 text-xs font-medium uppercase tracking-[0.16em] text-alabaster transition-colors hover:bg-obsidian-800"
                 >
                   Book the award-winning tour
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -201,7 +181,7 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
                   href={TRIPADVISOR_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-obsidian-900/20 bg-white/80 px-6 text-sm text-obsidian-900 hover:bg-white transition-colors shadow-sm"
+                  className="inline-flex h-12 items-center gap-2 rounded-none border border-obsidian-900/25 bg-transparent px-6 text-xs font-medium uppercase tracking-[0.16em] text-obsidian-900 hover:bg-white transition-colors"
                 >
                   Read our TripAdvisor reviews
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -216,7 +196,7 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
                 href={AWARD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full max-w-md rounded-none bg-white p-6 shadow-[0_30px_70px_-25px_rgba(15,23,42,0.25)] ring-1 ring-summit-500/30 transition-transform duration-500 hover:scale-[1.02] sm:p-10"
+                className="block w-full max-w-md rounded-none border border-obsidian-900/15 bg-white p-6 transition-colors duration-300 hover:border-obsidian-900/40 sm:p-10"
               >
                 <Image
                   src="/media/badges/tripadvisor-best-of-the-best-2026.png"
@@ -226,10 +206,10 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
                   sizes="(max-width: 640px) 90vw, 400px"
                   className="h-auto w-full"
                 />
-                <p className="mt-4 text-center text-sm uppercase tracking-[0.18em] text-obsidian-900">Best of the Best 2026</p>
-                <p className="mt-2 flex items-center justify-center gap-1 text-sm text-ocean-600 underline underline-offset-4">
+                <p className="mt-4 text-center text-xs uppercase tracking-[0.22em] text-obsidian-900">Best of the Best 2026</p>
+                <p className="mt-2 flex items-center justify-center gap-1 text-xs uppercase tracking-[0.14em] text-obsidian-800 underline underline-offset-4">
                   Verify on Tripadvisor
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
                 </p>
               </a>
@@ -238,24 +218,21 @@ export function VerifiedAwardSection({ quote }: { quote?: AwardQuote | null }) {
           </div>
 
           {/* 4 Showcase Proof Pillars / Pedestals */}
-          <div className="relative mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-[#d4af37]/25">
+          <div className="relative mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-obsidian-900/12">
             <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-stagger>
               {STATS.map((s) => {
                 const StatIcon = s.icon;
                 return (
                   <div
                     key={s.label}
-                    className="group relative flex flex-col items-center text-center rounded-none bg-white/95 p-6 sm:p-7 border border-summit-500/25 shadow-sm transition-all duration-300 hover:shadow-md hover:border-summit-500/50 hover:-translate-y-0.5"
+                    className="group relative flex flex-col items-center text-center rounded-none bg-white p-6 sm:p-7 border border-obsidian-900/12 transition-colors duration-300 hover:border-obsidian-900/35"
                   >
-                    {/* Top gold accent line on pedestal */}
-                    <div className="absolute top-0 left-6 right-6 h-0.5 bg-gradient-to-r from-transparent via-summit-500 to-transparent opacity-40 group-hover:opacity-100 transition-opacity" />
-
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-summit-500/10 text-summit-600 group-hover:scale-110 transition-transform">
-                      <StatIcon className="h-5 w-5" />
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-none border border-obsidian-900/12 bg-alabaster text-obsidian-800">
+                      <StatIcon className="h-4 w-4" />
                     </div>
 
                     <dd
-                      className="whitespace-nowrap text-3xl font-light tabular-nums tracking-tight text-obsidian-900 sm:text-4xl"
+                      className="whitespace-nowrap font-serif text-3xl font-light tabular-nums tracking-tight text-obsidian-900 sm:text-4xl"
                       {...(s.to ? { "data-count-to": s.to, "data-count-suffix": s.suffix } : {})}
                     >
                       {s.value}

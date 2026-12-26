@@ -84,8 +84,8 @@ export function ReviewSlider({ reviews, tone = "light", label = "Guest reviews" 
 
   if (reviews.length === 0) return null;
 
-  const btn = `inline-flex h-11 w-11 items-center justify-center rounded-full ring-1 transition-colors disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-    dark ? "text-white ring-white/20 hover:bg-white/10 focus-visible:outline-summit-300" : "text-obsidian-900 ring-obsidian-900/15 hover:bg-obsidian-900/5 focus-visible:outline-ocean-600"
+  const btn = `inline-flex h-11 w-11 items-center justify-center rounded-none border transition-colors disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+    dark ? "border-white/20 text-white hover:bg-white/10 focus-visible:outline-summit-300" : "border-obsidian-900/20 text-obsidian-900 hover:bg-obsidian-900/5 focus-visible:outline-obsidian-900"
   }`;
 
   return (
@@ -114,10 +114,10 @@ export function ReviewSlider({ reviews, tone = "light", label = "Guest reviews" 
             className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
           >
             <figure
-              className={`flex h-full flex-col rounded-none p-6 sm:p-7 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 ${
+              className={`flex h-full flex-col rounded-none p-6 sm:p-7 transition-colors duration-300 ${
                 dark
-                  ? "bg-gradient-to-b from-[#181d21] via-[#121619] to-[#0a0d0f] ring-1 ring-white/[0.12] hover:ring-summit-400/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)]"
-                  : "bg-white ring-1 ring-obsidian-900/[0.08] shadow-[0_12px_36px_-16px_rgba(12,31,33,0.08)] hover:shadow-[0_20px_48px_-16px_rgba(12,31,33,0.14)]"
+                  ? "border border-white/[0.14] bg-[#121315] hover:border-summit-300/45"
+                  : "border border-obsidian-900/12 bg-white hover:border-obsidian-900/35"
               }`}
             >
               {r.rating != null && (
@@ -128,8 +128,8 @@ export function ReviewSlider({ reviews, tone = "light", label = "Guest reviews" 
                 </p>
               )}
               <blockquote className="flex-1">
-                <p className={`text-lg font-light ${dark ? "text-white" : "text-obsidian-900"}`}>{r.title}</p>
-                <p className={`mt-2 line-clamp-6 whitespace-pre-line text-base leading-relaxed ${dark ? "text-slate-200" : "text-slate-700"}`}>{r.body}</p>
+                <p className={`font-serif text-lg font-light ${dark ? "text-white" : "text-obsidian-900"}`}>{r.title}</p>
+                <p className={`mt-2 line-clamp-6 whitespace-pre-line text-sm leading-relaxed ${dark ? "text-slate-300" : "text-slate-700"}`}>{r.body}</p>
               </blockquote>
               <figcaption className={`mt-5 border-t pt-4 text-sm ${dark ? "border-white/10 text-slate-300" : "border-obsidian-900/[0.06] text-slate-600"}`}>
                 <span className={dark ? "text-white" : "text-obsidian-900"}>{r.authorName}</span> · {r.date}

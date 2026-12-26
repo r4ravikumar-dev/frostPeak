@@ -95,14 +95,14 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageSeoExtras path="/contact-us" />
-    <div className="bg-obsidian-50 text-obsidian-900">
+    <div className="bg-alabaster text-obsidian-900">
       {/* Hero */}
-      <section data-nav-hero className="relative isolate flex min-h-[52vh] items-end overflow-hidden bg-obsidian-950 text-white">
+      <section data-nav-hero className="relative isolate flex min-h-[52vh] items-end overflow-hidden bg-[#0b0c0d] text-white">
         <Image src="/media/photos/bow-lake-reflection.webp" alt="Bow Lake reflection on the Icefields Parkway" fill priority sizes="100vw" className="-z-10 object-cover" data-parallax="10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ocean-950 via-ocean-950/45 to-ocean-950/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/50 to-[#0b0c0d]/20" />
         <div className="mx-auto flex w-full flex-col items-center text-center max-w-7xl px-page pb-12 pt-[calc(var(--vc-nav-open-h,100px)+1.5rem)]" data-scroll-fade>
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center justify-center gap-1.5 text-sm text-slate-200">
+            <ol className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.16em] text-slate-200">
               <li>
                 <Link href="/" className="hover:text-white hover:underline">
                   Home
@@ -116,7 +116,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
               </li>
             </ol>
           </nav>
-          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="mx-auto max-w-3xl text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl motion-safe:animate-[fadeUp_900ms_ease-out]">
             {packageTitle || (requested ? "Request this tour" : "Talk to a local")}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">
@@ -137,7 +137,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
                   href={href}
                   className="group flex items-center gap-4 rounded-none bg-white p-5 ring-1 ring-obsidian-900/[0.07] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-28px_rgba(12,31,33,0.5)]"
                 >
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-summit-200 text-obsidian-900">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none bg-obsidian-900 text-alabaster">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -153,8 +153,8 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
         </aside>
 
         {/* Form */}
-        <section aria-labelledby="form-heading" className="rounded-none bg-white p-6 ring-1 ring-obsidian-900/[0.07] sm:p-10" data-reveal>
-          <h2 id="form-heading" className="text-2xl font-light text-obsidian-900 sm:text-3xl">
+        <section aria-labelledby="form-heading" className="rounded-none border border-obsidian-900/12 bg-white p-6 sm:p-10" data-reveal>
+          <h2 id="form-heading" className="font-serif text-2xl font-light text-obsidian-900 sm:text-3xl">
             Send us a message
           </h2>
           <p className="mb-8 mt-2 text-base text-slate-600">Group trips, custom private days, accessibility needs or anything else.</p>
