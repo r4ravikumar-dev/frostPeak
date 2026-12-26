@@ -1205,29 +1205,29 @@ export function PackageCheckout({
         </Section>
       </div>
 
-      <aside className={compact ? "rounded-none bg-obsidian-950 p-5 text-white" : "rounded-none bg-obsidian-950 p-6 text-white sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)]"} aria-label="Your package">
-        <p className="text-sm uppercase tracking-[0.22em] text-summit-300">{packageDisplayName(packageSlug, title)}</p>
+      <aside className={compact ? "rounded-none border border-obsidian-900/10 bg-white p-5 text-obsidian-900" : "rounded-none border border-obsidian-900/10 bg-white p-6 text-obsidian-900 sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)]"} aria-label="Your package">
+        <p className="text-sm uppercase tracking-[0.22em] text-summit-700">{packageDisplayName(packageSlug, title)}</p>
         <ul className="mt-5 space-y-4">
           {displayList.map((item) => (
-            <li key={item.day.title} className="border-b border-white/10 pb-4">
-              <p className="text-base font-medium text-white">
+            <li key={item.day.title} className="border-b border-obsidian-900/10 pb-4">
+              <p className="text-base font-medium text-obsidian-900">
                 {item.day.title}
               </p>
-              <p className="text-sm text-white/70">
+              <p className="text-sm text-obsidian-900/70">
                 {item.departure ? `${dayLabel(item.departure.date)} · ${timeLabel(item.departure.departureTime)}` : "Date not chosen yet"}
               </p>
               {item.departure && seasonalDayPrices && (
-                <p className="mt-1 text-sm text-white/70">
+                <p className="mt-1 text-sm text-obsidian-900/70">
                   {cad(item.line.total / 100)} per van ·{" "}
                   {inSummer(item.departure.date) ? (
-                    <span className="text-summit-200">summer rate, saves {cad(item.line.discount / 100)}</span>
+                    <span className="text-summit-700">summer rate, saves {cad(item.line.discount / 100)}</span>
                   ) : (
                     "winter rate, regular private-tour price"
                   )}
                 </p>
               )}
               {item.departure && !seasonalDayPrices && (
-                <p className="mt-1 text-sm text-white/70">
+                <p className="mt-1 text-sm text-obsidian-900/70">
                   {cad(item.line.fare / 100)} · {vehicle ? "per vehicle" : `${adults} adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${children} youth` : ""}${infants > 0 ? `, ${infants} infant${infants > 1 ? "s" : ""}` : ""}`}
                 </p>
               )}
@@ -1238,23 +1238,23 @@ export function PackageCheckout({
           <dl className="mt-4 space-y-2 text-base">
             {seasonalDayPrices ? (
               <>
-                <div className="flex justify-between text-white/80">
+                <div className="flex justify-between text-obsidian-900/80">
                   <dt>Both tour days</dt>
                   <dd>{cad((fare - saving) / 100)}</dd>
                 </div>
-                <div className="flex justify-between gap-4 text-summit-200">
+                <div className="flex justify-between gap-4 text-summit-700">
                   <dt>{saving > 0 ? "Summer savings included (10% on summer tour days)" : "No summer savings: winter days use the regular rate"}</dt>
                   <dd className="shrink-0">{saving > 0 ? cad(saving / 100) : "—"}</dd>
                 </div>
               </>
             ) : (
               <>
-                <div className="flex justify-between text-white/80">
+                <div className="flex justify-between text-obsidian-900/80">
                   <dt>Regular subtotal</dt>
                   <dd>{cad(fare / 100)}</dd>
                 </div>
                 {saving > 0 && (
-                  <div className="flex justify-between text-summit-200">
+                  <div className="flex justify-between text-summit-700">
                     <dt>10% package savings already applied</dt>
                     <dd>−{cad(saving / 100)}</dd>
                   </div>
@@ -1262,7 +1262,7 @@ export function PackageCheckout({
               </>
             )}
             {withAirport && (
-              <div className="flex justify-between text-white/80">
+              <div className="flex justify-between text-obsidian-900/80">
                 <dt>{airportTransferSummaryLabel(airportTransfer, transferQuote)}</dt>
                 <dd>{transferDollars != null ? cad(transferDollars) : guests > (transferPrices?.maxGuests ?? 12) ? "Confirmed by our team" : "Choose above"}</dd>
               </div>
@@ -1270,7 +1270,7 @@ export function PackageCheckout({
             {chosenActivityList.map((a) => {
               const price = activityPriceOf(a.id);
               return (
-                <div key={a.id} className="flex justify-between gap-4 text-white/80">
+                <div key={a.id} className="flex justify-between gap-4 text-obsidian-900/80">
                   <dt>
                     {a.name} · {activityGuestsLabel(activityChoice[a.id]!)}
                   </dt>
@@ -1279,71 +1279,71 @@ export function PackageCheckout({
               );
             })}
             {appliedPromo && tourPromoSaving > 0 && (
-              <div className="flex justify-between text-summit-200">
+              <div className="flex justify-between text-summit-700">
                 <dt>Promo {appliedPromo.code}{transferPromoCents > 0 ? " · tours" : ""}</dt>
                 <dd>−{cad(tourPromoSaving / 100)}</dd>
               </div>
             )}
             {appliedPromo && transferPromoCents > 0 && (
-              <div className="flex justify-between text-summit-200">
+              <div className="flex justify-between text-summit-700">
                 <dt>Promo {appliedPromo.code} · airport transfer</dt>
                 <dd>−{cad(transferPromoCents / 100)}</dd>
               </div>
             )}
-            <div className="flex justify-between border-t border-white/15 pt-3 text-xl font-light">
+            <div className="flex justify-between border-t border-obsidian-900/15 pt-3 text-xl font-light">
               <dt>{seasonalDayPrices ? "Package total" : "Total"}</dt>
               <dd>{cad(total / 100)} CAD</dd>
             </div>
             {plan === "DEPOSIT" && (
               <>
-                <div className="flex justify-between text-summit-200">
+                <div className="flex justify-between text-summit-700">
                   <dt>Due today ({DEPOSIT_PERCENT}% deposit)</dt>
                   <dd>{cad(depositNow)}</dd>
                 </div>
-                <div className="flex justify-between text-white/80">
+                <div className="flex justify-between text-obsidian-900/80">
                   <dt>Balance, by {balanceDueLabel}</dt>
                   <dd>{cad(total / 100 - depositNow)}</dd>
                 </div>
               </>
             )}
             {directActivities && chosenActivityList.some((a) => activityPriceOf(a.id) == null) ? (
-              <p className="text-sm text-white/70">Attraction requests are not part of this payment: our team arranges the tickets and invoices them separately once availability and times are confirmed.</p>
+              <p className="text-sm text-obsidian-900/70">Attraction requests are not part of this payment: our team arranges the tickets and invoices them separately once availability and times are confirmed.</p>
             ) : chosenActivityList.some((a) => activityPriceOf(a.id) == null) && (
-              <p className="text-sm text-white/70">Activities marked &ldquo;Confirmed by our team&rdquo; aren&apos;t charged now: we confirm their price with you before your trip.</p>
+              <p className="text-sm text-obsidian-900/70">Activities marked &ldquo;Confirmed by our team&rdquo; aren&apos;t charged now: we confirm their price with you before your trip.</p>
             )}
-            <p className="text-sm text-white/60">Taxes, park admission and mandatory fees included.</p>
+            <p className="text-sm text-obsidian-900/70">Taxes, park admission and mandatory fees included.</p>
             {isFourDay && finalLabel && (
-              <div className="flex justify-between gap-4 text-white/80">
+              <div className="flex justify-between gap-4 text-obsidian-900/80">
                 <dt className="shrink-0">Final drop-off</dt>
                 <dd className="min-w-0 text-right">{isCalgary(finalLabel.value) ? `${finalLabel.label.replace(" (extra cost)", "")}: extra cost, confirmed by our team` : `${finalLabel.label}, included`}</dd>
               </div>
             )}
             {deadlineFrom && (
-              <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs text-white/80 space-y-1">
-                <p className="font-semibold text-white">Cancellation deadline:</p>
-                <p className="text-summit-200">{formatCancellationDeadline(deadlineFrom.date, deadlineFrom.time, cutoffHours)} (Alberta local time)</p>
-                <p className="text-white/60">{cancellationNote}</p>
+              <div className="mt-4 rounded-xl border border-obsidian-900/10 bg-obsidian-900/[0.04] p-3.5 text-xs text-obsidian-900/80 space-y-1">
+                <p className="font-semibold text-obsidian-900">Cancellation deadline:</p>
+                <p className="text-summit-700">{formatCancellationDeadline(deadlineFrom.date, deadlineFrom.time, cutoffHours)} (Alberta local time)</p>
+                <p className="text-obsidian-900/70">{cancellationNote}</p>
               </div>
             )}
           </dl>
         ) : (
-          <p className="mt-4 text-sm text-white/70">
+          <p className="mt-4 text-sm text-obsidian-900/70">
             {vehicle ? `Choose a date for each tour to see your total.` : `Choose an available date for each tour to see your total with 10% savings.`}
           </p>
         )}
 
         {/* The 20% option needs every day 15+ days away; say so instead of leaving guests guessing. */}
         {depositAllowed && allPicked && total > 0 && !canDeposit && !awaiting && (
-          <p className="mt-6 border border-white/20 p-3 text-sm text-white/75">
+          <p className="mt-6 border border-obsidian-900/20 p-3 text-sm text-obsidian-900/75">
             Pay {DEPOSIT_PERCENT}% now is available when every tour day is at least 15 days away. For these dates, the full amount is paid at booking.
           </p>
         )}
         {depositAllowed && !allPicked && !awaiting && (
-          <p className="mt-6 text-sm text-white/70">Choose your dates to see the option to pay {DEPOSIT_PERCENT}% now (tours 15+ days away).</p>
+          <p className="mt-6 text-sm text-obsidian-900/70">Choose your dates to see the option to pay {DEPOSIT_PERCENT}% now (tours 15+ days away).</p>
         )}
         {canDeposit && !awaiting && (
           <fieldset className="mt-6">
-            <legend className="text-sm uppercase tracking-[0.18em] text-summit-300">How would you like to pay?</legend>
+            <legend className="text-sm uppercase tracking-[0.18em] text-summit-700">How would you like to pay?</legend>
             <div className="mt-3 grid gap-3">
               {(
                 [
@@ -1357,7 +1357,7 @@ export function PackageCheckout({
               ).map((option) => (
                 <label
                   key={option.value}
-                  className={`flex cursor-pointer gap-3 p-3 ring-1 transition-colors ${plan === option.value ? "bg-white/10 ring-summit-300" : "ring-white/20 hover:bg-white/5"}`}
+                  className={`flex cursor-pointer gap-3 p-3 ring-1 transition-colors ${plan === option.value ? "bg-obsidian-900/[0.04] ring-summit-300" : "ring-obsidian-900/20 hover:bg-obsidian-900/[0.04]"}`}
                 >
                   <input
                     type="radio"
@@ -1368,8 +1368,8 @@ export function PackageCheckout({
                     className="mt-1 h-4 w-4 shrink-0 accent-summit-500"
                   />
                   <span className="flex flex-col gap-1">
-                    <span className="text-sm text-white">{option.title}</span>
-                    <span className="text-sm text-white/70">{option.detail}</span>
+                    <span className="text-sm text-obsidian-900">{option.title}</span>
+                    <span className="text-sm text-obsidian-900/70">{option.detail}</span>
                   </span>
                 </label>
               ))}
@@ -1380,8 +1380,8 @@ export function PackageCheckout({
         <div className="mt-6">
           {attempted && missingFieldList.length > 0 && (
             <div role="alert" className="mb-4 rounded-xl border border-red-500/40 bg-red-950/40 p-4 text-xs text-red-200">
-              <p className="font-semibold text-white">Please complete the required details before payment:</p>
-              <ul className="mt-1.5 list-disc pl-4 space-y-0.5 text-white/80">
+              <p className="font-semibold text-obsidian-900">Please complete the required details before payment:</p>
+              <ul className="mt-1.5 list-disc pl-4 space-y-0.5 text-obsidian-900/80">
                 {missingFieldList.map((m) => (
                   <li key={m}>{m}</li>
                 ))}
@@ -1398,7 +1398,7 @@ export function PackageCheckout({
                 <Banner status="warning" title="Card payments aren't set up on this site yet" description="Please contact us to finish this booking." />
               )
             ) : (
-              <p className="text-base text-white/85" aria-live="polite">
+              <p className="text-base text-obsidian-900/85" aria-live="polite">
                 {confirming === "yes"
                   ? `Payment received. Confirming ${dayWord}…`
                   : "Your payment went through and we're still confirming. You'll get your vouchers by email shortly; there's no need to pay again."}
@@ -1427,14 +1427,14 @@ export function PackageCheckout({
               {error}
             </p>
           )}
-          <div className="mt-4 space-y-2 text-sm text-white/75">
+          <div className="mt-4 space-y-2 text-sm text-obsidian-900/75">
             <p className="flex items-start gap-2">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-summit-300" aria-hidden="true" />
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-summit-700" aria-hidden="true" />
               <span>
                 One secure payment for {tourWord}, with {discountPercent}% savings {seasonalDayPrices ? "on summer tour days " : ""}already included. {cancellationNote}
               </span>
             </p>
-            <p className="pl-6 text-xs leading-relaxed text-white/60">
+            <p className="pl-6 text-xs leading-relaxed text-obsidian-900/70">
               {vehicle
                 ? `Your private tours run for your group alone: none of ${tourWord === "both tours" ? "them" : `your ${numberWord} tours`} is cancelled for minimum passenger numbers.`
                 : "Neither booked day will be cancelled because of minimum passenger numbers."}{" "}

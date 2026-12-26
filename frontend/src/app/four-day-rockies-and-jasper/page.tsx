@@ -249,30 +249,30 @@ export default function FourDayRockiesAndJasperPage() {
 
           {/* Sticky Booking Panel */}
           <aside
-            className="rounded-none bg-obsidian-950 p-6 text-white sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)] shadow-xl border border-white/10"
+            className="rounded-none border border-obsidian-900/10 bg-white p-6 text-obsidian-900 sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)] shadow-xl"
             aria-label="Price and booking"
           >
-            <div className="border-b border-white/10 pb-5">
-              <span className="text-xs uppercase tracking-[0.2em] text-summit-300">Private Journey</span>
-              <h3 className="mt-1 text-2xl font-light text-white">Four-Day Rockies &amp; Jasper</h3>
+            <div className="border-b border-obsidian-900/10 pb-5">
+              <span className="text-xs uppercase tracking-[0.2em] text-summit-700">Private Journey</span>
+              <h3 className="mt-1 text-2xl font-light text-obsidian-900">Four-Day Rockies &amp; Jasper</h3>
               {/* Owner, 2026-11-24: the package price per private van (PACKAGE_DAY_PRICE.summer x 4). */}
-              <p className="mt-4 flex flex-wrap items-baseline gap-1.5 text-white">
+              <p className="mt-4 flex flex-wrap items-baseline gap-1.5 text-obsidian-900">
                 <span className="text-3xl font-light tabular-nums">{cad(FOUR_DAY_PRICE.total)}</span>
-                <span className="text-xs text-white/70">per private van, all four tours</span>
+                <span className="text-xs text-obsidian-900/70">per private van, all four tours</span>
               </p>
-              <p className="mt-1 text-xs text-white/60">Taxes, mandatory fees and 10% savings included</p>
+              <p className="mt-1 text-xs text-obsidian-900/70">Taxes, mandatory fees and 10% savings included</p>
               <dl className="mt-3 space-y-1 text-xs">
                 <div className="flex justify-between gap-3">
-                  <dt className="text-white/60">Savings</dt>
-                  <dd className="text-right text-summit-200">10% included · Save {cad(FOUR_DAY_PRICE.saving)} on the four-tour price</dd>
+                  <dt className="text-obsidian-900/70">Savings</dt>
+                  <dd className="text-right text-summit-700">10% included · Save {cad(FOUR_DAY_PRICE.saving)} on the four-tour price</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-white/60">Group</dt>
-                  <dd className="text-right text-white/80">Up to {FOUR_DAY_MAX_GUESTS} guests; 12–13 recommended</dd>
+                  <dt className="text-obsidian-900/70">Group</dt>
+                  <dd className="text-right text-obsidian-900/80">Up to {FOUR_DAY_MAX_GUESTS} guests; 12–13 recommended</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-white/60">Season</dt>
-                  <dd className="text-right text-white/80">Summer only: June 1–October 10</dd>
+                  <dt className="text-obsidian-900/70">Season</dt>
+                  <dd className="text-right text-obsidian-900/80">Summer only: June 1–October 10</dd>
                 </div>
               </dl>
             </div>
@@ -284,16 +284,16 @@ export default function FourDayRockiesAndJasperPage() {
               >
                 Book Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <p className="mt-3 text-center text-xs text-white/60">
+              <p className="mt-3 text-center text-xs text-obsidian-900/70">
                 Choose a date for each tour, then pay once. {FOUR_DAY_CANCELLATION.short}
               </p>
             </div>
 
-            <div className="mt-6 border-t border-white/10 pt-4 text-center">
-              <p className="text-xs text-white/70">Need assistance planning?</p>
+            <div className="mt-6 border-t border-obsidian-900/10 pt-4 text-center">
+              <p className="text-xs text-obsidian-900/70">Need assistance planning?</p>
               <a
                 href="tel:+13688899988"
-                className="mt-1 inline-flex items-center gap-1.5 text-xs text-summit-300 hover:text-white transition-colors"
+                className="mt-1 inline-flex items-center gap-1.5 text-xs text-summit-700 hover:text-obsidian-900 transition-colors"
               >
                 Call +1 (368) 889-9988
               </a>

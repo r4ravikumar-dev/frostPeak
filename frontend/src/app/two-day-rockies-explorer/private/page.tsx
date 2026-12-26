@@ -233,32 +233,32 @@ export default function PrivateTwoDayPage() {
 
             {/* Price panel */}
             <aside
-              className="rounded-none border border-white/10 bg-obsidian-950 p-6 text-white shadow-xl sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)]"
+              className="rounded-none border border-obsidian-900/10 bg-white p-6 text-obsidian-900 shadow-xl sm:p-8 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+24px)]"
               aria-label="Price and booking"
             >
-              <div className="border-b border-white/10 pb-5">
-                <span className="text-xs uppercase tracking-[0.2em] text-summit-300">Private Journey</span>
-                <h3 className="mt-1 text-2xl font-light text-white">Two-Day Rockies Explorer</h3>
-                <p className="mt-4 flex flex-wrap items-baseline gap-1.5 text-white">
-                  <span className="text-xs text-white/70">From</span>
+              <div className="border-b border-obsidian-900/10 pb-5">
+                <span className="text-xs uppercase tracking-[0.2em] text-summit-700">Private Journey</span>
+                <h3 className="mt-1 text-2xl font-light text-obsidian-900">Two-Day Rockies Explorer</h3>
+                <p className="mt-4 flex flex-wrap items-baseline gap-1.5 text-obsidian-900">
+                  <span className="text-xs text-obsidian-900/70">From</span>
                   <span className="text-3xl font-light tabular-nums">{cad(TWO_DAY_PRICE.bothWinter)}</span>
-                  <span className="text-xs text-white/70">per private van, both tours</span>
+                  <span className="text-xs text-obsidian-900/70">per private van, both tours</span>
                 </p>
-                <p className="mt-1 text-xs text-white/60">Taxes and mandatory fees included</p>
+                <p className="mt-1 text-xs text-obsidian-900/70">Taxes and mandatory fees included</p>
                 <dl className="mt-3 space-y-1 text-xs">
                   {TWO_DAY_PRICE_TABLE.map((row) => (
                     <div key={row.dates} className="flex justify-between gap-3">
-                      <dt className="text-white/60">{row.dates}</dt>
-                      <dd className="text-right tabular-nums text-white/85">{row.total}</dd>
+                      <dt className="text-obsidian-900/70">{row.dates}</dt>
+                      <dd className="text-right tabular-nums text-obsidian-900/85">{row.total}</dd>
                     </div>
                   ))}
                   <div className="flex justify-between gap-3">
-                    <dt className="text-white/60">Savings</dt>
-                    <dd className="text-right text-summit-200">10% on summer tour days only</dd>
+                    <dt className="text-obsidian-900/70">Savings</dt>
+                    <dd className="text-right text-summit-700">10% on summer tour days only</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt className="text-white/60">Group</dt>
-                    <dd className="text-right text-white/80">Up to 14 guests; 12–13 recommended</dd>
+                    <dt className="text-obsidian-900/70">Group</dt>
+                    <dd className="text-right text-obsidian-900/80">Up to 14 guests; 12–13 recommended</dd>
                   </div>
                 </dl>
               </div>
@@ -269,11 +269,11 @@ export default function PrivateTwoDayPage() {
                 >
                   Book Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <p className="mt-3 text-center text-xs text-white/60">Choose a date for each tour, then pay once. {TWO_DAY_CANCELLATION.short}</p>
+                <p className="mt-3 text-center text-xs text-obsidian-900/70">Choose a date for each tour, then pay once. {TWO_DAY_CANCELLATION.short}</p>
               </div>
-              <div className="mt-6 border-t border-white/10 pt-4 text-center">
-                <p className="text-xs text-white/70">Need assistance planning?</p>
-                <a href="tel:+13688899988" className="mt-1 inline-flex items-center gap-1.5 text-xs text-summit-300 transition-colors hover:text-white">
+              <div className="mt-6 border-t border-obsidian-900/10 pt-4 text-center">
+                <p className="text-xs text-obsidian-900/70">Need assistance planning?</p>
+                <a href="tel:+13688899988" className="mt-1 inline-flex items-center gap-1.5 text-xs text-summit-700 transition-colors hover:text-obsidian-900">
                   Call +1 (368) 889-9988
                 </a>
               </div>
