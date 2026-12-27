@@ -5,7 +5,7 @@
 // tied to their fields; success replaces the form with a confirmation.
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Dropdown } from "@/components/forms/Dropdown";
 import { PhoneField } from "@/components/forms/PhoneField";
 import { dialCode } from "@/lib/countries";
@@ -18,7 +18,15 @@ import { TURNSTILE_SITE_KEY, useFormToken, useTurnstile } from "@/lib/spamGuard"
 const MAX_GUESTS = 28;
 type Fields = "name" | "email" | "phone" | "message" | "date" | "fromDate" | "toDate" | "guests" | "tour" | "stayingIn";
 const FIELD =
-  "h-12 w-full rounded-xl border border-obsidian-900/10 bg-white px-4 text-base text-obsidian-900 placeholder:text-slate-400 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/30 aria-[invalid=true]:border-red-600";
+  "h-11 w-full rounded-none border border-obsidian-900/35 bg-white px-3 text-[15px] text-obsidian-900 placeholder:text-obsidian-900/35 focus:border-obsidian-900 focus:outline-none focus:ring-1 focus:ring-obsidian-900 aria-[invalid=true]:border-red-600";
+/** Small label above each field; required fields start with a star. */
+const LABEL = "mb-1.5 block text-xs tracking-[0.02em] text-obsidian-900/80";
+const req = (text: string) => (
+  <>
+    <span aria-hidden="true" className="text-obsidian-900">* </span>
+    {text}
+  </>
+);
 
 const GENERAL_QUESTION_OPTIONS = [
   { value: "private", label: "Private" },
@@ -210,7 +218,7 @@ export function ContactForm({
 
   const err = (k: Fields) =>
     fieldErrors[k] ? (
-      <span id={`contact-${k}-error`} className="mt-1.5 block text-sm text-red-700">
+      <span id={`contact-${k}-error`} className="mt-1.5 block text-xs text-red-700">
         {fieldErrors[k]}
       </span>
     ) : null;
@@ -220,9 +228,9 @@ export function ContactForm({
   });
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="mx-auto grid w-full max-w-md gap-5">
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">Full name</span>
+        <span className={LABEL}>{req("Full name")}</span>
         <input
           name="name"
           required
@@ -237,7 +245,7 @@ export function ContactForm({
       </label>
 
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">Email</span>
+        <span className={LABEL}>{req("Email")}</span>
         <input
           name="email"
           type="email"
@@ -254,13 +262,15 @@ export function ContactForm({
 
       <div className="block">
         <PhoneField
-          label="Phone number"
+          label="* Phone number"
           country={phoneCountry}
           onCountryChange={setPhoneCountry}
           value={phoneLocal}
           onChange={setPhoneLocal}
-          heightClass="h-12"
-          roundedClass="rounded-xl"
+          heightClass="h-11"
+          roundedClass="rounded-none"
+          labelClassName="block text-xs tracking-[0.02em] text-obsidian-900/80"
+          borderClass="border-obsidian-900/35"
           error={fieldErrors.phone}
         />
       </div>
@@ -268,7 +278,8 @@ export function ContactForm({
       <div className="block">
         <Dropdown
           name="tourSlug"
-          label="General questions"
+          label={req("Type of trip")}
+          labelClassName={LABEL}
           defaultValue={initialCategory}
           value={tourCategory}
           onChange={setTourCategory}
@@ -280,7 +291,7 @@ export function ContactForm({
       {!requestDays && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">From Date</span>
+            <span className={LABEL}>{req("From Date")}</span>
             <input
               name="fromDate"
               type="date"
@@ -300,7 +311,7 @@ export function ContactForm({
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">To Date</span>
+            <span className={LABEL}>To Date</span>
             <input
               name="toDate"
               type="date"
@@ -318,7 +329,7 @@ export function ContactForm({
       )}
 
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">Guests</span>
+        <span className={LABEL}>{req("Guests")}</span>
         <input
           name="guests"
           type="number"
@@ -338,7 +349,8 @@ export function ContactForm({
       <div className="block">
         <Dropdown
           name="stayingIn"
-          label="We are staying in"
+          label={req("We are staying in")}
+          labelClassName={LABEL}
           placeholder="Choose a town or the airport"
           value={stayingIn}
           onChange={setStayingIn}
@@ -350,7 +362,7 @@ export function ContactForm({
       </div>
 
       {!!requestDays && (
-        <div className="sm:col-span-2">
+        <div className="">
           <RequestDateCalendar
             days={requestDays}
             value={fromDate}
@@ -364,8 +376,8 @@ export function ContactForm({
         </div>
       )}
 
-      <label className="block sm:col-span-2">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">Message</span>
+      <label className="block">
+        <span className={LABEL}>{req("Message")}</span>
         <textarea
           name="message"
           required
@@ -387,24 +399,23 @@ export function ContactForm({
         </label>
       </div>
 
-      {TURNSTILE_SITE_KEY && <div ref={turnstileBox} className="sm:col-span-2" />}
+      {TURNSTILE_SITE_KEY && <div ref={turnstileBox} className="" />}
 
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2">
+        <p role="alert" className="border-l-2 border-red-700 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={state === "sending"}
-          className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-full px-7 text-base disabled:opacity-70"
+          className="inline-flex h-11 items-center bg-obsidian-900 px-8 text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-obsidian-800 disabled:opacity-70"
         >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          {state === "sending" ? "Sending…" : "Send message"}
+          {state === "sending" ? "Sending…" : "Submit"}
         </button>
-        <p className="text-sm text-slate-600">We usually reply within a day.</p>
+        <p className="text-xs text-obsidian-900/60">We usually reply within a day.</p>
       </div>
     </form>
   );

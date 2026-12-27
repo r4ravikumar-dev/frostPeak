@@ -217,41 +217,40 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
       </section>
 
       {/* Enquiry: private tours and groups first, then the form */}
-      <section id="enquiry" aria-labelledby="form-heading" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-10 px-page py-16 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-[calc(var(--vc-header-h,80px)+2rem)]">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Enquiries</p>
-            <h2 id="form-heading" className="mt-4 font-serif text-[clamp(2rem,4vw,3rem)] font-light leading-[1.08] text-obsidian-900">
-              Private tours &amp; group bookings
-            </h2>
-            <p className="mt-5 text-base font-light leading-relaxed text-obsidian-900/70">
-              Planning a private day, a family trip or travelling with more than 12 guests? Tell us a little and we&rsquo;ll
-              come back with a plan and a price.
-            </p>
-            <ul className="mt-8 divide-y divide-obsidian-900/10 border-y border-obsidian-900/10">
-              {ENQUIRY_TYPES.map(({ title, line, topic }) => (
-                <li key={topic}>
-                  <Link
-                    href={`/contact-us?topic=${topic}#enquiry`}
-                    scroll={false}
-                    aria-current={params.topic === topic ? "true" : undefined}
-                    className={`group flex items-center justify-between gap-4 py-4 ${params.topic === topic ? "text-obsidian-900" : "text-obsidian-900/75 hover:text-obsidian-900"}`}
-                  >
-                    <span>
-                      <span className="block text-lg font-light">{title}</span>
-                      <span className="mt-0.5 block text-sm text-obsidian-900/55">{line}</span>
-                    </span>
+      <section id="enquiry" aria-labelledby="form-heading" className="scroll-mt-24 bg-white">
+        <div className="bg-alabaster px-page py-14 text-center sm:py-20">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Enquiries</p>
+          <h2 id="form-heading" className="mt-4 font-sans text-[clamp(1.75rem,3.6vw,2.75rem)] font-light uppercase leading-[1.1] tracking-[0.06em] text-obsidian-900">
+            Private tours &amp; group bookings
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-base font-light leading-relaxed text-obsidian-900/70">
+            Planning a private day, a family trip or travelling with more than 12 guests? Tell us a little and we&rsquo;ll
+            come back with a plan and a price.
+          </p>
+          <ul className="mx-auto mt-10 grid max-w-3xl gap-x-10 gap-y-6 text-left sm:grid-cols-3">
+            {ENQUIRY_TYPES.map(({ title, line, topic }) => (
+              <li key={topic}>
+                <Link
+                  href={`/contact-us?topic=${topic}#enquiry`}
+                  scroll={false}
+                  aria-current={params.topic === topic ? "true" : undefined}
+                  className={`group block border-t pt-4 ${params.topic === topic ? "border-obsidian-900 text-obsidian-900" : "border-obsidian-900/20 text-obsidian-900/75 hover:border-obsidian-900/60 hover:text-obsidian-900"}`}
+                >
+                  <span className="flex items-center justify-between gap-2 text-sm font-medium">
+                    {title}
                     <ChevronRight className="h-4 w-4 shrink-0 text-obsidian-900/35 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-obsidian-900/60">
-              Please include your dates, number of guests and where you&rsquo;re staying.
-            </p>
-          </div>
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-obsidian-900/55">{line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div className="border border-obsidian-900/10 bg-white p-6 sm:p-10">
+        <div className="px-page py-14 sm:py-20">
+          <p className="mx-auto mb-8 max-w-md text-xs text-obsidian-900/60">
+            Fields marked * are required. Please include your dates, number of guests and where you&rsquo;re staying.
+          </p>
             <ContactForm
               key={params.topic ?? "default"}
               tours={tours}
@@ -269,7 +268,6 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
                   : TOPIC_CATEGORY[params.topic ?? ""]
               }
             />
-          </div>
         </div>
       </section>
 

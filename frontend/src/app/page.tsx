@@ -79,7 +79,8 @@ const COLLECTIONS: HomeCollection[] = [
     href: "/shared-tours",
     bookLabel: "Book a group tour",
     enquireHref: "/contact-us?topic=group#enquiry",
-    image: { src: "/media/photos/moraine-lake-ten-peaks.webp", alt: "Moraine Lake below the Valley of the Ten Peaks", position: "50% 55%" },
+    image: { src: "/media/photos/guide-with-guests.webp", alt: "A Frost Peak guide with guests in the mountains" },
+    backdrop: { src: "/media/photos/moraine-lake-ten-peaks.webp", position: "60% 50%" },
   },
   {
     id: "private",
@@ -91,7 +92,8 @@ const COLLECTIONS: HomeCollection[] = [
     href: "/private-tours",
     bookLabel: "Book a private tour",
     enquireHref: "/contact-us?topic=private#enquiry",
-    image: { src: "/media/photos/bow-lake-dock-sunrise.webp", alt: "Sunrise over the dock at Bow Lake", position: "50% 55%" },
+    image: { src: "/media/photos/cadillac-escalade-mountains.webp", alt: "A private Escalade with mountains behind" },
+    backdrop: { src: "/media/photos/bow-lake-dock-sunrise.webp", position: "40% 50%" },
   },
   {
     id: "shuttles",
@@ -103,7 +105,8 @@ const COLLECTIONS: HomeCollection[] = [
     href: "/shuttles",
     bookLabel: "See departures",
     enquireHref: "/contact-us?topic=shuttle#enquiry",
-    image: { src: "/media/photos/moraine-lake-perfect-reflection.webp", alt: "Still morning reflection on Moraine Lake", position: "50% 45%" },
+    image: { src: "/media/photos/sprinter-black-exterior.webp", alt: "A black Mercedes Sprinter shuttle van" },
+    backdrop: { src: "/media/photos/moraine-lake-perfect-reflection.webp", position: "60% 50%" },
   },
 ];
 
