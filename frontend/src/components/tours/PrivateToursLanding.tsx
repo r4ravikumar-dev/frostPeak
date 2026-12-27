@@ -12,6 +12,7 @@
 // - "Other Ways to Explore"
 // - Closing call to action with verified contact details
 
+import { TourLineup } from "@/components/tours/TourLineup";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -167,6 +168,8 @@ export function PrivateToursLanding({
           </ul>
         </div>
       </section>
+
+      <TourLineup kind="private" />
 
       {/* 2 · Intro: A Journey That Fits & Statistics Strip */}
       <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/10 bg-alabaster">

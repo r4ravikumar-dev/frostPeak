@@ -5,6 +5,7 @@
 //   → other ways to explore → closing call to action with phone and email.
 // Copy lives in lib/sharedTours.ts; prices come from each tour's live departures.
 
+import { TourLineup } from "@/components/tours/TourLineup";
 import { DAY_TOUR_NAMES, PACKAGE_NAMES } from "@/lib/tourNames";
 import Image from "next/image";
 import Link from "next/link";
@@ -150,6 +151,8 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
           </ul>
         </div>
       </section>
+
+      <TourLineup kind="group" />
 
       {/* One day or two: intro and stats */}
       <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/10 bg-alabaster">
