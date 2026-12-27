@@ -22,7 +22,7 @@ export interface VehicleInfo {
 }
 
 const VAN_PHOTOS: VehiclePhoto[] = [
-  { src: "/media/photos/frost-peak-sprinter-canmore.webp", alt: "Frost Peak branded Mercedes Sprinter van in Canmore below the Three Sisters" },
+  { src: "/media/photos/sprinter-black-exterior.webp", alt: "Black Mercedes Sprinter van" },
   { src: "/media/photos/sprinter-cabin-leather-seats.webp", alt: "Leather passenger seats inside a Mercedes Sprinter" },
 ];
 const SUV_PHOTOS: VehiclePhoto[] = [{ src: "/media/photos/cadillac-escalade-mountains.webp", alt: "Black Cadillac Escalade on a mountain road at dusk" }];
