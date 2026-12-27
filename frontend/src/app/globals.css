@@ -78,8 +78,7 @@
 .vc-scrim-tall { height: 62%; }
 .vc-scrim-full { height: 78%; }
 
-/* Site menu (components/layout/SiteMenu.tsx): dark panel from the left, the page behind dimmed
-   and lightly blurred so it stays recognisable. data-closing plays the exit before close(). */
+/* Site menu (components/layout/SiteMenu.tsx): full-screen light panel with a photo per section. data-closing plays the exit before close(). */
 .vc-menu {
   margin: 0;
   padding: 0;
@@ -101,7 +100,7 @@
 .vc-menu-panel {
   width: 100vw;
   max-width: 100vw;
-  background: #0b0c0d;
+  background: #f7f4ef;
   animation: vcMenuIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -115,8 +114,8 @@
 .vc-menu[data-closing]::backdrop { animation: vcMenuFade 320ms ease-in reverse both; }
 .vc-menu[data-closing] .vc-menu-panel { animation: vcMenuOut 320ms cubic-bezier(0.55, 0, 0.75, 0.2) both; }
 @keyframes vcMenuFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes vcMenuIn { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
-@keyframes vcMenuOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-32px); } }
+@keyframes vcMenuIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes vcMenuOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-12px); } }
 @keyframes vcMenuItem { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .vc-menu::backdrop, .vc-menu-panel, .vc-menu-item, .vc-menu-links, .vc-menu[data-closing] .vc-menu-panel { animation: none; }

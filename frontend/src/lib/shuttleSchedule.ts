@@ -14,7 +14,7 @@ export type ShuttlePickup = "canmore" | "banff" | "samson";
 export const SHUTTLE_PICKUPS: { id: ShuttlePickup; label: string; short: string }[] = [
   { id: "canmore", label: "Canmore", short: "Canmore" },
   { id: "banff", label: "Banff", short: "Banff" },
-  { id: "samson", label: "Lake Louise Village (Samson Mall)", short: "Samson Mall" },
+  { id: "samson", label: "Lake Louise Village (Samson Mall)", short: "Lake Louise Village" },
 ];
 
 /** Calculate time in "HH:MM" that is `minutes` after/before `time` "HH:MM". */

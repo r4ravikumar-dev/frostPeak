@@ -30,7 +30,7 @@ const GROUPS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Experiences",
     links: [
-      { label: "Shared tours", href: "/shared-tours" },
+      { label: "Group tours", href: "/shared-tours" },
       { label: "Private tours", href: "/private-tours" },
       { label: "Customize your itinerary", href: "/customise-your-itinerary" },
       { label: "Moraine Lake shuttles", href: "/shuttles" },

@@ -7,15 +7,14 @@ import { SERVICES } from "@/lib/services";
 import { TrustRow } from "@/components/home/TrustRow";
 import { TopExperiences } from "@/components/home/TopExperiences";
 import { toursForTourCards } from "@/lib/experiences";
-import { ExperienceCategories } from "@/components/cinematic/ExperienceCategories";
+import { HomeCollections, type HomeCollection } from "@/components/home/HomeCollections";
+import { HomeEnquiryBand } from "@/components/home/HomeEnquiryBand";
 import { DestinationStoryStream } from "@/components/cinematic/DestinationStoryStream";
 import { PlanAheadGuaranteedAccess } from "@/components/cinematic/PlanAheadGuaranteedAccess";
 import { WhyTravelersLove } from "@/components/cinematic/WhyTravelersLove";
-import { NatGeoFeatureSection } from "@/components/brand/NatGeoFeatureSection";
 import { VerifiedAwardSection } from "@/components/cinematic/VerifiedAwardSection";
 import { GuestTestimonials } from "@/components/cinematic/GuestTestimonials";
 import { LiveTrackingTeaser } from "@/components/cinematic/LiveTrackingTeaser";
-import { TrustBar } from "@/components/cinematic/TrustBar";
 import type { Metadata } from "next";
 import { getSiteConfig, withSeo } from "@/lib/seo/server";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
@@ -65,6 +64,48 @@ function heroOffer(serviceId: string, offer: CategoryOffer | null): CategoryOffe
   const base = offer ?? { from: set.from, unit: "per person" as const, inclusions: [], maxGuests: null };
   return { ...base, from: set.from, unit: set.unit ?? base.unit };
 }
+
+const money = (n: number) => "CAD $" + n.toLocaleString("en-CA");
+
+/** Home "Ways to travel" panels; prices are the owner's home "from" prices above. */
+const COLLECTIONS: HomeCollection[] = [
+  {
+    id: "group",
+    eyebrow: "Group Tours",
+    title: "Small groups, big places",
+    line: "Moraine Lake, Lake Louise, Yoho and the Icefields Parkway with an expert local guide and no more than a vanful of fellow travellers.",
+    price: `From ${money(HERO_FROM_PRICE.shared.from)} per person`,
+    facts: ["Hotel pickup", "Expert guide", "Small groups"],
+    href: "/shared-tours",
+    bookLabel: "Book a group tour",
+    enquireHref: "/contact-us?topic=group#enquiry",
+    image: { src: "/media/photos/moraine-lake-ten-peaks.webp", alt: "Moraine Lake below the Valley of the Ten Peaks", position: "50% 55%" },
+  },
+  {
+    id: "private",
+    eyebrow: "Private Tours",
+    title: "Your vehicle, your guide, your day",
+    line: "A private SUV or van and a dedicated guide for just your party. Stay longer where you love, skip what you don't.",
+    price: `From ${money(HERO_FROM_PRICE.private.from)} per vehicle`,
+    facts: ["Up to 14 guests", "Flexible itinerary", "Door-to-door"],
+    href: "/private-tours",
+    bookLabel: "Book a private tour",
+    enquireHref: "/contact-us?topic=private#enquiry",
+    image: { src: "/media/photos/bow-lake-dock-sunrise.webp", alt: "Sunrise over the dock at Bow Lake", position: "50% 55%" },
+  },
+  {
+    id: "shuttles",
+    eyebrow: "Shuttles",
+    title: "Moraine Lake & Lake Louise",
+    line: "Private cars can't drive to Moraine Lake. Our shuttle can: pickups in Canmore, Banff and Lake Louise Village, time at both lakes, and a ride home.",
+    price: `From ${money(HERO_FROM_PRICE.shuttles.from)} per person`,
+    facts: ["Seven daily departures", "Both lakes", "Round trip"],
+    href: "/shuttles",
+    bookLabel: "See departures",
+    enquireHref: "/contact-us?topic=shuttle#enquiry",
+    image: { src: "/media/photos/moraine-lake-perfect-reflection.webp", alt: "Still morning reflection on Moraine Lake", position: "50% 45%" },
+  },
+];
 
 export default async function HomePage() {
   cachePublicData();
@@ -117,17 +158,16 @@ export default async function HomePage() {
       <ServicesHero slides={slides} />
       {/* Below the first screen: rendered as they come near (vc-defer, globals.css). The sizes are
           each section's measured height on phones and from 1024px, so the page keeps its length. */}
+      <HomeCollections items={COLLECTIONS} />
       <TrustRow />
-      <NatGeoFeatureSection />
       <div className="vc-defer [contain-intrinsic-size:auto_1849px] lg:[contain-intrinsic-size:auto_1088px]"><VerifiedAwardSection quote={awardQuote} /></div>
       <div className="vc-defer [contain-intrinsic-size:auto_1151px] lg:[contain-intrinsic-size:auto_1233px]"><TopExperiences tours={toursForTourCards(tours, 60)} /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_2487px] lg:[contain-intrinsic-size:auto_1135px]"><ExperienceCategories /></div>
       <div className="vc-defer [contain-intrinsic-size:auto_4465px] lg:[contain-intrinsic-size:auto_4349px]"><DestinationStoryStream /></div>
       <div className="vc-defer [contain-intrinsic-size:auto_1613px] lg:[contain-intrinsic-size:auto_1019px]"><PlanAheadGuaranteedAccess /></div>
       <div className="vc-defer [contain-intrinsic-size:auto_2266px] lg:[contain-intrinsic-size:auto_1129px]"><WhyTravelersLove /></div>
       <div className="vc-defer [contain-intrinsic-size:auto_1636px] lg:[contain-intrinsic-size:auto_1434px]"><GuestTestimonials reviews={reviews} /></div>
       <div className="vc-defer [contain-intrinsic-size:auto_1018px] lg:[contain-intrinsic-size:auto_613px]"><LiveTrackingTeaser /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_215px] lg:[contain-intrinsic-size:auto_192px]"><TrustBar /></div>
+      <HomeEnquiryBand />
     </div>
     </>
   );
