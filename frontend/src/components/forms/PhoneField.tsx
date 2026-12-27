@@ -19,6 +19,8 @@ export function PhoneField({
   error,
   heightClass = "h-8",
   roundedClass = "rounded-lg",
+  labelClassName = "text-sm text-obsidian-900",
+  borderClass = "border-obsidian-900/10",
 }: {
   label: string;
   description?: string;
@@ -29,6 +31,10 @@ export function PhoneField({
   error?: string;
   heightClass?: string;
   roundedClass?: string;
+  /** Classes for the label (forms with their own label style). */
+  labelClassName?: string;
+  /** Border colour class when there is no error. */
+  borderClass?: string;
 }) {
   const id = useId();
   // Country names come from Intl, which words them differently in Node and in each browser, so the
@@ -41,7 +47,7 @@ export function PhoneField({
 
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <label htmlFor={`${id}-number`} className="text-sm text-obsidian-900">
+      <label htmlFor={`${id}-number`} className={labelClassName}>
         {label}
       </label>
       {description && (
@@ -51,7 +57,7 @@ export function PhoneField({
       )}
       <div
         className={`flex ${heightClass} items-stretch overflow-hidden ${roundedClass} border bg-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-ocean-600 ${
-          error ? "border-red-600" : "border-obsidian-900/10"
+          error ? "border-red-600" : borderClass
         }`}
       >
         <div className="relative flex shrink-0 items-center border-r border-obsidian-900/10 bg-obsidian-50">
