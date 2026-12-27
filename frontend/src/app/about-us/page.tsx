@@ -178,7 +178,7 @@ export default function AboutUsPage() {
         <ul className="grid gap-5 md:grid-cols-2" data-stagger>
           {[
             { src: "/media/photos/cadillac-escalade-mountains.webp", title: "Luxury SUV", body: "Up to 6 guests. Private tours with your own guide and pace.", alt: "Black Cadillac Escalade in the mountains" },
-            { src: "/media/photos/frost-peak-sprinter-canmore.webp", title: "Executive van", body: "Up to 13 guests. Shared tours, shuttles and larger private groups.", alt: "Frost Peak Mercedes Sprinter van in Canmore" },
+            { src: "/media/photos/sprinter-black-exterior.webp", title: "Executive van", body: "Up to 13 guests. Shared tours, shuttles and larger private groups.", alt: "Black Mercedes Sprinter van" },
           ].map((v) => (
             <li key={v.title}>
               <MediaCard
