@@ -7,8 +7,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Clock, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Clock, MapPin, Users } from "lucide-react";
 import {
+  SHUTTLE_CAPACITY,
   SHUTTLE_PICKUPS,
   calculateCanmorePickup,
   calculateSamsonPickup,
@@ -39,7 +40,7 @@ const longDate = (d: string) => {
 };
 
 const fieldClass =
-  "h-12 w-full rounded-xl border border-obsidian-900/15 bg-white px-3.5 text-base text-obsidian-900 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/25";
+  "h-12 w-full rounded-none border border-obsidian-900/15 bg-white px-3.5 text-base text-obsidian-900 focus:border-ocean-600 focus:outline-none focus:ring-2 focus:ring-ocean-600/25";
 
 export function ShuttleDayPlanner({ today, live, fromPrice }: { today: string; live: LiveShuttleDeparture[]; fromPrice: number | null }) {
   const [date, setDate] = useState(() => firstShuttleDate(today));
@@ -57,12 +58,12 @@ export function ShuttleDayPlanner({ today, live, fromPrice }: { today: string; l
 
   const liveFor = (d: ShuttleDeparture) => {
     const times = [d.pickup.canmore, d.pickup.banff].filter(Boolean);
-    return live.find((l) => l.date === date && times.includes(l.time) && l.seatsAvailable > 0);
+    return live.find((l) => l.date === date && times.includes(l.time));
   };
 
   const bookHref = (d: ShuttleDeparture) => {
     const match = liveFor(d);
-    return match ? `/book?departureId=${match.id}` : `/contact-us?shuttle=${d.number}&date=${date}&pickup=${pickup}`;
+    return match && match.seatsAvailable > 0 ? `/book?departureId=${match.id}` : `/contact-us?shuttle=${d.number}&date=${date}&pickup=${pickup}`;
   };
   const chosenDeparture = departures.find((d) => d.number === chosen);
 
@@ -77,7 +78,7 @@ export function ShuttleDayPlanner({ today, live, fromPrice }: { today: string; l
       <form
         onSubmit={(e) => e.preventDefault()}
         aria-label="Find a shuttle departure"
-        className="mx-auto grid max-w-5xl gap-3 rounded-none bg-white p-4 shadow-[0_24px_60px_-40px_rgba(12,31,33,0.55)] ring-1 ring-obsidian-900/[0.07] sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_1.3fr_auto] lg:items-end"
+        className="mx-auto grid max-w-6xl gap-3 rounded-none border border-obsidian-900/10 bg-white p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_1.3fr_auto] lg:items-end"
       >
         <label className="block">
           <span className="mb-1.5 flex items-center gap-1.5 text-sm text-slate-600">
@@ -122,7 +123,7 @@ export function ShuttleDayPlanner({ today, live, fromPrice }: { today: string; l
           {chosenDeparture ? (
             <Link
               href={bookHref(chosenDeparture)}
-              className="golden-summit-btn inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-base lg:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 bg-obsidian-900 px-7 text-xs uppercase tracking-[0.22em] text-white hover:bg-obsidian-800 lg:w-auto"
             >
               Book Now
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -130,7 +131,7 @@ export function ShuttleDayPlanner({ today, live, fromPrice }: { today: string; l
           ) : (
             <span
               aria-disabled="true"
-              className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-obsidian-100 px-6 text-base text-slate-500 lg:w-auto"
+              className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 bg-obsidian-100 px-7 text-xs uppercase tracking-[0.22em] text-slate-500 lg:w-auto"
             >
               Book Now
             </span>
@@ -168,68 +169,119 @@ export function ShuttleDayPlanner({ today, live, fromPrice }: { today: string; l
           )}
         </div>
       ) : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ul className="mx-auto mt-10 max-w-6xl space-y-4">
           {departures.map((d) => {
             const match = liveFor(d);
+            const soldOut = match != null && match.seatsAvailable <= 0;
             const price = match?.price ?? shuttleFareCad(d.number) ?? fromPrice;
             const href = bookHref(d);
             const banffTime = d.pickup.banff || "03:15";
             const canmoreTime = d.pickup.canmore || calculateCanmorePickup(banffTime);
             const samsonTime = d.pickup.samson || calculateSamsonPickup(banffTime);
-            const chosenPickupTime =
-              pickup === "canmore" ? canmoreTime : pickup === "samson" ? samsonTime : banffTime;
-            const rows: [string, string][] = [
-              ["Canmore pickup", clock(canmoreTime)],
-              ["Banff pickup", clock(banffTime)],
-              ["Samson Mall pickup", clock(samsonTime)],
-              ["Moraine Lake visit", clockRange(d.moraine)],
-              ["Lake Louise visit", clockRange(d.louise)],
-              ["Est. Samson Mall return", clock(d.returnSamson)],
-              ["Est. Banff return", clock(d.returnBanff)],
-              ["Est. Canmore return", clock(d.returnCanmore)],
+            const pickupTime = { canmore: canmoreTime, banff: banffTime, samson: samsonTime }[pickup];
+            const returnTime = { canmore: d.returnCanmore, banff: d.returnBanff, samson: d.returnSamson }[pickup];
+            const stops: { label: string; time: string; note: string; until?: string }[] = [
+              { label: pickupLabel, time: clock(pickupTime), note: "Pickup" },
+              { label: "Moraine Lake", time: clock(d.moraine[0]), note: "Arrive", until: clock(d.moraine[1]) },
+              { label: "Lake Louise", time: clock(d.louise[0]), note: "Arrive", until: clock(d.louise[1]) },
+              { label: pickupLabel, time: clock(returnTime), note: "Est. return" },
             ];
-            const highlight = { canmore: "Canmore pickup", banff: "Banff pickup", samson: "Samson Mall pickup" }[pickup];
+            const pickups: [string, string][] = [
+              ["Canmore", clock(canmoreTime)],
+              ["Banff", clock(banffTime)],
+              ["Lake Louise Village", clock(samsonTime)],
+            ];
+            const returns: [string, string][] = [
+              ["Lake Louise Village", clock(d.returnSamson)],
+              ["Banff", clock(d.returnBanff)],
+              ["Canmore", clock(d.returnCanmore)],
+            ];
             return (
               <li
                 key={d.number}
                 id={`shuttle-departure-${d.number}`}
-                className={`flex scroll-mt-32 flex-col rounded-none bg-white p-5 ring-1 transition-shadow sm:p-6 ${chosen === d.number ? "shadow-[0_20px_44px_-28px_rgba(12,31,33,0.6)] ring-2 ring-ocean-600" : "ring-obsidian-900/[0.08]"}`}
+                className={`scroll-mt-32 border bg-white transition-shadow ${chosen === d.number ? "border-obsidian-900 shadow-[0_24px_50px_-32px_rgba(12,12,12,0.55)]" : "border-obsidian-900/10"}`}
               >
-                <p className="text-sm uppercase tracking-[0.18em] text-ocean-600">Departure {d.number}</p>
-                <h4 className="mt-1 text-xl font-light text-obsidian-900">{d.name}</h4>
-                <p className="mt-1 text-sm text-slate-600">
-                  {`${clock(chosenPickupTime)} from ${pickupLabel}`}
-                </p>
-                <dl className="mt-4 divide-y divide-obsidian-900/[0.07] text-sm">
-                  {rows.map(([k, v]) => (
-                    <div key={k} className={`flex items-baseline justify-between gap-3 py-2 ${k === highlight ? "text-obsidian-900" : "text-slate-600"}`}>
-                      <dt>{k}</dt>
-                      <dd className={`text-right ${k === highlight ? "font-medium" : ""}`}>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-3 flex items-center gap-1.5 text-sm text-slate-600">
-                  <Users className="h-4 w-4 text-ocean-600" aria-hidden="true" />
-                  Small-group shuttle · no guide onboard
-                </p>
-                <div className="mt-auto pt-5">
-                  {price != null && (
-                    <p className="text-base text-obsidian-900">
-                      CAD ${price} per person
-                      <span className="block text-xs text-slate-600">
-                        Same fare for adults, children &amp; infants · Taxes included
-                      </span>
-                    </p>
-                  )}
-                  <Link
-                    href={href}
-                    aria-label={`Book departure ${d.number}, ${d.name}, ${longDate(date)}`}
-                    className="golden-summit-btn mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-base"
+                {/* Header strip: departure number, name, seats */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-obsidian-900/10 px-5 py-3 sm:px-8">
+                  <div className="flex items-center gap-4">
+                    <span className="whitespace-nowrap bg-obsidian-900 px-2.5 py-1 font-mono text-xs tracking-[0.18em] text-white">FP {String(d.number).padStart(2, "0")}</span>
+                    <span className="text-[11px] uppercase tracking-[0.24em] text-obsidian-900/70">
+                      Departure {d.number} &middot; {d.name}
+                    </span>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] ${
+                      soldOut ? "text-red-700" : match ? "text-emerald-800" : "text-obsidian-900/60"
+                    }`}
                   >
-                    Book This Departure
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  {!match && <p className="mt-2 text-center text-xs text-slate-600">We confirm your seats by email</p>}
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                    {soldOut ? "Sold out" : match ? `${match.seatsAvailable} of ${SHUTTLE_CAPACITY} seats left` : "Seats confirmed by email"}
+                  </span>
+                </div>
+
+                <div className="grid gap-6 px-5 py-6 sm:px-8 sm:py-7 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10">
+                  {/* Flight-board timeline: big times for the chosen pickup */}
+                  <div>
+                    <ol className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4" aria-label={`Departure ${d.number} timeline from ${pickupLabel}`}>
+                      {stops.map((s, i) => (
+                        <li key={`${s.label}-${i}`} className="relative">
+                          <p className="text-[10px] uppercase tracking-[0.24em] text-obsidian-900/55">{s.note}</p>
+                          <p className="mt-1 font-serif text-[2rem] font-light leading-none tabular-nums text-obsidian-900 sm:text-[2.4rem]">{s.time}</p>
+                          <p className="relative mt-4 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-obsidian-900">
+                            <span className={`relative z-10 h-2 w-2 shrink-0 rounded-full ${i === 0 || i === stops.length - 1 ? "bg-obsidian-900" : "border border-obsidian-900 bg-white"}`} aria-hidden="true" />
+                            {s.label}
+                          </p>
+                          {s.until && <p className="mt-1 pl-4 text-xs text-obsidian-900/55">Leaves {s.until}</p>}
+                        </li>
+                      ))}
+                    </ol>
+
+                    <details className="group mt-6 border-t border-obsidian-900/10 pt-4">
+                      <summary className="flex cursor-pointer list-none items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-obsidian-900/70 hover:text-obsidian-900">
+                        All pickup and return times
+                        <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <div className="mt-4 grid gap-6 text-sm sm:grid-cols-2">
+                        {([["Pickup", pickups], ["Est. return", returns]] as const).map(([title, rows]) => (
+                          <dl key={title}>
+                            <p className="text-[10px] uppercase tracking-[0.24em] text-obsidian-900/55">{title}</p>
+                            {rows.map(([k, v]) => (
+                              <div key={k} className="flex justify-between gap-4 border-b border-obsidian-900/[0.07] py-2">
+                                <dt className="text-obsidian-900/70">{k}</dt>
+                                <dd className="tabular-nums text-obsidian-900">{v}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        ))}
+                      </div>
+                    </details>
+                  </div>
+
+                  {/* Fare and booking */}
+                  <div className="flex flex-col justify-between gap-4 border-t border-obsidian-900/10 pt-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                    {price != null && (
+                      <p>
+                        <span className="block text-[10px] uppercase tracking-[0.24em] text-obsidian-900/55">Fare per person</span>
+                        <span className="mt-1 block font-serif text-3xl font-light text-obsidian-900">CAD ${price}</span>
+                        <span className="mt-1 block text-xs text-obsidian-900/60">Same fare for every age &middot; taxes included</span>
+                      </p>
+                    )}
+                    {soldOut ? (
+                      <span className="inline-flex h-12 w-full items-center justify-center border border-obsidian-900/15 text-xs uppercase tracking-[0.22em] text-obsidian-900/45">
+                        Sold out
+                      </span>
+                    ) : (
+                      <Link
+                        href={href}
+                        aria-label={`Book departure ${d.number}, ${d.name}, ${longDate(date)}`}
+                        className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap bg-obsidian-900 px-4 text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:bg-obsidian-800"
+                      >
+                        Book this departure
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </li>
             );

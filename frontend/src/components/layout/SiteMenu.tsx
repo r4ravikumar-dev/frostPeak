@@ -1,42 +1,94 @@
 "use client";
 
-// Premium site menu: the "Menu" button opens a near-black full-height panel from the left over
-// the page, which stays visible behind a dark tint and a light blur. Large, light section names on
-// the left; the links of the section you point at (or focus) appear beside them. On phones the
-// sections expand in place. Native <dialog>: focus stays inside, Escape or a click on the page
-// closes it, focus returns to the Menu button. Opening and closing animate (globals.css .vc-menu);
-// with reduced motion it simply appears.
+// Site menu: the "Menu" button opens a full-screen light panel. Desktop: large serif section
+// names on the left, that section's links in the middle, and a full-height photo of the section on
+// the right with a short line and a link to its main page. Tablet: names and links, no photo.
+// Phones: sections expand in place, each with its photo. Native <dialog>: focus stays inside,
+// Escape closes it, focus returns to the Menu button. Opening and closing animate
+// (globals.css .vc-menu); with reduced motion it simply appears.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
+import { BrandWordmark } from "@/components/brand/BrandMark";
 import { isVisibleLink } from "@/lib/activityTickets";
 import { GOOGLE_REVIEWS_URL } from "@/lib/reviews/links";
+import { EMAIL, PHONE } from "@/lib/contact";
 
 /** `external` links (Google Reviews) open in a new tab. */
 type MenuLink = { title: string; description?: string; href: string; external?: boolean };
+type MenuSection = {
+  id: string;
+  title: string;
+  /** Main page of the section, linked under the photo. */
+  href: string;
+  tagline: string;
+  image: { src: string; alt: string; position?: string };
+  links: MenuLink[];
+};
 
 const newTab = (link: MenuLink) => (link.external ? { target: "_blank", rel: "noopener noreferrer" } : {});
-type MenuSection = { id: string; title: string; links: MenuLink[] };
+
 
 export const MENU_SECTIONS: MenuSection[] = [
   {
-    id: "experiences",
-    title: "Experiences",
+    id: "group",
+    title: "Group Tours",
+    href: "/shared-tours",
+    tagline: "Small groups, expert local guides, the Rockies' great lakes in a day.",
+    image: { src: "/media/photos/moraine-lake-ten-peaks.webp", alt: "Moraine Lake below the Valley of the Ten Peaks", position: "50% 55%" },
     links: [
-      { title: "Shared tours", description: "Small groups, our best-sellers", href: "/shared-tours" },
-      { title: "Private tours", description: "Your own vehicle and guide, your pace", href: "/private-tours" },
+      { title: "Banff & Yoho Discovery", description: "Moraine Lake, Lake Louise, Emerald Lake and Banff", href: "/banff-highlights-tour" },
+      { title: "Columbia Icefield Adventure", description: "The Icefields Parkway to the Athabasca Glacier", href: "/shared-tours-icefields-jasper" },
+      { title: "All group tours", href: "/shared-tours" },
+    ],
+  },
+  {
+    id: "private",
+    title: "Private Tours",
+    href: "/private-tours",
+    tagline: "Your own vehicle and guide. Your pace, your stops.",
+    image: { src: "/media/photos/bow-lake-dock-sunrise.webp", alt: "Sunrise over the dock at Bow Lake", position: "50% 55%" },
+    links: [
+      { title: "Private Banff & Yoho", description: "Lake Louise, Moraine Lake and Yoho, just your group", href: "/banff-private-tour" },
+      { title: "Private Columbia Icefield", description: "The Icefields Parkway in your own vehicle", href: "/icefields-jasper-private-tour" },
       { title: "Customize your itinerary", description: "Pick your places, dates and pace", href: "/customise-your-itinerary" },
-      { title: "Shuttles", description: "Moraine Lake & Lake Louise Shuttle", href: "/shuttles" },
-      { title: "Multi-Day Journeys", description: "Two, three and four-day Rockies itineraries", href: "/multi-day-tour-package-for-banff" },
+      { title: "All private tours", href: "/private-tours" },
+    ],
+  },
+  {
+    id: "shuttles",
+    title: "Shuttles",
+    href: "/shuttles",
+    tagline: "Moraine Lake and Lake Louise, from Canmore, Banff and Lake Louise Village.",
+    image: { src: "/media/photos/moraine-lake-perfect-reflection.webp", alt: "Still morning reflection on Moraine Lake", position: "50% 45%" },
+    links: [
+      { title: "Moraine Lake & Lake Louise Shuttle", description: "All departures, pickup and return times", href: "/shuttles" },
+      { title: "Hotel pickup finder", description: "Your pickup point and where to wait", href: "/pickup-finder" },
+    ],
+  },
+  {
+    id: "multiday",
+    title: "Multi-Day Journeys",
+    href: "/multi-day-tour-package-for-banff",
+    tagline: "Two, three and four days through Banff, Yoho and the Icefields.",
+    image: { src: "/media/photos/bow-lake-reflection.webp", alt: "Bow Lake mirroring the peaks", position: "50% 50%" },
+    links: [
+      { title: "Two-Day Rockies Explorer", href: "/two-day-rockies-explorer" },
+      { title: "Three-Day Rockies Discovery", href: "/three-day-rockies-discovery" },
+      { title: "Four-Day Rockies & Jasper", href: "/four-day-rockies-and-jasper" },
+      { title: "All multi-day journeys", href: "/multi-day-tour-package-for-banff" },
       { title: "Banff activity tickets", description: "Gondola, Icefield, lake cruises", href: "/banff-activity-tickets" },
     ].filter(isVisibleLink),
   },
   {
     id: "destinations",
     title: "Destinations",
+    href: "/destinations",
+    tagline: "Five parks and lakes we know by heart.",
+    image: { src: "/media/photos/emerald-lake-island.webp", alt: "Emerald Lake in Yoho National Park", position: "50% 50%" },
     links: [
       { title: "Banff National Park", href: "/destinations/banff-national-park" },
       { title: "Lake Louise", href: "/destinations/lake-louise" },
@@ -48,21 +100,29 @@ export const MENU_SECTIONS: MenuSection[] = [
   },
   {
     id: "about",
-    title: "About Us",
+    title: "About",
+    href: "/about-us",
+    tagline: "Local guides from the Bow Valley, since 2018.",
+    image: { src: "/media/photos/guide-with-guests.webp", alt: "A Frost Peak guide with guests", position: "50% 40%" },
     links: [
       { title: "Our story", href: "/about-us" },
       { title: "Gallery", href: "/gallery" },
       { title: "FAQ & cancellation", href: "/faq" },
-      { title: "Search tours & dates", description: "Filter by date, guests and destination", href: "/search" },
-      { title: "Hotel pickup finder", description: "Your pickup point and time", href: "/pickup-finder" },
+      { title: "Search tours & dates", href: "/search" },
       { title: "Leave a review", description: "Share your experience on Google", href: GOOGLE_REVIEWS_URL, external: true },
+      { title: "Affiliate & Partner Program", description: "Hotels, agents and creators", href: "/affiliates" },
     ],
   },
   {
-    id: "partners",
-    title: "Partners",
+    id: "contact",
+    title: "Contact",
+    href: "/contact-us",
+    tagline: "Questions, group bookings or a private journey: we reply within a day.",
+    image: { src: "/media/photos/lake-louise-chateau-view.webp", alt: "Lake Louise and the Victoria Glacier", position: "50% 50%" },
     links: [
-      { title: "Affiliate & Partner Program", description: "Hotels, agents and creators earn with Frost Peak", href: "/affiliates" },
+      { title: "Contact us", description: "Send us a message", href: "/contact-us" },
+      { title: "Private & group enquiries", description: "Tell us your dates and group size", href: "/contact-us#enquiry" },
+      { title: "AI Concierge", description: "Answers any time, day or night", href: "/concierge" },
     ],
   },
 ];
@@ -120,10 +180,6 @@ export function SiteMenu() {
         <span className="max-sm:sr-only">Menu</span>
       </button>
 
-      {/* Native modal dialog: focus is contained, Escape closes, the page behind is inert. Like
-          Rolls-Royce's menu it is an overlay, not a black screen: the ::backdrop blurs and dims the
-          page, and the panel is a translucent gradient that only deepens behind the text
-          (globals.css .vc-menu). */}
       <dialog
         ref={dialog}
         aria-label="Site menu"
@@ -136,78 +192,120 @@ export function SiteMenu() {
           setIsOpen(false);
           document.documentElement.style.overflow = "";
         }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) close(); // a click on the blurred page closes the menu
-        }}
         className="vc-menu"
       >
-        <nav aria-label="Site menu" className="vc-menu-panel flex h-[100dvh] w-full w-screen flex-col bg-obsidian-950 text-white">
-          {/* Top row: close + brand, like the header it replaces */}
-          <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4 sm:px-10 lg:px-16 sm:py-6">
+        <nav aria-label="Site menu" className="vc-menu-panel flex h-[100dvh] w-screen flex-col text-obsidian-900">
+          {/* Top row: close, brand, book/enquire */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-obsidian-900/10 px-5 py-3 sm:px-10 sm:py-5 lg:px-14">
             <button
               type="button"
               onClick={close}
-              className="inline-flex h-11 items-center gap-2.5 rounded-full px-3 text-sm uppercase tracking-[0.18em] text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300"
+              className="inline-flex h-11 w-fit items-center gap-2.5 rounded-full px-3 text-sm uppercase tracking-[0.18em] text-obsidian-900 hover:bg-obsidian-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-600"
             >
               <X className="h-5 w-5" aria-hidden="true" />
-              <span>Close</span>
+              <span className="max-sm:sr-only">Close</span>
             </button>
-            <Link href="/" className="inline-flex items-center gap-2.5 text-lg text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-300">
-              <BrandMark size={26} variant="white" />
-              <span className="font-serif tracking-[0.04em]">Frost Peak</span>
+            <Link href="/" className="text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-600">
+              <span className="max-sm:hidden"><BrandWordmark size={15} /></span>
+              <span className="sm:hidden"><BrandWordmark size={12} /></span>
             </Link>
+            <div className="flex items-center justify-end gap-2 sm:gap-3">
+              <Link
+                href="/contact-us#enquiry"
+                className="hidden h-11 items-center px-4 text-xs uppercase tracking-[0.2em] text-obsidian-900 underline decoration-obsidian-900/30 underline-offset-[6px] hover:decoration-obsidian-900 md:inline-flex"
+              >
+                Enquire
+              </Link>
+              <Link
+                href="/search"
+                className="inline-flex h-10 items-center whitespace-nowrap bg-obsidian-900 px-3 text-[11px] uppercase tracking-[0.2em] text-white hover:bg-obsidian-800 sm:h-11 sm:px-6 sm:text-xs"
+              >
+                <span className="sm:hidden">Book</span>
+                <span className="max-sm:hidden">Book now</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto">
-            {/* Desktop and tablet: end-to-end panel with left-aligned navigation columns */}
-            <div className="hidden min-h-full md:flex md:items-start px-5 sm:px-10 lg:px-16">
-              <ul className="w-80 lg:w-[380px] shrink-0 space-y-2 py-10 lg:py-14 pr-8 lg:pr-12">
-                {MENU_SECTIONS.map((s, i) => (
-                  <li key={s.id} className="vc-menu-item" style={{ "--i": i } as React.CSSProperties}>
-                    <button
-                      type="button"
-                      onMouseEnter={() => setActive(s.id)}
-                      onFocus={() => setActive(s.id)}
-                      onClick={() => setActive(s.id)}
-                      aria-current={active === s.id ? "true" : undefined}
-                      className={`group flex w-full items-center justify-between py-2.5 text-left font-serif text-3xl lg:text-4xl font-light tracking-tight transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300 ${
-                        active === s.id ? "text-[#f3eee7]" : "text-white/45 hover:text-white/80"
-                      }`}
-                    >
-                      <span>{s.title}</span>
-                      <ArrowRight
-                        className={`h-5 w-5 text-summit-300 transition-[transform,opacity] duration-300 ${active === s.id ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </li>
-                ))}
+          <div className="min-h-0 flex-1 overflow-y-auto md:overflow-hidden">
+            {/* Tablet and desktop: names | links | photo */}
+            <div className="hidden h-full md:grid md:grid-cols-[minmax(260px,320px)_minmax(0,1fr)] lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)_minmax(0,44%)]">
+              <ul className="overflow-y-auto border-r border-obsidian-900/10 px-10 py-10 lg:px-14 lg:py-12">
+                {MENU_SECTIONS.map((s, i) => {
+                  const on = active === s.id;
+                  return (
+                    <li key={s.id} className="vc-menu-item" style={{ "--i": i } as React.CSSProperties}>
+                      <button
+                        type="button"
+                        onMouseEnter={() => setActive(s.id)}
+                        onFocus={() => setActive(s.id)}
+                        onClick={() => setActive(s.id)}
+                        aria-current={on ? "true" : undefined}
+                        className={`group flex w-full items-baseline gap-4 py-2.5 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-600 ${
+                          on ? "text-obsidian-900" : "text-obsidian-900/35 hover:text-obsidian-900/70"
+                        }`}
+                      >
+                        <span className="w-6 shrink-0 text-[11px] tabular-nums tracking-[0.12em]">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-serif text-[1.75rem] font-light leading-tight lg:text-[2.1rem]">{s.title}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
-              <div className="w-px self-stretch bg-white/[0.08]" aria-hidden="true" />
-              <div className="w-96 lg:w-[480px] shrink-0 py-10 lg:py-14 pl-8 lg:pl-12" aria-live="polite">
-                <p className="mb-6 text-xs uppercase tracking-[0.24em] text-white/50">{section.title}</p>
-                <ul key={section.id} className="vc-menu-links space-y-1">
+
+              <div className="overflow-y-auto px-10 py-10 lg:px-14 lg:py-12" aria-live="polite">
+                <p className="text-[11px] uppercase tracking-[0.28em] text-obsidian-900/55">{section.title}</p>
+                <ul key={section.id} className="vc-menu-links mt-6 divide-y divide-obsidian-900/10 border-y border-obsidian-900/10">
                   {section.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
                         {...newTab(link)}
-                        className="group block py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300"
+                        className="group flex items-center justify-between gap-6 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-600"
                       >
-                        <span className="text-xl font-light text-white/90 underline decoration-transparent underline-offset-[6px] transition-colors group-hover:text-white group-hover:decoration-summit-300/60">
-                          {link.title}
+                        <span>
+                          <span className="block text-lg font-light text-obsidian-900">{link.title}</span>
+                          {link.description && <span className="mt-0.5 block text-sm text-obsidian-900/55">{link.description}</span>}
+                          {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                         </span>
-                        {link.external && <span className="sr-only"> (opens in a new tab)</span>}
-                        {link.description && <span className="mt-1 block text-sm text-white/50">{link.description}</span>}
+                        {link.external ? (
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-obsidian-900/40 transition-colors group-hover:text-obsidian-900" aria-hidden="true" />
+                        ) : (
+                          <ArrowRight className="h-4 w-4 shrink-0 -translate-x-1 text-obsidian-900/30 transition-[transform,color] group-hover:translate-x-0 group-hover:text-obsidian-900" aria-hidden="true" />
+                        )}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
+
+              <div className="relative hidden overflow-hidden bg-obsidian-950 lg:block">
+                {MENU_SECTIONS.map((s) => (
+                  <Image
+                    key={s.id}
+                    src={s.image.src}
+                    alt={s.id === section.id ? s.image.alt : ""}
+                    fill
+                    sizes="44vw"
+                    style={{ objectPosition: s.image.position ?? "50% 50%" }}
+                    className={`object-cover transition-opacity duration-700 ease-out ${s.id === section.id ? "opacity-100" : "opacity-0"}`}
+                  />
+                ))}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/20 to-transparent" />
+                <div key={section.id} className="vc-menu-links absolute inset-x-0 bottom-0 p-10 text-white">
+                  <p className="max-w-md font-serif text-2xl font-light leading-snug text-white [text-shadow:0_1px_16px_rgba(0,0,0,0.45)]">{section.tagline}</p>
+                  <Link
+                    href={section.href}
+                    className="mt-5 inline-flex h-11 items-center gap-2 text-xs uppercase tracking-[0.22em] text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+                  >
+                    Explore {section.title.toLowerCase()}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
             </div>
 
-            {/* Mobile: full-width, clean accordion with descriptions and easy tap targets */}
-            <ul className="divide-y divide-white/[0.08] px-5 py-4 md:hidden">
+            {/* Phones: sections expand in place, each with its photo */}
+            <ul className="divide-y divide-obsidian-900/10 px-5 py-2 md:hidden">
               {MENU_SECTIONS.map((s, i) => {
                 const isExpanded = expanded === s.id;
                 return (
@@ -217,71 +315,56 @@ export function SiteMenu() {
                       onClick={() => setExpanded(isExpanded ? null : s.id)}
                       aria-expanded={isExpanded}
                       aria-controls={`menu-section-${s.id}`}
-                      className="flex min-h-[52px] w-full items-center justify-between py-4 text-left text-xl font-light text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-300"
+                      className="flex min-h-[60px] w-full items-center justify-between py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-600"
                     >
-                      <span>{s.title}</span>
-                      <ChevronDown className={`h-5 w-5 text-summit-300 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} aria-hidden="true" />
+                      <span className="font-serif text-2xl font-light">{s.title}</span>
+                      <ChevronDown className={`h-5 w-5 text-obsidian-900/50 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
-                    <ul id={`menu-section-${s.id}`} hidden={!isExpanded} className="space-y-1 pb-4 pt-1">
-                      {s.links.map((link) => (
-                        <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        {...newTab(link)}
-                        className="block px-3 py-3 text-base text-white/85 hover:bg-white/[0.06] hover:text-white active:bg-white/[0.1] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-300"
-                      >
-                            <span className="font-medium text-white">{link.title}</span>
-                            {link.external && <span className="sr-only"> (opens in a new tab)</span>}
-                            {link.description && (
-                              <span className="mt-0.5 block text-xs text-white/55">{link.description}</span>
-                            )}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    <div id={`menu-section-${s.id}`} hidden={!isExpanded} className="pb-5">
+                      <Link href={s.href} className="relative block aspect-[16/9] overflow-hidden bg-obsidian-950">
+                        <Image src={s.image.src} alt={s.image.alt} fill sizes="100vw" style={{ objectPosition: s.image.position ?? "50% 50%" }} className="object-cover" />
+                        <span className="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 to-transparent" />
+                        <span className="absolute inset-x-4 bottom-3 text-sm leading-snug text-white">{s.tagline}</span>
+                      </Link>
+                      <ul className="mt-2">
+                        {s.links.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              {...newTab(link)}
+                              className="flex min-h-12 items-center justify-between gap-4 border-b border-obsidian-900/10 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-600"
+                            >
+                              <span>
+                                <span className="block text-base text-obsidian-900">{link.title}</span>
+                                {link.description && <span className="mt-0.5 block text-xs text-obsidian-900/55">{link.description}</span>}
+                                {link.external && <span className="sr-only"> (opens in a new tab)</span>}
+                              </span>
+                              <ArrowRight className="h-4 w-4 shrink-0 text-obsidian-900/35" aria-hidden="true" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </li>
                 );
               })}
             </ul>
           </div>
 
-          {/* Bottom row: book, call, concierge, contact - mobile stacked & responsive */}
-          <div className="flex flex-col gap-3 border-t border-white/[0.12] bg-[#0b0c0d]/95 p-5 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:px-10 lg:px-16 sm:py-6">
-            <Link
-              href="/#experiences"
-              onClick={(e) => {
-                close();
-                if (pathname === "/") {
-                  const el =
-                    document.getElementById("experiences") ??
-                    document.getElementById("choose-how-you-see-the-rockies");
-                  if (el) {
-                    e.preventDefault();
-                    el.scrollIntoView({ behavior: "smooth" });
-                    if (window.location.hash !== "#experiences") {
-                      window.history.pushState(null, "", "/#experiences");
-                    }
-                  }
-                }
-              }}
-              className="golden-summit-btn flex h-12 items-center justify-center rounded-none px-7"
-            >
-              Book a tour
+          {/* Bottom row: phone, email, concierge */}
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-1 border-t border-obsidian-900/10 px-5 py-3 text-sm text-obsidian-900/75 sm:px-10 lg:px-14">
+            <a href={PHONE.href} className="inline-flex h-11 items-center gap-2 whitespace-nowrap hover:text-obsidian-900">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {PHONE.label}
+            </a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex h-11 items-center gap-2 whitespace-nowrap hover:text-obsidian-900">
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {EMAIL}
+            </a>
+            <Link href="/concierge" className="inline-flex h-11 items-center gap-2 whitespace-nowrap hover:text-obsidian-900">
+              <Sparkles className="h-4 w-4 text-summit-700" aria-hidden="true" />
+              AI Concierge
             </Link>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 sm:pt-0">
-              <a href="tel:+13688899988" className="inline-flex h-11 items-center gap-2 whitespace-nowrap text-sm text-white/75 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                +1 (368) 889-9988
-              </a>
-              <Link href="/concierge" className="inline-flex h-11 items-center gap-2 whitespace-nowrap text-sm text-white/75 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300">
-                <Sparkles className="h-4 w-4 text-summit-300" aria-hidden="true" />
-                AI Concierge
-              </Link>
-              <Link href="/contact-us" className="inline-flex h-11 items-center gap-2 whitespace-nowrap text-sm text-white/75 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-300">
-                <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
-                Contact us
-              </Link>
-            </div>
           </div>
         </nav>
       </dialog>

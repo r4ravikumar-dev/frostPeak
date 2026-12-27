@@ -16,7 +16,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, Newspaper, Star } from "lucide-react";
+import { ArrowRight, Award, Star } from "lucide-react";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { money } from "@/lib/pricing";
 import type { Service } from "@/lib/services";
@@ -53,7 +53,7 @@ const HERO_IMAGE: Record<string, { src: string; position: string }> = {
 
 /** Short switcher labels so all five fit one row. */
 const TAB_LABEL: Record<string, string> = {
-  shared: "Shared tours",
+  shared: "Group tours",
   private: "Private tours",
   shuttles: "Lake shuttles",
   multiday: "Multi-Day Journeys",
@@ -63,7 +63,6 @@ const TAB_LABEL: Record<string, string> = {
 /** Trust indicators at the foot of the hero, as supplied by Frost Peak (owner's copy, 2026-10-19). */
 const TRUST = [
   { icon: Star, text: "1,700+ reviews across Tripadvisor, Google & GetYourGuide", stars: true },
-  { icon: Newspaper, text: "Featured in National Geographic Traveller", stars: false },
   { icon: Award, text: "TripAdvisor Best of the Best award-winning tour", stars: false },
 ];
 
@@ -182,13 +181,13 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_180px_rgba(0,0,0,0.4)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-end px-page pb-8 pt-[calc(var(--vc-nav-open-h,100px)+2rem)] text-center sm:pb-10" data-scroll-fade>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-end px-page pb-[14vh] pt-[calc(var(--vc-nav-open-h,100px)+2rem)] text-center sm:pb-10" data-scroll-fade>
         {/* 1 · Message: the photo leads; one quiet line, a large light serif headline (hotel-style hero) */}
         <p className="text-[11px] uppercase tracking-[0.34em] text-white/85 motion-safe:animate-[fadeUp_700ms_ease-out]">
           Banff &middot; Lake Louise &middot; Jasper
         </p>
         <h1 className="mt-4 max-w-5xl text-balance text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] motion-safe:animate-[fadeUp_900ms_ease-out]">
-          <span className="block font-serif text-[clamp(2.5rem,6vw,5rem)] font-light leading-[1.02] tracking-[0.02em]">The Canadian Rockies</span>
+          <span className="block font-serif text-[clamp(2.75rem,7vw,6rem)] font-light leading-[1.0] tracking-[0.02em]">The Canadian Rockies</span>
           <span className="mt-5 block font-sans text-[11px] font-normal uppercase not-italic tracking-[0.3em] text-white/85 sm:text-xs">
             Extraordinary places. Exceptional guides.
           </span>
@@ -198,8 +197,31 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
           private journey, or explore the lakes with our convenient shuttles.
         </p>
 
+        {/* 2 · Two clear actions on the photo */}
+        <div className="mt-10 flex flex-col items-center gap-3 sm:mt-12 sm:flex-row sm:gap-4 motion-safe:animate-[fadeUp_1200ms_ease-out]">
+          <a
+            href="#find-your-tour"
+            className="inline-flex h-12 min-w-[12rem] items-center justify-center bg-white px-8 text-xs uppercase tracking-[0.22em] text-obsidian-900 transition-colors hover:bg-alabaster"
+          >
+            Book a tour
+          </a>
+          <Link
+            href="/contact-us#enquiry"
+            className="inline-flex h-12 min-w-[12rem] items-center justify-center border border-white/70 px-8 text-xs uppercase tracking-[0.22em] text-white backdrop-blur-[2px] transition-colors hover:bg-white/10"
+          >
+            Enquire
+          </Link>
+        </div>
+      </div>
+
+    </section>
+
+    {/* Booking band under the photo: category tabs and the search, on white. */}
+    <div id="find-your-tour" className="scroll-mt-24 border-b border-obsidian-900/10 bg-white">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-page pb-8 pt-10 text-center sm:pt-12">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Find your tour</p>
         {/* 2 · Booking panel: experience tabs on its top edge, the search below them */}
-        <div className="mt-14 w-full max-w-5xl sm:mt-20 motion-safe:animate-[fadeUp_1300ms_ease-out]">
+        <div className="mt-6 w-full max-w-5xl">
           <div
             onMouseEnter={() => setHovering(true)}
             onMouseLeave={() => setHovering(false)}
@@ -228,16 +250,16 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
                     tabIndex={on ? 0 : -1}
                     onClick={() => go(i)}
                     onKeyDown={(e) => onTabKey(e, i)}
-                    className={`relative shrink-0 whitespace-nowrap pb-3 pt-2 text-[11px] uppercase tracking-[0.22em] [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500 sm:text-sm ${
-                      on ? "text-white" : "text-white/65 hover:text-white"
+                    className={`relative shrink-0 whitespace-nowrap pb-3 pt-2 text-[11px] uppercase tracking-[0.22em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500 sm:text-sm ${
+                      on ? "text-obsidian-900" : "text-obsidian-900/50 hover:text-obsidian-900"
                     }`}
                   >
                     {TAB_LABEL[s.id] ?? s.title}
                     {on && (
-                      <span className="absolute inset-x-0 bottom-0 h-px rounded-none bg-white/25" aria-hidden="true">
+                      <span className="absolute inset-x-0 bottom-0 h-px rounded-none bg-obsidian-900/15" aria-hidden="true">
                         <span
                           key={`${index}-${rotating}`}
-                          className={`block h-full rounded-none bg-white ${rotating ? "animate-[heroProgress_8000ms_linear_forwards]" : "w-full"}`}
+                          className={`block h-full rounded-none bg-obsidian-900 ${rotating ? "animate-[heroProgress_8000ms_linear_forwards]" : "w-full"}`}
                         />
                       </span>
                     )}
@@ -246,7 +268,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
               })}
             </div>
           </div>
-          <div className="mt-4 bg-white p-1.5 text-obsidian-900 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.55)]">
+          <div className="mt-4 border border-obsidian-900/15 bg-white p-1.5 text-obsidian-900">
             <HeroSearch className="w-full" category={pickedCategory} />
           </div>
         </div>
@@ -257,14 +279,14 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
           role="tabpanel"
           aria-label={`${index + 1} of ${items.length}: ${TAB_LABEL[slide.id] ?? slide.title}`}
           aria-live={announce ? "polite" : "off"}
-          className="mt-5 flex w-full max-w-4xl flex-col items-center text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]"
+          className="mt-4 flex w-full max-w-4xl flex-col items-center text-obsidian-900"
         >
           <p key={slide.id} className="sr-only">
             {slide.offer ? `From ${money(slide.offer.from)} ${slide.offer.unit}` : "Prices on request"}
           </p>
           <Link
             href={slide.href}
-            className="group inline-flex min-h-11 items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+            className="group inline-flex min-h-11 items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-obsidian-900 underline decoration-obsidian-900/30 underline-offset-[6px] hover:decoration-obsidian-900"
           >
             Explore {(TAB_LABEL[slide.id] ?? slide.title).toLowerCase()}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -272,8 +294,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         </div>
 
       </div>
-
-    </section>
+    </div>
 
     {/* Trust indicators: a quiet white strip under the photo, so the hero stays only image + headline + search. */}
     <div className="border-b border-obsidian-900/10 bg-white">
