@@ -9,6 +9,7 @@ import { Clock, ChevronRight, HelpCircle, MapPin, Mountain, Sparkles, Ticket } f
 import { EMAIL, PHONE } from "@/lib/contact";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { TWO_DAY_PACKAGE } from "@/lib/sharedTours";
+import { customTourBySlug } from "@/lib/customTours";
 import { SHUTTLE_DEPARTURES, SHUTTLE_PICKUPS, clock } from "@/lib/shuttleSchedule";
 import { getTours } from "@/lib/api/catalog";
 import { withSeo } from "@/lib/seo/server";
@@ -41,7 +42,7 @@ const SELF_SERVE = [
   { icon: HelpCircle, label: "FAQ & cancellation", href: "/faq" },
 ];
 
-export default async function ContactUsPage({ searchParams }: { searchParams: Promise<{ topic?: string; tour?: string; guests?: string; package?: string; shuttle?: string; date?: string; pickup?: string; group?: string }> }) {
+export default async function ContactUsPage({ searchParams }: { searchParams: Promise<{ experience?: string; stops?: string; topic?: string; tour?: string; guests?: string; package?: string; shuttle?: string; date?: string; pickup?: string; group?: string }> }) {
   const params = await searchParams;
   const pkg = params.package;
   const isTwoDayShared = pkg === TWO_DAY_PACKAGE.slug;
@@ -88,6 +89,25 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
     packageTitle = "Plan a group trip";
     packageSubtitle = "Travelling with more than 12 guests? Tell us your dates and group size, and our team will plan the right tours and vehicles for your group.";
     packageMessage = `We're a group of more than 12 guests.\nPreferred date${date ? `: ${date}` : ":"}\nNumber of guests:\nTours or shuttles we're interested in:\nWhere we're staying:`;
+  }
+
+  // "Request" on a custom group/private tour page (lib/customTours.ts).
+  const custom = customTourBySlug(params.experience ?? "");
+  if (!packageTitle && custom) {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "") ? params.date : "";
+    const stops = (params.stops ?? "").split("|").map((x) => x.trim()).filter((x) => custom.stops.some((st) => st.name === x));
+    packageTitle = `Request ${custom.title}`;
+    packageSubtitle =
+      custom.kind === "private"
+        ? "Tell us your date, group and the stops you'd like. We'll confirm your private vehicle, guide and price by email."
+        : "Tell us your date and how many guests. We'll confirm your seats by email, usually within a day.";
+    packageMessage = [
+      `I'd like to book ${custom.label}: ${custom.title}.`,
+      `Preferred date: ${date}`,
+      `Number of guests: ${params.guests ?? ""}`,
+      ...(custom.kind === "private" ? [`Stops we'd like: ${stops.join(", ")}`] : []),
+      "Where we're staying:",
+    ].join("\n");
   }
 
   let tours: { slug: string; title: string }[] = [];
@@ -244,6 +264,8 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
                   ? "private"
                   : shuttle && !pkg
                   ? "shuttle"
+                  : custom
+                  ? custom.kind === "private" ? "private" : "shared"
                   : TOPIC_CATEGORY[params.topic ?? ""]
               }
             />

@@ -16,6 +16,7 @@ import { BrandWordmark } from "@/components/brand/BrandMark";
 import { isVisibleLink } from "@/lib/activityTickets";
 import { GOOGLE_REVIEWS_URL } from "@/lib/reviews/links";
 import { EMAIL, PHONE } from "@/lib/contact";
+import { TOUR_LINEUP, type CustomTourKind } from "@/lib/customTours";
 
 /** `external` links (Google Reviews) open in a new tab. */
 type MenuLink = { title: string; description?: string; href: string; external?: boolean };
@@ -32,6 +33,9 @@ type MenuSection = {
 const newTab = (link: MenuLink) => (link.external ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 
+const lineup = (kind: CustomTourKind): MenuLink[] =>
+  TOUR_LINEUP.filter((t) => t.kind === kind).map((t) => ({ title: t.title, description: t.line, href: t.href }));
+
 export const MENU_SECTIONS: MenuSection[] = [
   {
     id: "group",
@@ -40,8 +44,8 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: "Small groups, expert local guides, the Rockies' great lakes in a day.",
     image: { src: "/media/photos/moraine-lake-ten-peaks.webp", alt: "Moraine Lake below the Valley of the Ten Peaks", position: "50% 55%" },
     links: [
+      ...lineup("group"),
       { title: "Banff & Yoho Discovery", description: "Moraine Lake, Lake Louise, Emerald Lake and Banff", href: "/banff-highlights-tour" },
-      { title: "Columbia Icefield Adventure", description: "The Icefields Parkway to the Athabasca Glacier", href: "/shared-tours-icefields-jasper" },
       { title: "All group tours", href: "/shared-tours" },
     ],
   },
@@ -52,8 +56,8 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: "Your own vehicle and guide. Your pace, your stops.",
     image: { src: "/media/photos/bow-lake-dock-sunrise.webp", alt: "Sunrise over the dock at Bow Lake", position: "50% 55%" },
     links: [
+      ...lineup("private"),
       { title: "Private Banff & Yoho", description: "Lake Louise, Moraine Lake and Yoho, just your group", href: "/banff-private-tour" },
-      { title: "Private Columbia Icefield", description: "The Icefields Parkway in your own vehicle", href: "/icefields-jasper-private-tour" },
       { title: "Customize your itinerary", description: "Pick your places, dates and pace", href: "/customise-your-itinerary" },
       { title: "All private tours", href: "/private-tours" },
     ],
