@@ -4,6 +4,8 @@ import { categoryOffer, fromPrice, priceUnitLabel, type CategoryOffer } from "@/
 import { getTours } from "@/lib/api/catalog";
 import type { TourWithAvailability } from "@/lib/api/types";
 import { SERVICES } from "@/lib/services";
+import { TopExperiences } from "@/components/home/TopExperiences";
+import { toursForTourCards } from "@/lib/experiences";
 import { HomeCollections, type HomeCollection } from "@/components/home/HomeCollections";
 import { HomeEnquiryBand } from "@/components/home/HomeEnquiryBand";
 import type { Metadata } from "next";
@@ -133,9 +135,11 @@ export default async function HomePage() {
       <PageSeoExtras path="/" />
     <div className="flex w-full flex-col bg-white selection:bg-summit-500 selection:text-obsidian-900">
       <ServicesHero slides={slides} />
-      {/* Owner, 2026-12-29: the home page shows only the hero, the three ways to travel and the
-          enquiry band. */}
+      {/* Owner, 2026-12-29: the home page shows the hero, the three ways to travel, the tour
+          cards and the enquiry band. */}
       <HomeCollections items={COLLECTIONS} />
+      {/* Tour cards: brought back on the owner's ask, 2026-12-29 (only the certificate stays removed). */}
+      <div className="vc-defer [contain-intrinsic-size:auto_1151px] lg:[contain-intrinsic-size:auto_1233px]"><TopExperiences tours={toursForTourCards(tours, 60)} /></div>
       <HomeEnquiryBand />
     </div>
     </>
