@@ -2,20 +2,15 @@
 // Love" rail and the search page (owner's doc, 2026-11-05: search must show only the products we
 // offer, e.g. exactly the three shared tours, based on availability).
 //
-// Each tab shows the same cards as its own page (owner's doc, 2026-10-28): Small-Group Tours =
-// the Shared Tours page's three options, Private Tours = the Private Tours page's first three,
-// Multi-Day Journeys = its last three, Lake Shuttles = the seven departures from the shuttle
-// timetable. Prices are live: each product's departures, the shared two-day package both days less
-// 10%. The private packages show the doc's per-day price (lib/privateTours.ts).
+// Small-Group Tours = the owner's Group Tours 1-3, Private Tours = Private Tours 1-3 (lib/customTours.ts
+// TOUR_LINEUP, owner 2026-12-29), Lake Shuttles = the seven departures from the shuttle timetable.
+// Prices are live, from each product's departures.
 
-import { CalendarDays, Clock, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, Clock, type LucideIcon } from "lucide-react";
 import { departureFits, fromPrice, nextDepartureFor } from "@/lib/tours";
-import { BANFF_YOHO, ICEFIELD, TWO_DAY_PACKAGE, packagePrice } from "@/lib/sharedTours";
-import { cancellationBadge } from "@/lib/policy";
-import { PRIVATE_OPTIONS, type PrivateTourOption } from "@/lib/privateTours";
 import { LATE_SEASON_DEPARTURES, SHUTTLE_DEPARTURES, clock, clockRange } from "@/lib/shuttleSchedule";
 import type { DepartureAvailability, TourWithAvailability } from "@/lib/api/types";
-import { DAY_TOUR_NAMES, PACKAGE_NAMES, privateOptionName } from "@/lib/tourNames";
+import { TOUR_LINEUP } from "@/lib/customTours";
 
 export type ExperienceCategory = "SHARED" | "PRIVATE" | "SHUTTLE" | "MULTIDAY" | "TICKET";
 
@@ -83,12 +78,10 @@ interface CardBase {
 export type ExperienceCard = CardBase &
   ({ kind: "tour"; key: string; tour: TourWithAvailability; title?: string; image?: string } | ({ kind: "link" } & LinkCard));
 
+const DAY_MS = 86_400_000;
+
 export type ExperienceTabs = Record<"ALL" | ExperienceCategory, ExperienceCard[]>;
 
-const DAY_MS = 86_400_000;
-const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
-/** June 1 to October 10, when the three- and four-day journeys run. */
-const inSummer = (date: string) => date.slice(5) >= "06-01" && date.slice(5) <= "10-10";
 
 const tourText = (t: TourWithAvailability) => `${t.title} ${t.summary} ${t.destination?.name ?? ""} ${(t.highlights ?? []).join(" ")}`;
 const linkText = (c: LinkCard) => `${c.title} ${c.eyebrow} ${c.badge} ${c.facts.map((f) => f.text).join(" ")} ${c.note ?? ""}`;
@@ -127,86 +120,6 @@ export function buildExperienceTabs(tours: TourWithAvailability[]): ExperienceTa
     fits,
   });
 
-  const banffYoho = bySlug(BANFF_YOHO.slug);
-  const icefield = bySlug(ICEFIELD.slug);
-  const sharedPackage = packagePrice(price(BANFF_YOHO.slug), price(ICEFIELD.slug));
-  const shared: ExperienceCard[] = [
-    ...tourCard("SHARED", BANFF_YOHO.slug, DAY_TOUR_NAMES[BANFF_YOHO.slug], BANFF_YOHO.image),
-    ...tourCard("SHARED", ICEFIELD.slug, DAY_TOUR_NAMES[ICEFIELD.slug], ICEFIELD.image),
-    linkCard(
-      "SHARED",
-      {
-        key: "two-day-shared",
-        href: TWO_DAY_PACKAGE.href,
-        // Peyto Lake is on both days' routes.
-        image: "/media/photos/peyto-lake.webp",
-        badge: TWO_DAY_PACKAGE.saving,
-        eyebrow: "Banff, Yoho & Icefields Parkway",
-        title: PACKAGE_NAMES[TWO_DAY_PACKAGE.slug],
-        facts: [
-          { icon: Clock, text: TWO_DAY_PACKAGE.duration },
-          { icon: Users, text: "Small group" },
-        ],
-        note: "Accommodation not included",
-        cancellation: cancellationBadge("SHARED"),
-        price: sharedPackage.price,
-        // The package page strikes through the two tours booked separately; the card shows the same.
-        original: sharedPackage.separate,
-        unit: "per guest",
-        noPrice: "Price on request",
-      },
-      // Day 1 Banff & Yoho on the date, day 2 the Icefield within the following week.
-      (seats, date) =>
-        date
-          ? tourFits(banffYoho, seats, date) && [1, 2, 3, 4, 5, 6, 7].some((n) => tourFits(icefield, seats, addDays(date, n)))
-          : tourFits(banffYoho, seats, "") && tourFits(icefield, seats, ""),
-    ),
-  ];
-
-  const privateCard = (category: ExperienceCategory, opt: PrivateTourOption): ExperienceCard => {
-    const formattedTitle = privateOptionName(opt);
-    const cardImage = opt.image;
-
-    if (opt.slug && bySlug(opt.slug)) return tourCard(category, opt.slug, formattedTitle, cardImage)[0];
-    const privateDays = PRIVATE_OPTIONS.flatMap((o) => (o.slug && bySlug(o.slug) ? [bySlug(o.slug)!] : []));
-    const fits: CardBase["fits"] = opt.isCustomPartner
-      ? (seats) => seats <= 13
-      : opt.id === "two-day-rockies-private"
-        ? (seats, date) => privateDays.some((t) => tourFits(t, seats, date))
-        : (seats, date) => seats <= 13 && (!date || inSummer(date)); // three- and four-day: summer only
-    return linkCard(
-      category,
-      {
-        key: opt.id,
-        href: opt.buttonHref,
-        external: opt.isCustomPartner,
-        image: cardImage,
-        badge: opt.isCustomPartner ? "By Banff Elite" : "Private tour",
-        eyebrow: opt.isCustomPartner ? "Personalised Itineraries" : opt.suggestedStay,
-        title: formattedTitle,
-        facts: [
-          { icon: Clock, text: opt.duration },
-          { icon: Users, text: opt.isCustomPartner ? "Luxury SUVs & vans" : "Private, up to 13 guests" },
-        ],
-        note: opt.isCustomPartner
-          ? "Personalised quote after consultation"
-          : opt.seasonLabel
-            ? undefined
-            : opt.accommodation
-              ? "Accommodation not included"
-              : undefined,
-        // Private packages of two or more days: 80% refund up to 72h (lib/policy.ts).
-        cancellation: opt.isCustomPartner ? undefined : cancellationBadge("MULTIDAY"),
-        season: opt.isCustomPartner ? undefined : opt.seasonLabel,
-        price: opt.priceFrom,
-        unit: "per vehicle",
-        noPrice: opt.isCustomPartner ? "Personalised quote after consultation" : "Price on request",
-      },
-      fits,
-    );
-  };
-  // Day tours only: the multi-day packages and the partner company's custom trips are not offered (owner, 2026-12-29).
-  const privateTours = PRIVATE_OPTIONS.filter((o) => o.id === "banff-yoho-private" || o.id === "columbia-icefield-private").map((o) => privateCard("PRIVATE", o));
   const multiDay: ExperienceCard[] = [];
 
   const shuttles: ExperienceCard[] = SHUTTLE_DEPARTURES.map((d, i) => {
@@ -241,11 +154,18 @@ export function buildExperienceTabs(tours: TourWithAvailability[]): ExperienceTa
 
   const shuttleProducts: ExperienceCard[] = [SUNRISE_SHUTTLE, DAY_SHUTTLE].flatMap((slug) => tourCard("SHUTTLE", slug));
 
-  const sharedDay = shared.filter((c) => !(c.kind === "link" && c.href === TWO_DAY_PACKAGE.href));
+  // The owner's lineup (lib/customTours.ts, 2026-12-29): Group Tours 1-3 and Private Tours 1-3, by
+  // their catalog tours. A tour the catalog doesn't have yet is left out.
+  const lineup = (kind: "group" | "private") =>
+    TOUR_LINEUP.filter((t) => t.kind === kind).flatMap((t) =>
+      tourCard(kind === "group" ? "SHARED" : "PRIVATE", t.catalogSlug, `${kind === "group" ? "Group" : "Private"} - ${t.title.replace(/^Private /, "")}`, t.image),
+    );
+  const groupLineup = lineup("group");
+  const privateLineup = lineup("private");
   return {
-    ALL: [...sharedDay, ...privateTours, ...shuttleProducts],
-    SHARED: sharedDay,
-    PRIVATE: privateTours,
+    ALL: [...groupLineup, ...privateLineup, ...shuttleProducts],
+    SHARED: groupLineup,
+    PRIVATE: privateLineup,
     SHUTTLE: shuttles,
     MULTIDAY: multiDay,
     TICKET: [] as ExperienceCard[],

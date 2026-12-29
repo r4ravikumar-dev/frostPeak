@@ -49,13 +49,13 @@ export interface CustomTour {
 }
 
 /** The 3 group and 3 private tours, in menu order; tour 3 of each points at the existing page. */
-export const TOUR_LINEUP: { kind: CustomTourKind; label: string; title: string; href: string; line: string; image: string }[] = [
-  { kind: "group", label: "Group Tour 1", title: "Banff, Lake Louise & Moraine Lake", href: "/group-tours/banff-lake-louise-moraine-lake", line: "The three icons of Banff National Park in one day", image: "/media/photos/moraine-lake-ten-peaks.webp" },
-  { kind: "group", label: "Group Tour 2", title: "Yoho National Park & Emerald Lake", href: "/group-tours/yoho-emerald-lake", line: "Waterfalls, a natural bridge and Yoho's jewel", image: "/media/photos/emerald-lake-island.webp" },
-  { kind: "group", label: "Group Tour 3", title: "Icefields Parkway & Columbia Icefield", href: "/shared-tours-icefields-jasper", line: "Glacier-fed lakes to the Athabasca Glacier", image: "/media/photos/columbia-icefield-athabasca-glacier-card.webp" },
-  { kind: "private", label: "Private Tour 1", title: "Private Banff & Lake Louise", href: "/private-tours/banff-lake-louise", line: "Your vehicle and guide through Banff's highlights", image: "/media/photos/lake-louise-canoe.webp" },
-  { kind: "private", label: "Private Tour 2", title: "Private Yoho National Park", href: "/private-tours/yoho-national-park", line: "Yoho at your own pace, just your group", image: "/media/photos/emerald-lake-misty.webp" },
-  { kind: "private", label: "Private Tour 3", title: "Private Icefields Parkway & Columbia Icefield", href: "/icefields-jasper-private-tour", line: "The Icefields Parkway in your own vehicle", image: "/media/photos/peyto-lake.webp" },
+export const TOUR_LINEUP: { kind: CustomTourKind; label: string; title: string; href: string; line: string; image: string; catalogSlug: string }[] = [
+  { kind: "group", label: "Group Tour 1", title: "Banff, Lake Louise & Moraine Lake", href: "/group-tours/banff-lake-louise-moraine-lake", catalogSlug: "group-tour-banff-lake-louise-moraine-lake", line: "The three icons of Banff National Park in one day", image: "/media/photos/moraine-lake-ten-peaks.webp" },
+  { kind: "group", label: "Group Tour 2", title: "Yoho National Park & Emerald Lake", href: "/group-tours/yoho-emerald-lake", catalogSlug: "group-tour-yoho-emerald-lake", line: "Waterfalls, a natural bridge and Yoho's jewel", image: "/media/photos/emerald-lake-island.webp" },
+  { kind: "group", label: "Group Tour 3", title: "Icefields Parkway & Columbia Icefield", href: "/shared-tours-icefields-jasper", catalogSlug: "shared-tours-icefields-jasper", line: "Glacier-fed lakes to the Athabasca Glacier", image: "/media/photos/columbia-icefield-athabasca-glacier-card.webp" },
+  { kind: "private", label: "Private Tour 1", title: "Private Banff & Lake Louise", href: "/private-tours/banff-lake-louise", catalogSlug: "private-tour-banff-lake-louise", line: "Your vehicle and guide through Banff's highlights", image: "/media/photos/lake-louise-canoe.webp" },
+  { kind: "private", label: "Private Tour 2", title: "Private Yoho National Park", href: "/private-tours/yoho-national-park", catalogSlug: "private-tour-yoho-national-park", line: "Yoho at your own pace, just your group", image: "/media/photos/emerald-lake-misty.webp" },
+  { kind: "private", label: "Private Tour 3", title: "Private Icefields Parkway & Columbia Icefield", href: "/icefields-jasper-private-tour", catalogSlug: "icefields-jasper-private-tour", line: "The Icefields Parkway in your own vehicle", image: "/media/photos/peyto-lake.webp" },
 ];
 
 const GUIDE_CALL = "Your guide contacts you the evening before, between 6 and 9 PM, to confirm the exact pickup time.";
