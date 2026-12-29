@@ -13,7 +13,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
 import { BrandWordmark } from "@/components/brand/BrandMark";
-import { GOOGLE_REVIEWS_URL } from "@/lib/reviews/links";
 import { EMAIL, PHONE } from "@/lib/contact";
 import { TOUR_LINEUP, type CustomTourKind } from "@/lib/customTours";
 
@@ -35,6 +34,7 @@ const newTab = (link: MenuLink) => (link.external ? { target: "_blank", rel: "no
 const lineup = (kind: CustomTourKind): MenuLink[] =>
   TOUR_LINEUP.filter((t) => t.kind === kind).map((t) => ({ title: t.title, description: t.line, href: t.href }));
 
+// Owner, 2026-12-29: the menu shows only group tours, private tours, shuttles and contact.
 export const MENU_SECTIONS: MenuSection[] = [
   {
     id: "group",
@@ -44,7 +44,6 @@ export const MENU_SECTIONS: MenuSection[] = [
     image: { src: "/media/photos/moraine-lake-ten-peaks.webp", alt: "Moraine Lake below the Valley of the Ten Peaks", position: "50% 55%" },
     links: [
       ...lineup("group"),
-      { title: "Banff & Yoho Discovery", description: "Moraine Lake, Lake Louise, Emerald Lake and Banff", href: "/banff-highlights-tour" },
       { title: "All group tours", href: "/shared-tours" },
     ],
   },
@@ -56,7 +55,6 @@ export const MENU_SECTIONS: MenuSection[] = [
     image: { src: "/media/photos/bow-lake-dock-sunrise.webp", alt: "Sunrise over the dock at Bow Lake", position: "50% 55%" },
     links: [
       ...lineup("private"),
-      { title: "Private Banff & Yoho", description: "Lake Louise, Moraine Lake and Yoho, just your group", href: "/banff-private-tour" },
       { title: "All private tours", href: "/private-tours" },
     ],
   },
@@ -68,35 +66,6 @@ export const MENU_SECTIONS: MenuSection[] = [
     image: { src: "/media/photos/moraine-lake-perfect-reflection.webp", alt: "Still morning reflection on Moraine Lake", position: "50% 45%" },
     links: [
       { title: "Moraine Lake & Lake Louise Shuttle", description: "All departures, pickup and return times", href: "/shuttles" },
-      { title: "Hotel pickup finder", description: "Your pickup point and where to wait", href: "/pickup-finder" },
-    ],
-  },
-  {
-    id: "destinations",
-    title: "Destinations",
-    href: "/destinations",
-    tagline: "Five parks and lakes we know by heart.",
-    image: { src: "/media/photos/emerald-lake-island.webp", alt: "Emerald Lake in Yoho National Park", position: "50% 50%" },
-    links: [
-      { title: "Banff National Park", href: "/destinations/banff-national-park" },
-      { title: "Lake Louise", href: "/destinations/lake-louise" },
-      { title: "Moraine Lake", href: "/destinations/moraine-lake" },
-      { title: "Yoho National Park", href: "/destinations/yoho-national-park" },
-      { title: "Jasper National Park", href: "/destinations/jasper-national-park" },
-      { title: "All destinations", href: "/destinations" },
-    ],
-  },
-  {
-    id: "about",
-    title: "About",
-    href: "/about-us",
-    tagline: "Local guides from the Bow Valley, since 2018.",
-    image: { src: "/media/photos/guide-with-guests.webp", alt: "A Frost Peak guide with guests", position: "50% 40%" },
-    links: [
-      { title: "Our story", href: "/about-us" },
-      { title: "FAQ & cancellation", href: "/faq" },
-      { title: "Search tours & dates", href: "/search" },
-      { title: "Leave a review", description: "Share your experience on Google", href: GOOGLE_REVIEWS_URL, external: true },
     ],
   },
   {
@@ -107,8 +76,6 @@ export const MENU_SECTIONS: MenuSection[] = [
     image: { src: "/media/photos/lake-louise-chateau-view.webp", alt: "Lake Louise and the Victoria Glacier", position: "50% 50%" },
     links: [
       { title: "Contact us", description: "Send us a message", href: "/contact-us" },
-      { title: "Private & group enquiries", description: "Tell us your dates and group size", href: "/contact-us#enquiry" },
-      { title: "AI Concierge", description: "Answers any time, day or night", href: "/concierge" },
     ],
   },
 ];

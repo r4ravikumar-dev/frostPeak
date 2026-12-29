@@ -1,20 +1,11 @@
 import React from "react";
 import { ServicesHero, type HeroSlide } from "@/components/cinematic/ServicesHero";
 import { categoryOffer, fromPrice, priceUnitLabel, type CategoryOffer } from "@/lib/tours";
-import { getCategoryExtras, getTours } from "@/lib/api/catalog";
+import { getTours } from "@/lib/api/catalog";
 import type { TourWithAvailability } from "@/lib/api/types";
 import { SERVICES } from "@/lib/services";
-import { TrustRow } from "@/components/home/TrustRow";
-import { TopExperiences } from "@/components/home/TopExperiences";
-import { toursForTourCards } from "@/lib/experiences";
 import { HomeCollections, type HomeCollection } from "@/components/home/HomeCollections";
 import { HomeEnquiryBand } from "@/components/home/HomeEnquiryBand";
-import { DestinationStoryStream } from "@/components/cinematic/DestinationStoryStream";
-import { PlanAheadGuaranteedAccess } from "@/components/cinematic/PlanAheadGuaranteedAccess";
-import { WhyTravelersLove } from "@/components/cinematic/WhyTravelersLove";
-import { VerifiedAwardSection } from "@/components/cinematic/VerifiedAwardSection";
-import { GuestTestimonials } from "@/components/cinematic/GuestTestimonials";
-import { LiveTrackingTeaser } from "@/components/cinematic/LiveTrackingTeaser";
 import type { Metadata } from "next";
 import { getSiteConfig, withSeo } from "@/lib/seo/server";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
@@ -119,23 +110,6 @@ export default async function HomePage() {
     console.warn("[HomePage] getTours failed, fallback to empty array:", err);
   }
 
-  let reviews: any[] = [];
-  try {
-    const extras = await getCategoryExtras(tours);
-    reviews = extras?.reviews || [];
-  } catch (err) {
-    console.warn("[HomePage] getCategoryExtras failed:", err);
-  }
-
-  // A real review of the award-winning tour for the award section (none yet: the quote is left out).
-  let awardQuote = null;
-  try {
-    const award = await getCategoryExtras(tours.filter((t) => t.slug === "banff-highlights-tour"));
-    awardQuote = award.reviews[0] ?? null;
-  } catch (err) {
-    console.warn("[HomePage] award review lookup failed:", err);
-  }
-
   const slides: HeroSlide[] = SERVICES.filter(
     (service) => service.id !== "tickets" && service.category !== "TICKET",
   ).map((service) => ({
@@ -159,17 +133,9 @@ export default async function HomePage() {
       <PageSeoExtras path="/" />
     <div className="flex w-full flex-col bg-white selection:bg-summit-500 selection:text-obsidian-900">
       <ServicesHero slides={slides} />
-      {/* Below the first screen: rendered as they come near (vc-defer, globals.css). The sizes are
-          each section's measured height on phones and from 1024px, so the page keeps its length. */}
+      {/* Owner, 2026-12-29: the home page shows only the hero, the three ways to travel and the
+          enquiry band. */}
       <HomeCollections items={COLLECTIONS} />
-      <TrustRow />
-      <div className="vc-defer [contain-intrinsic-size:auto_1849px] lg:[contain-intrinsic-size:auto_1088px]"><VerifiedAwardSection quote={awardQuote} /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_1151px] lg:[contain-intrinsic-size:auto_1233px]"><TopExperiences tours={toursForTourCards(tours, 60)} /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_4465px] lg:[contain-intrinsic-size:auto_4349px]"><DestinationStoryStream /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_1613px] lg:[contain-intrinsic-size:auto_1019px]"><PlanAheadGuaranteedAccess /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_2266px] lg:[contain-intrinsic-size:auto_1129px]"><WhyTravelersLove /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_1636px] lg:[contain-intrinsic-size:auto_1434px]"><GuestTestimonials reviews={reviews} /></div>
-      <div className="vc-defer [contain-intrinsic-size:auto_1018px] lg:[contain-intrinsic-size:auto_613px]"><LiveTrackingTeaser /></div>
       <HomeEnquiryBand />
     </div>
     </>

@@ -29,12 +29,6 @@ const CONTACT_CARDS = [
   { icon: Mountain, title: "Where we pick up", value: "Banff, Canmore & Lake Louise", line: "Calgary airport transfers on request", action: { label: "See shuttle pickups", href: "/shuttles" } },
 ];
 
-/** What happens after the form is sent. */
-const NEXT_STEPS = [
-  { title: "Tell us your plans", line: "Your dates, group size, where you're staying and what you'd love to see." },
-  { title: "We reply within a day", line: "A local planner confirms availability and sends a plan with one clear price." },
-  { title: "Confirm and relax", line: "Book with a secure link. Your guide contacts you the evening before your tour." },
-];
 
 const ENQUIRY_TYPES = [
   { topic: "private", title: "Private tour", line: "Your own vehicle and guide, up to 14 guests" },
@@ -191,7 +185,58 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
         </div>
       </section>
 
-      {/* Every way to reach us */}
+      {/* Enquiry form, right under the hero (owner, 2026-12-29) */}
+      <section id="enquiry" aria-labelledby="form-heading" className="scroll-mt-24 border-t border-obsidian-900/10 bg-white px-page py-14 sm:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Enquiries</p>
+          <h2 id="form-heading" className="mt-4 font-sans text-[clamp(1.6rem,3.2vw,2.4rem)] font-light uppercase leading-[1.1] tracking-[0.06em] text-obsidian-900">
+            Send us a message
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base font-light leading-relaxed text-obsidian-900/70">
+            Private tours, group bookings, shuttles or a quick question. Tell us a little and we&rsquo;ll reply within a day.
+          </p>
+        </div>
+        <ul aria-label="What is your enquiry about?" className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
+          {ENQUIRY_TYPES.map(({ title, topic }) => (
+            <li key={topic}>
+              <Link
+                href={`/contact-us?topic=${topic}#enquiry`}
+                scroll={false}
+                aria-current={params.topic === topic ? "true" : undefined}
+                className={`inline-flex h-10 items-center border px-4 text-xs uppercase tracking-[0.16em] transition-colors ${
+                  params.topic === topic
+                    ? "border-obsidian-900 bg-obsidian-900 text-white"
+                    : "border-obsidian-900/25 text-obsidian-900/80 hover:border-obsidian-900 hover:text-obsidian-900"
+                }`}
+              >
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mb-8 mt-10 max-w-md text-xs text-obsidian-900/60">
+          Fields marked * are required. Please include your dates, number of guests and where you&rsquo;re staying.
+        </p>
+        <ContactForm
+          key={params.topic ?? "default"}
+          tours={tours}
+          defaultTour={requested?.slug ?? params.tour}
+          defaultGuests={Number.isFinite(guests) && guests > 0 ? guests : undefined}
+          defaultMessage={packageMessage || undefined}
+          requestDays={requestDays}
+          defaultCategory={
+            isTwoDayPrivate || isThreeDay || isFourDay
+              ? "private"
+              : shuttle && !pkg
+              ? "shuttle"
+              : custom
+              ? custom.kind === "private" ? "private" : "shared"
+              : TOPIC_CATEGORY[params.topic ?? ""]
+          }
+        />
+      </section>
+
+      {/* Every way to reach us, under the form (owner, 2026-12-29) */}
       <section aria-labelledby="reach-heading" className="border-y border-obsidian-900/10 bg-white">
         <h2 id="reach-heading" className="sr-only">Ways to reach us</h2>
         <ul className="mx-auto grid max-w-7xl gap-px bg-obsidian-900/10 sm:grid-cols-2 lg:grid-cols-4">
@@ -211,70 +256,6 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Enquiry: private tours and groups first, then the form */}
-      <section id="enquiry" aria-labelledby="form-heading" className="scroll-mt-24 bg-white">
-        <div className="bg-alabaster px-page py-14 text-center sm:py-20">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Enquiries</p>
-          <h2 id="form-heading" className="mt-4 font-sans text-[clamp(1.75rem,3.6vw,2.75rem)] font-light uppercase leading-[1.1] tracking-[0.06em] text-obsidian-900">
-            Private tours &amp; group bookings
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base font-light leading-relaxed text-obsidian-900/70">
-            Planning a private day, a family trip or travelling with more than 12 guests? Tell us a little and we&rsquo;ll
-            come back with a plan and a price.
-          </p>
-          <ul className="mx-auto mt-10 grid max-w-5xl gap-x-10 gap-y-6 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {ENQUIRY_TYPES.map(({ title, line, topic }) => (
-              <li key={topic}>
-                <Link
-                  href={`/contact-us?topic=${topic}#enquiry`}
-                  scroll={false}
-                  aria-current={params.topic === topic ? "true" : undefined}
-                  className={`group block border-t pt-4 ${params.topic === topic ? "border-obsidian-900 text-obsidian-900" : "border-obsidian-900/20 text-obsidian-900/75 hover:border-obsidian-900/60 hover:text-obsidian-900"}`}
-                >
-                  <span className="flex items-center justify-between gap-2 text-sm font-medium">
-                    {title}
-                    <ChevronRight className="h-4 w-4 shrink-0 text-obsidian-900/35 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                  <span className="mt-1 block text-xs leading-relaxed text-obsidian-900/55">{line}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="px-page py-14 sm:py-20">
-          <ol className="mx-auto mb-14 grid max-w-5xl gap-8 border-b border-obsidian-900/10 pb-14 sm:grid-cols-3">
-            {NEXT_STEPS.map((step, i) => (
-              <li key={step.title}>
-                <span className="text-[11px] tabular-nums tracking-[0.24em] text-obsidian-900/45">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3 text-base font-normal text-obsidian-900">{step.title}</p>
-                <p className="mt-1.5 text-sm font-light leading-relaxed text-obsidian-900/65">{step.line}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mx-auto mb-8 max-w-md text-xs text-obsidian-900/60">
-            Fields marked * are required. Please include your dates, number of guests and where you&rsquo;re staying.
-          </p>
-            <ContactForm
-              key={params.topic ?? "default"}
-              tours={tours}
-              defaultTour={requested?.slug ?? params.tour}
-              defaultGuests={Number.isFinite(guests) && guests > 0 ? guests : undefined}
-              defaultMessage={packageMessage || undefined}
-              requestDays={requestDays}
-              defaultCategory={
-                isTwoDayPrivate || isThreeDay || isFourDay
-                  ? "private"
-                  : shuttle && !pkg
-                  ? "shuttle"
-                  : custom
-                  ? custom.kind === "private" ? "private" : "shared"
-                  : TOPIC_CATEGORY[params.topic ?? ""]
-              }
-            />
-        </div>
       </section>
 
       {/* Self-serve */}
