@@ -918,5 +918,557 @@
    "/media/photos/spirit-island.webp"
   ],
   "_note": "Not on the live frostpeaktours.com site: written for the new site's Banff activity tickets. Prices are on request until the Bokun products exist."
+ },
+ {
+  "slug": "group-tour-banff-lake-louise-moraine-lake",
+  "category": "SHARED",
+  "destination": "banff-national-park",
+  "bokunId": null,
+  "bookingMode": "BOKUN",
+  "title": "Banff, Lake Louise & Moraine Lake",
+  "metaTitle": "Banff, Lake Louise & Moraine Lake | Frost Peak",
+  "metaDescription": "The three icons of Banff National Park in one day: Moraine Lake, Lake Louise, the Bow Valley Parkway and Banff, with an expert local guide and hotel pickup.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Duration",
+    "value": "About 8 hours"
+   },
+   {
+    "label": "Departure",
+    "value": "8:00 AM from Banff (7:30 AM Canmore)"
+   },
+   {
+    "label": "Season",
+    "value": "June 1 to October 10"
+   },
+   {
+    "label": "Group size",
+    "value": "Max 12 guests"
+   }
+  ],
+  "priceFrom": 220,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "Banff, Lake Louise & Moraine Lake",
+   "paragraphs": [
+    "Private cars can no longer drive to Moraine Lake, and Lake Louise parking fills before sunrise. This small-group tour takes care of both: an expert local guide, a comfortable vehicle and the time to enjoy each place properly.",
+    "You'll stand beside the turquoise water of Lake Louise below the Victoria Glacier, see the Valley of the Ten Peaks reflected in Moraine Lake, drive the Bow Valley Parkway and finish in and around the town of Banff."
+   ]
+  },
+  "includes": [
+   "Professional local guide",
+   "Comfortable small-group vehicle",
+   "Pickup and drop-off in Banff and Canmore",
+   "Required national park admission",
+   "Moraine Lake access",
+   "Bottled water",
+   "Taxes and required fees"
+  ],
+  "excludes": [
+   "Lunch",
+   "Optional activities and rentals",
+   "Gratuities",
+   "Personal expenses"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Moraine Lake",
+    "text": "About 1 hour in the Valley of the Ten Peaks."
+   },
+   {
+    "name": "Lake Louise",
+    "text": "About 1 hour below the Victoria Glacier."
+   },
+   {
+    "name": "Lake Louise Village",
+    "text": "About 45 minutes for lunch."
+   },
+   {
+    "name": "Morant's Curve",
+    "text": "The classic Bow River railway view."
+   },
+   {
+    "name": "Johnston Canyon",
+    "text": "About 1 hour on the canyon walkways."
+   },
+   {
+    "name": "Bow Falls",
+    "text": "The Bow River falls below the Banff Springs."
+   },
+   {
+    "name": "Lake Minnewanka",
+    "text": "About 20 minutes beside Banff's largest lake."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Banff, Lake Louise & Moraine Lake",
+      "body": [
+       "Private cars can no longer drive to Moraine Lake, and Lake Louise parking fills before sunrise. This small-group tour takes care of both: an expert local guide, a comfortable vehicle and the time to enjoy each place properly.",
+       "You'll stand beside the turquoise water of Lake Louise below the Victoria Glacier, see the Valley of the Ten Peaks reflected in Moraine Lake, drive the Bow Valley Parkway and finish in and around the town of Banff."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Professional local guide",
+       "Comfortable small-group vehicle",
+       "Pickup and drop-off in Banff and Canmore",
+       "Required national park admission",
+       "Moraine Lake access",
+       "Bottled water",
+       "Taxes and required fees"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Not included",
+      "body": [],
+      "items": [
+       "Lunch",
+       "Optional activities and rentals",
+       "Gratuities",
+       "Personal expenses"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "crossSells": [],
+  "images": [
+   "/media/photos/moraine-lake-ten-peaks.webp",
+   "/media/photos/lake-louise-red-canoes.webp",
+   "/media/photos/morants-curve-summer.webp"
+  ]
+ },
+ {
+  "slug": "group-tour-yoho-emerald-lake",
+  "category": "SHARED",
+  "destination": "yoho-national-park",
+  "bokunId": null,
+  "bookingMode": "BOKUN",
+  "title": "Yoho National Park & Emerald Lake",
+  "metaTitle": "Yoho National Park & Emerald Lake | Frost Peak",
+  "metaDescription": "Emerald Lake, the Natural Bridge, Takakkaw Falls and the Spiral Tunnels in one small-group day with an expert local guide and hotel pickup.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Duration",
+    "value": "About 8 hours"
+   },
+   {
+    "label": "Departure",
+    "value": "8:30 AM from Banff (8:00 AM Canmore)"
+   },
+   {
+    "label": "Season",
+    "value": "Year round"
+   },
+   {
+    "label": "Group size",
+    "value": "Max 12 guests"
+   }
+  ],
+  "priceFrom": 220,
+  "priceUnit": "person",
+  "overview": {
+   "heading": "Yoho National Park & Emerald Lake",
+   "paragraphs": [
+    "Just across the Continental Divide from Lake Louise, Yoho National Park is quieter, wilder and full of falling water.",
+    "With a small group and an expert guide you'll walk the shore of Emerald Lake, watch the Kicking Horse River carve through the Natural Bridge, see Takakkaw Falls (summer) and the railway's Spiral Tunnels."
+   ]
+  },
+  "includes": [
+   "Professional local guide",
+   "Comfortable small-group vehicle",
+   "Pickup and drop-off in Banff and Canmore",
+   "Required national park admission",
+   "Bottled water",
+   "Taxes and required fees"
+  ],
+  "excludes": [
+   "Lunch",
+   "Canoe rental at Emerald Lake",
+   "Gratuities",
+   "Personal expenses"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Spiral Tunnels Viewpoint",
+    "text": "The railway's famous loop tunnels (summer)."
+   },
+   {
+    "name": "Takakkaw Falls",
+    "text": "One of Canada's highest waterfalls (summer)."
+   },
+   {
+    "name": "Field",
+    "text": "Lunch in Yoho's railway village."
+   },
+   {
+    "name": "Natural Bridge",
+    "text": "The Kicking Horse River cutting through rock."
+   },
+   {
+    "name": "Emerald Lake",
+    "text": "About 1 hour 15 minutes on the shore."
+   },
+   {
+    "name": "Wapta Falls",
+    "text": "A wide, powerful waterfall (summer, time allowing)."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Yoho National Park & Emerald Lake",
+      "body": [
+       "Just across the Continental Divide from Lake Louise, Yoho National Park is quieter, wilder and full of falling water.",
+       "With a small group and an expert guide you'll walk the shore of Emerald Lake, watch the Kicking Horse River carve through the Natural Bridge, see Takakkaw Falls (summer) and the railway's Spiral Tunnels."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Professional local guide",
+       "Comfortable small-group vehicle",
+       "Pickup and drop-off in Banff and Canmore",
+       "Required national park admission",
+       "Bottled water",
+       "Taxes and required fees"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Not included",
+      "body": [],
+      "items": [
+       "Lunch",
+       "Canoe rental at Emerald Lake",
+       "Gratuities",
+       "Personal expenses"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "crossSells": [],
+  "images": [
+   "/media/photos/emerald-lake-island.webp",
+   "/media/photos/natural-bridge.webp",
+   "/media/photos/wapta-falls.webp"
+  ]
+ },
+ {
+  "slug": "private-tour-banff-lake-louise",
+  "category": "PRIVATE",
+  "destination": "banff-national-park",
+  "bokunId": null,
+  "bookingMode": "BOKUN",
+  "title": "Private Banff & Lake Louise",
+  "metaTitle": "Private Banff & Lake Louise | Frost Peak",
+  "metaDescription": "Your own vehicle and driver-guide through Banff National Park: Lake Louise, Moraine Lake (summer), Johnston Canyon and Banff, at your pace.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Duration",
+    "value": "About 8 hours"
+   },
+   {
+    "label": "Departure",
+    "value": "8:00 AM from your hotel in Banff or Canmore"
+   },
+   {
+    "label": "Season",
+    "value": "Year round (Moraine Lake June 1 to October 10)"
+   },
+   {
+    "label": "Group size",
+    "value": "Max 13 guests per vehicle"
+   }
+  ],
+  "priceFrom": 1240,
+  "priceUnit": "group",
+  "overview": {
+   "heading": "Private Banff & Lake Louise",
+   "paragraphs": [
+    "A private day in Banff National Park, built around you. Your dedicated driver-guide collects you at your door and the day goes where you want it to.",
+    "Tell us what matters most when you book and your guide shapes the day around it."
+   ]
+  },
+  "includes": [
+   "Private vehicle exclusively for your group (luxury SUV up to 6 guests, executive van up to 13)",
+   "Dedicated local driver-guide for the whole day",
+   "Doorstep pickup and drop-off in Banff or Canmore",
+   "Required national park admission",
+   "Moraine Lake access (summer)",
+   "Bottled water",
+   "Taxes and mandatory fees"
+  ],
+  "excludes": [
+   "Meals",
+   "Optional activity tickets (gondola, cruises, canoe rental)",
+   "Gratuities",
+   "Personal expenses"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Moraine Lake",
+    "text": "As long as you like (summer)."
+   },
+   {
+    "name": "Lake Louise",
+    "text": "Walk the shore or paddle a canoe."
+   },
+   {
+    "name": "Johnston Canyon",
+    "text": "Walkways to the Lower or Upper Falls."
+   },
+   {
+    "name": "Vermilion Lakes",
+    "text": "Mount Rundle reflected in still water."
+   },
+   {
+    "name": "Banff Gondola",
+    "text": "Optional ride (tickets extra)."
+   },
+   {
+    "name": "Lake Minnewanka",
+    "text": "Banff's largest lake."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Private Banff & Lake Louise",
+      "body": [
+       "A private day in Banff National Park, built around you. Your dedicated driver-guide collects you at your door and the day goes where you want it to.",
+       "Tell us what matters most when you book and your guide shapes the day around it."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Private vehicle exclusively for your group (luxury SUV up to 6 guests, executive van up to 13)",
+       "Dedicated local driver-guide for the whole day",
+       "Doorstep pickup and drop-off in Banff or Canmore",
+       "Required national park admission",
+       "Moraine Lake access (summer)",
+       "Bottled water",
+       "Taxes and mandatory fees"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Not included",
+      "body": [],
+      "items": [
+       "Meals",
+       "Optional activity tickets (gondola, cruises, canoe rental)",
+       "Gratuities",
+       "Personal expenses"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "crossSells": [],
+  "images": [
+   "/media/photos/lake-louise-canoe.webp",
+   "/media/photos/cadillac-escalade-mountains.webp",
+   "/media/photos/moraine-lake-red-canoes.webp"
+  ]
+ },
+ {
+  "slug": "private-tour-yoho-national-park",
+  "category": "PRIVATE",
+  "destination": "yoho-national-park",
+  "bokunId": null,
+  "bookingMode": "BOKUN",
+  "title": "Private Yoho National Park",
+  "metaTitle": "Private Yoho National Park | Frost Peak",
+  "metaDescription": "Yoho National Park with just your group: Emerald Lake, the Natural Bridge, Takakkaw Falls (summer) and the Spiral Tunnels with your own driver-guide.",
+  "rating": null,
+  "reviewCountLabel": null,
+  "facts": [
+   {
+    "label": "Duration",
+    "value": "About 8 hours"
+   },
+   {
+    "label": "Departure",
+    "value": "8:00 AM from your hotel in Banff or Canmore"
+   },
+   {
+    "label": "Season",
+    "value": "Year round"
+   },
+   {
+    "label": "Group size",
+    "value": "Max 13 guests per vehicle"
+   }
+  ],
+  "priceFrom": 1240,
+  "priceUnit": "group",
+  "overview": {
+   "heading": "Private Yoho National Park",
+   "paragraphs": [
+    "Yoho is the national park many visitors miss, and the one many guides love most. Your guide takes you over the Kicking Horse Pass at your pace.",
+    "Add Lake Louise on the way, a longer Emerald Lake walk or a canoe, and we'll plan the day with you."
+   ]
+  },
+  "includes": [
+   "Private vehicle exclusively for your group (luxury SUV up to 6 guests, executive van up to 13)",
+   "Dedicated local driver-guide for the whole day",
+   "Doorstep pickup and drop-off in Banff or Canmore",
+   "Required national park admission",
+   "Bottled water",
+   "Taxes and mandatory fees"
+  ],
+  "excludes": [
+   "Meals",
+   "Optional activity tickets (gondola, cruises, canoe rental)",
+   "Gratuities",
+   "Personal expenses"
+  ],
+  "whyTravelersLove": null,
+  "highlights": [],
+  "stops": [
+   {
+    "name": "Takakkaw Falls",
+    "text": "One of Canada's highest waterfalls (summer)."
+   },
+   {
+    "name": "Spiral Tunnels",
+    "text": "The railway's loop tunnels (summer)."
+   },
+   {
+    "name": "Natural Bridge",
+    "text": "The Kicking Horse River cutting through rock."
+   },
+   {
+    "name": "Emerald Lake",
+    "text": "Walk the shore or paddle a canoe."
+   },
+   {
+    "name": "Wapta Falls",
+    "text": "A forest walk to a wide waterfall (summer)."
+   },
+   {
+    "name": "Lake Louise (optional)",
+    "text": "Add the famous lake on the way."
+   }
+  ],
+  "itinerary": null,
+  "seasonal": [],
+  "tabs": [
+   {
+    "label": "Overview",
+    "sections": [
+     {
+      "heading": "Private Yoho National Park",
+      "body": [
+       "Yoho is the national park many visitors miss, and the one many guides love most. Your guide takes you over the Kicking Horse Pass at your pace.",
+       "Add Lake Louise on the way, a longer Emerald Lake walk or a canoe, and we'll plan the day with you."
+      ],
+      "items": [],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Price includes",
+      "body": [],
+      "items": [
+       "Private vehicle exclusively for your group (luxury SUV up to 6 guests, executive van up to 13)",
+       "Dedicated local driver-guide for the whole day",
+       "Doorstep pickup and drop-off in Banff or Canmore",
+       "Required national park admission",
+       "Bottled water",
+       "Taxes and mandatory fees"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     },
+     {
+      "heading": "Not included",
+      "body": [],
+      "items": [
+       "Meals",
+       "Optional activity tickets (gondola, cruises, canoe rental)",
+       "Gratuities",
+       "Personal expenses"
+      ],
+      "steps": [],
+      "stops": [],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "crossSells": [],
+  "images": [
+   "/media/photos/emerald-lake-misty.webp",
+   "/media/photos/sprinter-black-exterior.webp",
+   "/media/photos/emerald-lake-lodge.webp"
+  ]
  }
 ]

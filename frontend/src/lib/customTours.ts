@@ -1,12 +1,14 @@
 // Frost Peak's own (custom) group and private tours, added 2026-12-27 (owner's items 03 and 04).
-// These are not Bókun products and have no departures in the booking system: guests pick a date
-// and send a request, and the team confirms by email (app/contact-us, ?experience=<slug>).
+// Since 2026-12-29 (owner: "abhi wale times se bana do") each one is also a catalog tour with its
+// own departures (`catalogSlug`: backend prisma/catalog/extra-products.json, dates from
+// backend/scripts/seed-departures.ts), so guests pick a date and book. Until those departures exist
+// on a server, the page falls back to the request form (app/contact-us, ?experience=<slug>).
 //
 // Group Tour 3 and Private Tour 3 (Icefields Parkway & Columbia Icefield) are the existing,
 // bookable tours; they are listed here only as links (`existingHref`).
 //
 // Times, durations and seasons below are Claude's first draft from the existing Banff & Yoho and
-// Icefield itineraries: the owner confirms or edits them here.
+// Icefield itineraries: the owner confirms or edits them here (and in seed-departures.ts).
 
 export type CustomTourKind = "group" | "private";
 
@@ -20,6 +22,8 @@ export interface CustomTourStop {
 
 export interface CustomTour {
   slug: string;
+  /** The tour's slug in the booking catalog, whose departures this page books. */
+  catalogSlug: string;
   kind: CustomTourKind;
   /** "Group Tour 1", "Private Tour 2", ... */
   label: string;
@@ -62,7 +66,7 @@ const GROUP_PRICE = { kind: "per-person" as const, adult: 220, youth: 220, infan
 const PRIVATE_PRICE = { kind: "per-vehicle" as const, summer: 1750, winter: 1240 };
 
 const PRIVATE_INCLUDED = [
-  "Private vehicle exclusively for your group (luxury SUV up to 6 guests, executive van up to 14)",
+  "Private vehicle exclusively for your group (luxury SUV up to 6 guests, executive van up to 13)",
   "Dedicated local driver-guide for the whole day",
   "Doorstep pickup and drop-off in Banff or Canmore",
   "Required national park admission",
@@ -87,6 +91,7 @@ const WILDLIFE = "Wildlife sightings are possible but can't be guaranteed.";
 export const CUSTOM_TOURS: CustomTour[] = [
   {
     slug: "banff-lake-louise-moraine-lake",
+    catalogSlug: "group-tour-banff-lake-louise-moraine-lake",
     kind: "group",
     label: "Group Tour 1",
     title: "Banff, Lake Louise & Moraine Lake",
@@ -128,6 +133,7 @@ export const CUSTOM_TOURS: CustomTour[] = [
   },
   {
     slug: "yoho-emerald-lake",
+    catalogSlug: "group-tour-yoho-emerald-lake",
     kind: "group",
     label: "Group Tour 2",
     title: "Yoho National Park & Emerald Lake",
@@ -173,6 +179,7 @@ export const CUSTOM_TOURS: CustomTour[] = [
   },
   {
     slug: "banff-lake-louise",
+    catalogSlug: "private-tour-banff-lake-louise",
     kind: "private",
     label: "Private Tour 1",
     title: "Private Banff & Lake Louise",
@@ -182,10 +189,10 @@ export const CUSTOM_TOURS: CustomTour[] = [
       "We suggest an itinerary below. Tell us what matters most when you book and your guide shapes the day around it.",
     ],
     duration: "About 8 hours (extendable)",
-    departure: "Flexible start, usually 7:00 to 9:00 AM, from your hotel in Banff or Canmore",
+    departure: "8:00 AM pickup from your hotel in Banff or Canmore",
     season: `Year round · Moraine Lake ${SUMMER}`,
     price: PRIVATE_PRICE,
-    capacity: "Luxury SUV up to 6 guests · executive van up to 14 guests",
+    capacity: "Luxury SUV up to 6 guests · executive van up to 13 guests",
     hero: { src: "/media/photos/lake-louise-canoe.webp", alt: "A canoe on Lake Louise", position: "50% 50%" },
     gallery: [
       { src: "/media/photos/cadillac-escalade-mountains.webp", alt: "Frost Peak's luxury SUV in the mountains" },
@@ -212,6 +219,7 @@ export const CUSTOM_TOURS: CustomTour[] = [
   },
   {
     slug: "yoho-national-park",
+    catalogSlug: "private-tour-yoho-national-park",
     kind: "private",
     label: "Private Tour 2",
     title: "Private Yoho National Park",
@@ -221,10 +229,10 @@ export const CUSTOM_TOURS: CustomTour[] = [
       "Start with our suggested route below, then add Lake Louise on the way, a longer Emerald Lake walk or a canoe, and we'll plan the day with you.",
     ],
     duration: "About 8 hours (extendable)",
-    departure: "Flexible start, usually 7:30 to 9:00 AM, from your hotel in Banff or Canmore",
+    departure: "8:00 AM pickup from your hotel in Banff or Canmore",
     season: "Year round · Takakkaw Falls late June to early October",
     price: PRIVATE_PRICE,
-    capacity: "Luxury SUV up to 6 guests · executive van up to 14 guests",
+    capacity: "Luxury SUV up to 6 guests · executive van up to 13 guests",
     hero: { src: "/media/photos/emerald-lake-misty.webp", alt: "Morning mist on Emerald Lake", position: "50% 50%" },
     gallery: [
       { src: "/media/photos/emerald-lake-island.webp", alt: "Emerald Lake" },
@@ -258,6 +266,8 @@ export const CUSTOM_TOURS: CustomTour[] = [
 
 export const customTour = (kind: CustomTourKind, slug: string) => CUSTOM_TOURS.find((t) => t.kind === kind && t.slug === slug);
 export const customTourBySlug = (slug: string) => CUSTOM_TOURS.find((t) => t.slug === slug);
+/** The custom tour whose catalog product has this slug (its /<slug> page redirects to the custom page). */
+export const customTourByCatalogSlug = (slug: string) => CUSTOM_TOURS.find((t) => t.catalogSlug === slug);
 
 export const customTourPath = (t: CustomTour) => `/${t.kind === "group" ? "group-tours" : "private-tours"}/${t.slug}`;
 

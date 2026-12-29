@@ -13,6 +13,7 @@ import { ACTIVITY_TICKETS_VISIBLE, activityTicket } from "@/lib/activityTickets"
 import { RETIRED_TOUR_REDIRECTS } from "@/lib/retiredTours";
 import { cachePublicData } from "@/lib/api/cachePolicy";
 import { baseTourName } from "@/lib/tourNames";
+import { customTourByCatalogSlug, customTourPath } from "@/lib/customTours";
 
 // Rendered once and served from cache, refreshed in the background at most every minute, instead of
 // on every request (fix recheck, 10 Nov 2026, N2/R2: 2.7-10 s responses and 5xx under a crawl).
@@ -49,6 +50,9 @@ export default async function TourPage({ params }: Props) {
   const { slug } = await params;
   // Tours retired from the owner's product list go to the closest offered page.
   if (RETIRED_TOUR_REDIRECTS[slug]) permanentRedirect(RETIRED_TOUR_REDIRECTS[slug]);
+  // Frost Peak's own group and private tours are shown (and booked) on their own pages.
+  const custom = customTourByCatalogSlug(slug);
+  if (custom) permanentRedirect(customTourPath(custom));
   const tour = await loadTour(slug);
   if (!tour) notFound();
   // Activity tickets are booked on the operator's site, so their old pages send guests straight there.

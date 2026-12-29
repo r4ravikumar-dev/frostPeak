@@ -2,11 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Clock, MapPin, Sun, Users, X } from "lucide-react";
 import { CustomTourRequest } from "@/components/tours/CustomTourRequest";
+import { CustomTourBooking } from "@/components/tours/CustomTourBooking";
+import type { DepartureAvailability } from "@/lib/api/types";
 import { TOUR_LINEUP, type CustomTour } from "@/lib/customTours";
 import { albertaToday } from "@/lib/shuttleSchedule";
 
-/** Page for one of Frost Peak's custom group or private tours (lib/customTours.ts). */
-export function CustomTourPage({ tour }: { tour: CustomTour }) {
+/**
+ * Page for one of Frost Peak's custom group or private tours (lib/customTours.ts). With departures
+ * (its catalog tour's), the box books a date; without any yet, it sends a request.
+ */
+export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; departures?: DepartureAvailability[] }) {
   const parent = tour.kind === "group" ? { label: "Group tours", href: "/shared-tours" } : { label: "Private tours", href: "/private-tours" };
   const facts = [
     { icon: Clock, label: "Duration", value: tour.duration },
@@ -73,7 +78,7 @@ export function CustomTourPage({ tour }: { tour: CustomTour }) {
             {tour.kind === "private" && (
               <div className="mt-8 grid gap-px bg-obsidian-900/10 sm:grid-cols-3">
                 {[
-                  ["Private vehicle", "Luxury SUV for up to 6 or executive van for up to 14, only your group onboard."],
+                  ["Private vehicle", "Luxury SUV for up to 6 or executive van for up to 13, only your group onboard."],
                   ["Dedicated guide", "A local driver-guide for the whole day, who knows when each place is at its best."],
                   ["Your itinerary", "Keep, swap or skip stops. Tell us when you book, or change them on the day."],
                 ].map(([t, d]) => (
@@ -167,9 +172,9 @@ export function CustomTourPage({ tour }: { tour: CustomTour }) {
           </section>
         </div>
 
-        {/* Request box */}
+        {/* Booking box (date calendar), or the request form until the tour has departures */}
         <aside id="request" className="scroll-mt-28 lg:sticky lg:top-[calc(var(--vc-header-h,80px)+1.5rem)]">
-          <CustomTourRequest tour={tour} today={albertaToday()} />
+          {departures.length > 0 ? <CustomTourBooking tour={tour} departures={departures} /> : <CustomTourRequest tour={tour} today={albertaToday()} />}
         </aside>
       </div>
 
