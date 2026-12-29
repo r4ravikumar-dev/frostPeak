@@ -124,7 +124,7 @@ export function PrivateToursLanding({
             {PRIVATE_HERO.reviews}
           </p>
 
-          <h1 className="mx-auto max-w-4xl text-balance font-serif text-[clamp(2.25rem,8vw,4.5rem)] font-light leading-[1.05] tracking-tight text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="gs-h1 mx-auto max-w-4xl text-balance text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
             {PRIVATE_HERO.title}
           </h1>
           <p className="mt-4 text-xs uppercase tracking-[0.3em] text-summit-200 sm:text-sm motion-safe:animate-[fadeUp_1000ms_ease-out]">
@@ -179,7 +179,7 @@ export function PrivateToursLanding({
         <div className="mx-auto grid max-w-7xl gap-8 px-page py-12 sm:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div data-reveal>
             <p className="mb-2 text-xs uppercase tracking-[0.26em] text-obsidian-700 font-medium">Tailored exploration</p>
-            <h2 id="intro-heading" className="text-balance font-serif text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="intro-heading" className="gs-h2 text-balance text-obsidian-900">
               {PRIVATE_INTRO.title}
             </h2>
             <p className="mt-4 text-lg font-light leading-relaxed text-slate-700">{PRIVATE_INTRO.body1}</p>
@@ -265,7 +265,7 @@ export function PrivateToursLanding({
         <div className="mx-auto grid max-w-7xl gap-10 px-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
           <div data-reveal className="lg:sticky lg:top-[calc(var(--vc-header-h,80px)+32px)] lg:self-start">
             <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700 font-medium">GOOD TO KNOW</p>
-            <h2 id="faq-heading" className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="faq-heading" className="gs-h2 text-obsidian-900">
               Your Questions, Answered
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-600">
@@ -311,7 +311,7 @@ export function PrivateToursLanding({
           <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-700 font-medium">
             {PRIVATE_CLOSING.eyebrow}
           </p>
-          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-5xl">
+          <h2 id="closing-heading" className="gs-h2 text-balance text-obsidian-900">
             {PRIVATE_CLOSING.title}
           </h2>
           <p className="mt-5 max-w-2xl text-base sm:text-lg font-light leading-relaxed text-obsidian-900/80">

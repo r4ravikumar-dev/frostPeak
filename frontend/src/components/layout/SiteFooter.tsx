@@ -171,7 +171,7 @@ export function SiteFooter() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d]/85 via-[#0b0c0d]/65 to-[#0b0c0d]/20" />
           <div className="max-w-xl">
             <p className="text-xs uppercase tracking-[0.26em] text-summit-200">Your Rockies experience starts here</p>
-            <h2 id="footer-plan-heading" className="mt-3 text-balance font-serif text-3xl font-light leading-tight tracking-tight text-white sm:text-5xl">
+            <h2 id="footer-plan-heading" className="gs-h2 mt-3 text-balance text-white">
               Where Will Your Journey Take You?
             </h2>
             <p className="mt-4 text-lg font-light leading-relaxed text-white/85">
@@ -185,7 +185,7 @@ export function SiteFooter() {
               </Link>
               <Link
                 href="/contact-us#enquiry"
-                className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 bg-white/[0.06] px-6 text-xs uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:bg-white/15"
+                className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 bg-white/[0.06] px-6 gs-btn text-white backdrop-blur-md transition-colors hover:bg-white/15"
               >
                 <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
                 Send an enquiry

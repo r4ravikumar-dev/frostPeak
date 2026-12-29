@@ -119,13 +119,13 @@ export function CustomTourBooking({ tour, departures }: { tour: CustomTour; depa
       {bookHref && chosen && isBookable(chosen) ? (
         <Link
           href={bookHref}
-          className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 bg-obsidian-900 px-5 text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-obsidian-800"
+          className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 bg-obsidian-900 px-5 gs-btn text-white transition-colors hover:bg-obsidian-800"
         >
           Book now
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       ) : (
-        <button type="button" disabled className="mt-5 inline-flex h-12 w-full items-center justify-center bg-obsidian-900/30 px-5 text-xs uppercase tracking-[0.22em] text-white">
+        <button type="button" disabled className="mt-5 inline-flex h-12 w-full items-center justify-center bg-obsidian-900/30 px-5 gs-btn text-white">
           {chosen ? "Not enough seats on this date" : "Choose a date to book"}
         </button>
       )}

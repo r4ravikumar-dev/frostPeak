@@ -38,11 +38,11 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
             </ol>
           </nav>
           <p className="mt-8 text-[11px] uppercase tracking-[0.3em] text-white/80">{tour.label}</p>
-          <h1 className="mt-3 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,5rem)] font-light leading-[1.02] text-white">{tour.title}</h1>
+          <h1 className="gs-h1 mt-3 max-w-4xl text-balance text-white">{tour.title}</h1>
           <p className="mt-5 max-w-2xl text-lg font-light text-white/85">{tour.tagline}</p>
           <a
             href="#request"
-            className="mt-8 inline-flex h-12 items-center justify-center bg-white px-8 text-xs uppercase tracking-[0.22em] text-obsidian-900 transition-colors hover:bg-alabaster"
+            className="mt-8 inline-flex h-12 items-center justify-center bg-white px-8 gs-btn text-obsidian-900 transition-colors hover:bg-alabaster"
           >
             {tour.kind === "private" ? "Plan your day" : "Choose a date"}
           </a>
@@ -69,7 +69,7 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
           {/* Overview */}
           <section aria-labelledby="overview">
             <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Overview</p>
-            <h2 id="overview" className="mt-3 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] font-light leading-tight">About this tour</h2>
+            <h2 id="overview" className="gs-h2 mt-3">About this tour</h2>
             <div className="mt-5 space-y-4 text-lg font-light leading-relaxed text-obsidian-900/80">
               {tour.description.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
@@ -94,7 +94,7 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
           {/* Itinerary */}
           <section aria-labelledby="itinerary">
             <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">{tour.kind === "private" ? "Suggested itinerary" : "Itinerary"}</p>
-            <h2 id="itinerary" className="mt-3 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] font-light leading-tight">Your day</h2>
+            <h2 id="itinerary" className="gs-h2 mt-3">Your day</h2>
             <ol className="mt-6 border-l border-obsidian-900/15">
               {tour.steps.map((s) => (
                 <li key={s.time} className="relative pb-7 pl-7 last:pb-0">
@@ -109,7 +109,7 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
           {/* Stops */}
           <section aria-labelledby="stops">
             <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Places you&rsquo;ll see</p>
-            <h2 id="stops" className="mt-3 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] font-light leading-tight">Stops</h2>
+            <h2 id="stops" className="gs-h2 mt-3">Stops</h2>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2">
               {tour.stops.map((s) => (
                 <li key={s.name} className="flex flex-col border border-obsidian-900/10 bg-white">
@@ -191,7 +191,7 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
       <section aria-labelledby="more-tours" className="bg-white">
         <div className="mx-auto max-w-7xl px-page py-16 sm:py-20">
           <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">More {tour.kind === "private" ? "private" : "group"} tours</p>
-          <h2 id="more-tours" className="mt-3 font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] font-light">You may also like</h2>
+          <h2 id="more-tours" className="gs-h2 mt-3">You may also like</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2">
             {others.map((o) => (
               <li key={o.href}>

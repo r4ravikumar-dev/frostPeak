@@ -187,7 +187,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
           Banff &middot; Lake Louise &middot; Jasper
         </p>
         <h1 className="mt-4 max-w-5xl text-balance text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] motion-safe:animate-[fadeUp_900ms_ease-out]">
-          <span className="block font-serif text-[clamp(2.75rem,7vw,6rem)] font-light leading-[1.0] tracking-[0.02em]">The Canadian Rockies</span>
+          <span className="gs-h1 block">The Canadian Rockies</span>
           <span className="mt-5 block font-sans text-[11px] font-normal uppercase not-italic tracking-[0.3em] text-white/85 sm:text-xs">
             Extraordinary places. Exceptional guides.
           </span>
@@ -201,13 +201,13 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         <div className="mt-10 flex flex-col items-center gap-3 sm:mt-12 sm:flex-row sm:gap-4 motion-safe:animate-[fadeUp_1200ms_ease-out]">
           <a
             href="#find-your-tour"
-            className="inline-flex h-12 min-w-[12rem] items-center justify-center bg-white px-8 text-xs uppercase tracking-[0.22em] text-obsidian-900 transition-colors hover:bg-alabaster"
+            className="inline-flex h-12 min-w-[12rem] items-center justify-center bg-white px-8 gs-btn text-obsidian-900 transition-colors hover:bg-alabaster"
           >
             Book a tour
           </a>
           <Link
             href="/contact-us#enquiry"
-            className="inline-flex h-12 min-w-[12rem] items-center justify-center border border-white/70 px-8 text-xs uppercase tracking-[0.22em] text-white backdrop-blur-[2px] transition-colors hover:bg-white/10"
+            className="inline-flex h-12 min-w-[12rem] items-center justify-center border border-white/70 px-8 gs-btn text-white backdrop-blur-[2px] transition-colors hover:bg-white/10"
           >
             Enquire
           </Link>

@@ -102,7 +102,7 @@ export function CustomTourRequest({ tour, today }: { tour: CustomTour; today: st
 
       <button
         type="submit"
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 bg-obsidian-900 px-5 text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-obsidian-800"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 bg-obsidian-900 px-5 gs-btn text-white transition-colors hover:bg-obsidian-800"
       >
         {tour.kind === "private" ? "Request this private tour" : "Request to book"}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

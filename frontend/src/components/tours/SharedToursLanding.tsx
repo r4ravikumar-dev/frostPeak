@@ -112,7 +112,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
             {SHARED_HERO.reviews}
           </p>
 
-          <h1 className="mx-auto max-w-4xl text-balance font-serif text-[clamp(2.25rem,9vw,2.75rem)] font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="gs-h1 mx-auto max-w-4xl text-balance text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
             {SHARED_HERO.title}
           </h1>
           <p className="mt-4 text-xs uppercase tracking-[0.3em] text-summit-200 sm:text-sm motion-safe:animate-[fadeUp_1000ms_ease-out]">
@@ -154,7 +154,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       <section aria-labelledby="intro-heading" className="border-b border-obsidian-900/10 bg-alabaster">
         <div className="mx-auto grid max-w-7xl gap-8 px-page py-12 sm:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div data-reveal>
-            <h2 id="intro-heading" className="text-balance font-serif text-3xl font-light leading-[1.1] tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="intro-heading" className="gs-h2 text-balance text-obsidian-900">
               {SHARED_INTRO.title}
             </h2>
             <p className="mt-4 text-lg font-light leading-relaxed text-slate-700">{SHARED_INTRO.body}</p>
@@ -226,7 +226,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
         <div className="mx-auto grid max-w-7xl gap-10 px-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
           <div data-reveal className="lg:sticky lg:top-[calc(var(--vc-header-h,80px)+32px)] lg:self-start">
             <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Good to know</p>
-            <h2 id="faq-heading" className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="faq-heading" className="gs-h2 text-obsidian-900">
               Before You Book
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-600">
@@ -268,7 +268,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
       <section aria-labelledby="closing-heading" className="bg-white text-obsidian-900">
         <div className="mx-auto flex max-w-4xl flex-col items-center px-page py-16 text-center sm:py-24" data-reveal>
           <p className="mb-3 text-xs uppercase tracking-[0.26em] text-summit-700">{SHARED_CLOSING.eyebrow}</p>
-          <h2 id="closing-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-5xl">
+          <h2 id="closing-heading" className="gs-h2 text-balance text-obsidian-900">
             {SHARED_CLOSING.title}
           </h2>
           <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-obsidian-900/80">{SHARED_CLOSING.body}</p>

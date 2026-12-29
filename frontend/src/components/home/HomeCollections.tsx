@@ -29,11 +29,11 @@ export function HomeCollections({ items }: { items: HomeCollection[] }) {
         <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Ways to travel</p>
         <h2
           id="collections-heading"
-          className="mt-4 font-sans text-[clamp(1.9rem,4vw,3.25rem)] font-light uppercase leading-[1.1] tracking-[0.05em] text-obsidian-900"
+          className="gs-h2 mt-4 text-obsidian-900"
         >
           Three ways to see the Rockies
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-obsidian-900/70 sm:text-lg">
+        <p className="gs-body mx-auto mt-5 max-w-2xl text-obsidian-900/70">
           Join a small group, take your own vehicle and guide, or ride our lake shuttle. Every way starts with a hotel
           pickup and ends with the views people cross the world for.
         </p>
@@ -55,27 +55,27 @@ export function HomeCollections({ items }: { items: HomeCollection[] }) {
                 </p>
                 <h3
                   id={`collection-${item.id}`}
-                  className="mt-5 font-sans text-[clamp(2rem,3.6vw,3rem)] font-light uppercase leading-[1.08] tracking-[0.04em] text-obsidian-900"
+                  className="gs-h2 mt-5 text-obsidian-900"
                 >
                   {item.title}
                 </h3>
-                <p className="mt-6 text-lg font-light leading-[1.7] text-obsidian-900/80">{item.line}</p>
+                <p className="gs-body mt-6 text-obsidian-900/80">{item.line}</p>
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-obsidian-900/55">
                   {item.facts.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <p className="mt-6 text-base font-light text-obsidian-900">{item.price}</p>
+                <p className="gs-body mt-6 text-obsidian-900">{item.price}</p>
                 <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
                   <Link
                     href={item.href}
-                    className="inline-flex h-14 items-center justify-center border border-obsidian-900 px-9 text-base font-light text-obsidian-900 transition-colors hover:bg-obsidian-900 hover:text-white"
+                    className="gs-btn inline-flex h-12 items-center justify-center border border-obsidian-900 px-8 text-obsidian-900 transition-colors hover:bg-obsidian-900 hover:text-white"
                   >
                     {item.bookLabel}
                   </Link>
                   <Link
                     href={item.enquireHref}
-                    className="group inline-flex items-center gap-2 text-base font-light text-obsidian-900/80 underline-offset-8 hover:text-obsidian-900 hover:underline"
+                    className="gs-btn group inline-flex items-center gap-2 text-obsidian-900/80 underline-offset-8 hover:text-obsidian-900 hover:underline"
                   >
                     Enquire
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
