@@ -38,7 +38,9 @@ function fallbackAllowed() {
 
 /** Tours guests can see: activity tickets are left out while they're hidden (lib/activityTickets.ts). */
 function visibleTours<T extends { category: string }>(tours: T[]): T[] {
-  return ACTIVITY_TICKETS_VISIBLE ? tours : tours.filter((t) => t.category !== "TICKET");
+  // Multi-day packages are not offered (owner, 2026-12-29).
+  const offered = tours.filter((t) => t.category !== "MULTIDAY");
+  return ACTIVITY_TICKETS_VISIBLE ? offered : offered.filter((t) => t.category !== "TICKET");
 }
 
 export async function getTours(options?: {
@@ -71,7 +73,8 @@ export async function getTours(options?: {
 export async function getTourBySlug(slug: string): Promise<TourWithAvailability | null> {
   try {
     const data = await apiGet<{ tour: TourWithAvailability }>(`/api/tours/${encodeURIComponent(slug)}`);
-    if (data?.tour) return withDocContent(data.tour);
+    // Multi-day packages are not offered (owner, 2026-12-29): their pages 404.
+    if (data?.tour) return data.tour.category === "MULTIDAY" ? null : withDocContent(data.tour);
   } catch (err) {
     unstable_rethrow(err); // Next.js "render per request" signal, not an outage
     if (err instanceof ApiError && err.status === 404) return null; // no such tour: the page 404s
@@ -83,7 +86,7 @@ export async function getTourBySlug(slug: string): Promise<TourWithAvailability 
   // Only a matching tour: product pages live at top-level URLs, so an unknown slug must 404.
   if (!fallbackAllowed()) return null;
   const match = FALLBACK_TOURS.find((t) => t.slug === slug);
-  return match ? withDocContent(match) : null;
+  return match && match.category !== "MULTIDAY" ? withDocContent(match) : null;
 }
 
 export async function getShuttleRoutes(): Promise<ShuttleWithDepartures[]> {

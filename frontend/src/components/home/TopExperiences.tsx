@@ -9,7 +9,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, MapPin } from "lucide-react";
 import { Rail } from "@/components/motion/Rail";
-import { ACTIVITY_TICKETS_VISIBLE } from "@/lib/activityTickets";
 import { TOUR_CARD_RAIL_ITEM, TourCard } from "@/components/tours/TourCard";
 import { CARD_BADGE, CARD_EYEBROW, CARD_PANEL, CARD_TITLE } from "@/components/cards/MediaCard";
 import { SectionHeading } from "@/components/home/SectionHeading";
@@ -23,8 +22,6 @@ const FILTERS = [
   { id: "SHARED", label: "Small-Group Tours" },
   { id: "PRIVATE", label: "Private Tours" },
   { id: "SHUTTLE", label: "Lake Shuttles" },
-  { id: "MULTIDAY", label: "Multi-Day Journeys" },
-  { id: "TICKET", label: "Attraction Tickets" },
 ] as const;
 type FilterId = (typeof FILTERS)[number]["id"];
 
@@ -57,7 +54,7 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
           className="vc-rail -mx-page mb-8 flex gap-2.5 overflow-x-auto px-page [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto"
           data-reveal="fade"
         >
-          {FILTERS.filter((f) => f.id !== "TICKET" || ACTIVITY_TICKETS_VISIBLE).map((f) => (
+          {FILTERS.map((f) => (
             <button
               key={f.id}
               type="button"
@@ -111,7 +108,7 @@ export function ExperienceCard({ card, priority = false }: { card: LinkCard; pri
 
   return (
     <article className="group relative flex h-full flex-col text-obsidian-900 transition-transform duration-500 ease-out hover:-translate-y-1">
-      <div className="relative aspect-[5/4] w-full overflow-hidden bg-obsidian-900">
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-obsidian-900">
         <Image
           src={image}
           alt={title}

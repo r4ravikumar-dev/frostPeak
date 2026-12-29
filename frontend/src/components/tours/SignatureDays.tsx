@@ -55,7 +55,7 @@ export function SignatureDays({
             const addOns = tour.exclusions.filter((e) => /ticket|add-on/i.test(e));
             return (
               <li key={tour.id} className="group relative flex flex-col transition-transform duration-500 ease-out hover:-translate-y-1">
-                <CardMedia src={tour.featuredImage} sizes="(min-width: 1024px) 400px, 100vw" aspect="aspect-[16/10]">
+                <CardMedia src={tour.featuredImage} sizes="(min-width: 1024px) 400px, 100vw" aspect="aspect-[3/2]">
                   <span className={`absolute left-3 top-3 ${CARD_BADGE}`}>{theme}</span>
                 </CardMedia>
                 <div className={CARD_PANEL}>

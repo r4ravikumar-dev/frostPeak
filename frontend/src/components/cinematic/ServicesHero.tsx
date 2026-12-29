@@ -68,7 +68,7 @@ const TRUST = [
 
 export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
   const items = useMemo(
-    () => slides.filter((s) => s.id !== "tickets" && s.category !== "TICKET"),
+    () => slides.filter((s) => s.id !== "tickets" && s.id !== "multiday" && s.category !== "TICKET" && s.category !== "MULTIDAY"),
     [slides],
   );
   const [index, setIndex] = useState(0);

@@ -109,7 +109,7 @@ export function CustomTourPage({ tour }: { tour: CustomTour }) {
               {tour.stops.map((s) => (
                 <li key={s.name} className="flex flex-col border border-obsidian-900/10 bg-white">
                   {s.image && (
-                    <div className="relative aspect-[16/10] overflow-hidden bg-obsidian-950">
+                    <div className="relative aspect-[3/2] overflow-hidden bg-obsidian-950">
                       <Image src={s.image} alt={s.name} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
                     </div>
                   )}
@@ -176,7 +176,7 @@ export function CustomTourPage({ tour }: { tour: CustomTour }) {
       {/* Gallery */}
       <section aria-label="Photos" className="grid gap-1 sm:grid-cols-3">
         {tour.gallery.map((g) => (
-          <div key={g.src} className="relative aspect-[4/3] overflow-hidden bg-obsidian-950">
+          <div key={g.src} className="relative aspect-[3/2] overflow-hidden bg-obsidian-950">
             <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
           </div>
         ))}
@@ -191,7 +191,7 @@ export function CustomTourPage({ tour }: { tour: CustomTour }) {
             {others.map((o) => (
               <li key={o.href}>
                 <Link href={o.href} className="group block">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-obsidian-950">
+                  <div className="relative aspect-[3/2] overflow-hidden bg-obsidian-950">
                     <Image src={o.image} alt={o.title} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   </div>
                   <p className="mt-4 text-[11px] uppercase tracking-[0.24em] text-obsidian-900/60">{o.label}</p>

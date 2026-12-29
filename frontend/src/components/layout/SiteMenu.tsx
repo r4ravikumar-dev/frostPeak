@@ -13,7 +13,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
 import { BrandWordmark } from "@/components/brand/BrandMark";
-import { isVisibleLink } from "@/lib/activityTickets";
 import { GOOGLE_REVIEWS_URL } from "@/lib/reviews/links";
 import { EMAIL, PHONE } from "@/lib/contact";
 import { TOUR_LINEUP, type CustomTourKind } from "@/lib/customTours";
@@ -58,7 +57,6 @@ export const MENU_SECTIONS: MenuSection[] = [
     links: [
       ...lineup("private"),
       { title: "Private Banff & Yoho", description: "Lake Louise, Moraine Lake and Yoho, just your group", href: "/banff-private-tour" },
-      { title: "Customize your itinerary", description: "Pick your places, dates and pace", href: "/customise-your-itinerary" },
       { title: "All private tours", href: "/private-tours" },
     ],
   },
@@ -72,20 +70,6 @@ export const MENU_SECTIONS: MenuSection[] = [
       { title: "Moraine Lake & Lake Louise Shuttle", description: "All departures, pickup and return times", href: "/shuttles" },
       { title: "Hotel pickup finder", description: "Your pickup point and where to wait", href: "/pickup-finder" },
     ],
-  },
-  {
-    id: "multiday",
-    title: "Multi-Day Journeys",
-    href: "/multi-day-tour-package-for-banff",
-    tagline: "Two, three and four days through Banff, Yoho and the Icefields.",
-    image: { src: "/media/photos/bow-lake-reflection.webp", alt: "Bow Lake mirroring the peaks", position: "50% 50%" },
-    links: [
-      { title: "Two-Day Rockies Explorer", href: "/two-day-rockies-explorer" },
-      { title: "Three-Day Rockies Discovery", href: "/three-day-rockies-discovery" },
-      { title: "Four-Day Rockies & Jasper", href: "/four-day-rockies-and-jasper" },
-      { title: "All multi-day journeys", href: "/multi-day-tour-package-for-banff" },
-      { title: "Banff activity tickets", description: "Gondola, Icefield, lake cruises", href: "/banff-activity-tickets" },
-    ].filter(isVisibleLink),
   },
   {
     id: "destinations",
@@ -110,11 +94,9 @@ export const MENU_SECTIONS: MenuSection[] = [
     image: { src: "/media/photos/guide-with-guests.webp", alt: "A Frost Peak guide with guests", position: "50% 40%" },
     links: [
       { title: "Our story", href: "/about-us" },
-      { title: "Gallery", href: "/gallery" },
       { title: "FAQ & cancellation", href: "/faq" },
       { title: "Search tours & dates", href: "/search" },
       { title: "Leave a review", description: "Share your experience on Google", href: GOOGLE_REVIEWS_URL, external: true },
-      { title: "Affiliate & Partner Program", description: "Hotels, agents and creators", href: "/affiliates" },
     ],
   },
   {

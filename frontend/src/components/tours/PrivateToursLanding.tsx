@@ -47,6 +47,9 @@ import {
   type PrivateTourOption,
 } from "@/lib/privateTours";
 
+/** Day tours only: multi-day packages and the partner company's custom trips are not offered (owner, 2026-12-29). */
+const DAY_TOUR_IDS = ["banff-yoho-private", "columbia-icefield-private"];
+
 export function PrivateToursLanding({
   tours,
   reviews = [],
@@ -206,14 +209,14 @@ export function PrivateToursLanding({
         <div className="mx-auto max-w-7xl px-page">
           <SectionHeading
             id="options-heading"
-            eyebrow="ONE DAY TO FOUR"
+            eyebrow="PRIVATE DAY TOURS"
             title="Find Your Private Rockies Journey"
-            intro="Choose a day of discovery or explore further over several days, with your own guide, private vehicle and doorstep pickup. Select optional activities at checkout, and add airport transfers when booking two or more tour days."
+            intro="A day of discovery with your own guide, private vehicle and doorstep pickup. Select optional activities at checkout."
            
           />
 
-          <ul className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
-            {PRIVATE_OPTIONS.map((opt) => {
+          <ul className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:mx-auto lg:max-w-5xl" data-stagger>
+            {PRIVATE_OPTIONS.filter((opt) => DAY_TOUR_IDS.includes(opt.id)).map((opt) => {
               const price = getPrice(opt);
               return (
                 <li key={opt.id} className="flex">
@@ -290,7 +293,7 @@ export function PrivateToursLanding({
                 <MediaCard
                   href={o.href}
                   image={o.image}
-                  aspect="aspect-[4/3]"
+                  aspect="aspect-[3/2]"
                   title={o.title}
                   description={o.description}
                   cta={o.cta}

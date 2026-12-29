@@ -105,7 +105,7 @@ export function ProductGallery({ slides, title }: { slides: GallerySlide[]; titl
                 type="button"
                 onClick={() => pick(i)}
                 aria-label={label(s, i, slides.length, title)}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900"
+                className="group relative block aspect-[3/2] w-full overflow-hidden rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900"
               >
                 <Image src={thumb(s)} alt={altOf(s, i, title)} fill sizes="(max-width: 640px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 {s.kind === "video" && (

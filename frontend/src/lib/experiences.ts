@@ -205,8 +205,9 @@ export function buildExperienceTabs(tours: TourWithAvailability[]): ExperienceTa
       fits,
     );
   };
-  const privateTours = PRIVATE_OPTIONS.slice(0, 3).map((o) => privateCard("PRIVATE", o));
-  const multiDay = PRIVATE_OPTIONS.slice(-3).map((o) => privateCard("MULTIDAY", o));
+  // Day tours only: the multi-day packages and the partner company's custom trips are not offered (owner, 2026-12-29).
+  const privateTours = PRIVATE_OPTIONS.filter((o) => o.id === "banff-yoho-private" || o.id === "columbia-icefield-private").map((o) => privateCard("PRIVATE", o));
+  const multiDay: ExperienceCard[] = [];
 
   const shuttles: ExperienceCard[] = SHUTTLE_DEPARTURES.map((d, i) => {
     const product = bySlug(d.number <= 2 ? SUNRISE_SHUTTLE : DAY_SHUTTLE);
@@ -240,13 +241,14 @@ export function buildExperienceTabs(tours: TourWithAvailability[]): ExperienceTa
 
   const shuttleProducts: ExperienceCard[] = [SUNRISE_SHUTTLE, DAY_SHUTTLE].flatMap((slug) => tourCard("SHUTTLE", slug));
 
+  const sharedDay = shared.filter((c) => !(c.kind === "link" && c.href === TWO_DAY_PACKAGE.href));
   return {
-    ALL: [...shared, ...privateTours, ...multiDay, ...shuttleProducts],
-    SHARED: shared,
+    ALL: [...sharedDay, ...privateTours, ...shuttleProducts],
+    SHARED: sharedDay,
     PRIVATE: privateTours,
     SHUTTLE: shuttles,
     MULTIDAY: multiDay,
-    TICKET: tickets,
+    TICKET: [] as ExperienceCard[],
   };
 }
 

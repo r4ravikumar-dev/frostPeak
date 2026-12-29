@@ -185,7 +185,7 @@ export default function AboutUsPage() {
                 image={v.src}
                 imageAlt={v.alt}
                 sizes="(max-width: 768px) 100vw, 640px"
-                aspect="aspect-[16/10]"
+                aspect="aspect-[3/2]"
                 eyebrow="Our fleet"
                 title={v.title}
                 description={v.body}

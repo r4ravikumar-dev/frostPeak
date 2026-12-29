@@ -205,7 +205,7 @@ export default function PickupFinderPage() {
                     className="group flex h-full flex-col transition-transform duration-500 ease-out hover:-translate-y-1"
                   >
                     {/* Photo with the town and, for area photos, an honest label */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-obsidian-900">
+                    <div className="relative aspect-[3/2] overflow-hidden bg-obsidian-900">
                       {photo && (
                         <Image
                           src={photo.src}

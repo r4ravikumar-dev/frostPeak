@@ -25,7 +25,7 @@ const baseMetadata: Metadata = {
 // Card widths on large screens: the first two share the first row, the rest the second. Every
 // card is a MediaCard (photo on top, content below); cards in a row share an aspect so they line up.
 const SPAN = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
-const ASPECT = ["aspect-[5/4] sm:aspect-[21/9] lg:aspect-[16/9]", "aspect-[5/4] lg:aspect-[16/9]", "aspect-[5/4]", "aspect-[5/4]", "aspect-[5/4]"];
+const ASPECT = ["aspect-[3/2] lg:aspect-[21/9]", "aspect-[3/2]", "aspect-[3/2]", "aspect-[3/2]", "aspect-[3/2]"];
 
 export default async function DestinationsPage() {
   cachePublicData();
@@ -72,7 +72,7 @@ export default async function DestinationsPage() {
                   href={`/destinations/${d.slug}`}
                   image={d.heroImage}
                   sizes={i < 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"}
-                  aspect={ASPECT[i] ?? "aspect-[5/4]"}
+                  aspect={ASPECT[i] ?? "aspect-[3/2]"}
                   eyebrow={d.province}
                   eyebrowIcon={MapPin}
                   title={d.name}

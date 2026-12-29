@@ -3,18 +3,17 @@
 // Site frame scaffolded from the Astryx `shell-top-nav` template, laid out like Bentley's:
 //   left    "Menu" button opening the full-height site menu (SiteMenu), at every width
 //   center  the Frost Peak mark and name, linking home
-//   right   My trips (1024px+) and Book tours; the AI concierge is the floating button on every page
+//   1380px+ Group tours, Private tours, Shuttles beside Menu, and Contact on the right
+//   right   My trips (icon) and a Book now button; the AI concierge is the floating button on every page
 //   all widths: footer columns reflow through Grid minWidth; page margin from px-page
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { AppShell } from "@astryxdesign/core/AppShell";
-import { Button } from "@astryxdesign/core/Button";
-import { Icon } from "@astryxdesign/core/Icon";
 import Link from "next/link";
 import * as stylex from "@stylexjs/stylex";
 import { TopNav } from "@astryxdesign/core/TopNav";
-import { Calendar, User } from "lucide-react";
+import { User } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { isHeroPath } from "@/lib/heroPages";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -26,6 +25,12 @@ import { ReferralLinkKeeper } from "@/components/affiliate/ReferralLinkKeeper";
 import { PortalFrame, portalKindFor } from "@/components/layout/PortalFrame";
 
 const BOOK_HREF = "/#experiences";
+/** Shown beside Menu on wide screens. */
+const PRIMARY_LINKS = [
+  { label: "Group tours", href: "/shared-tours" },
+  { label: "Private tours", href: "/private-tours" },
+  { label: "Shuttles", href: "/shuttles" },
+];
 
 // The logo is centred over the whole bar (Bentley style), so the bar is its positioning context.
 // Side padding: 16px on phones and tablets, 36px from 1024px (desktop). The bar's contents stop
@@ -190,6 +195,22 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             heading={
               <>
                 <SiteMenu />
+                {/* Wide screens: the main ways to travel, always one click away. */}
+                <nav aria-label="Main sections" className="ml-4 hidden items-center gap-7 min-[1380px]:flex">
+                  {PRIMARY_LINKS.map((l) => {
+                    const on = pathname === l.href || pathname?.startsWith(`${l.href}/`);
+                    return (
+                      <Link
+                        key={l.href}
+                        href={l.href}
+                        aria-current={on ? "page" : undefined}
+                        className={`vc-nav-link inline-flex ${on ? "vc-nav-link-on" : ""}`}
+                      >
+                        {l.label}
+                      </Link>
+                    );
+                  })}
+                </nav>
                 {/* Holds the bar open to the full logo's height at the top of the page; collapses
                   with it on scroll (globals.css: .vc-nav-spacer). */}
                 <span className="vc-nav-spacer" aria-hidden="true" />
@@ -221,30 +242,22 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               <>
                 {/* Phones and tablets: My trips as an icon on the right, where it is easy to reach. */}
               {/* rel="nofollow": a signed-in page that robots.txt blocks (technical audit, 9 Nov 2026). */}
+              <Link href="/contact-us" className={`vc-nav-link mr-3 hidden min-[1380px]:inline-flex ${pathname === "/contact-us" ? "vc-nav-link-on" : ""}`}>
+                Contact
+              </Link>
+              {/* rel="nofollow": a signed-in page that robots.txt blocks (technical audit, 9 Nov 2026). */}
               <Link
                 href="/account/trips"
                 rel="nofollow"
-                aria-label="MY TRIPS"
-                className="vc-trips-mobile inline-flex h-11 w-11 items-center justify-center rounded-none text-obsidian-900 hover:bg-obsidian-900/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900 lg:hidden"
+                aria-label="My trips"
+                title="My trips"
+                className="vc-trips-mobile inline-flex h-11 w-11 items-center justify-center rounded-none text-obsidian-900 hover:bg-obsidian-900/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-900"
               >
                 <User className="h-5 w-5" aria-hidden="true" />
               </Link>
-              <Button
-                  label="MY TRIPS"
-                  variant="ghost"
-                  href="/account/trips"
-                  rel="nofollow"
-                  icon={<Icon icon={User} size="sm" />}
-                  className="vc-trips-desktop max-lg:hidden"
-                />
-                <Button
-                  label="BOOK TOURS"
-                  variant="ghost"
-                  href={BOOK_HREF}
-                  onClick={handleBookClick}
-                  icon={<Icon icon={Calendar} size="sm" />}
-                  className="vc-book-desktop max-sm:hidden"
-                />
+              <Link href={BOOK_HREF} onClick={handleBookClick} className="vc-book-cta ml-2 inline-flex max-sm:hidden">
+                Book now
+              </Link>
               </>
             }
           />

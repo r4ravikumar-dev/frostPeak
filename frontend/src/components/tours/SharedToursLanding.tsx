@@ -57,7 +57,6 @@ import { seasonLabels } from "@/lib/itineraries";
 /** The Two-Day package price follows its Columbia Icefield day's season (summer from May 15). */
 const ICEFIELD_SEASONS = seasonLabels("shared-tours-icefields-jasper", { short: true, sep: "–" });
 
-const BANFF_ELITE_URL = process.env.NEXT_PUBLIC_BANFF_ELITE_URL || "https://banffelite.com";
 const CHIP_ICONS: LucideIcon[] = [Users, MapPin, BadgeCheck, Compass];
 const BENEFIT_ICONS: LucideIcon[] = [Users, Compass, BadgeCheck, Tag];
 
@@ -73,9 +72,6 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
   const others = [
     { key: "private", ...pick("private"), title: "Private Tours", description: "Your own vehicle and guide, with flexibility to shape the day around your interests.", cta: "Explore Private Tours" },
     { key: "shuttles", ...pick("shuttles"), title: "Lake Shuttles", description: "Convenient transportation to Moraine Lake and Lake Louise, with time to explore independently.", cta: "Explore Lake Shuttles" },
-    ...(BANFF_ELITE_URL
-      ? [{ key: "custom", href: BANFF_ELITE_URL, image: pick("multiday").image, title: "Custom Rockies Journeys", description: "A private itinerary shaped around your dates, pace and interests by our sister company, Banff Elite.", cta: "Plan with Banff Elite ↗" }]
-      : []),
     { key: "tickets", ...pick("tickets"), title: "Attraction Tickets", description: "Add a gondola ride, lake cruise or another memorable experience to your Rockies visit.", cta: "Explore Attraction Tickets" },
   ].filter((o) => o.key !== "tickets" || ACTIVITY_TICKETS_VISIBLE);
 
@@ -178,25 +174,22 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
         </div>
       </section>
 
-      {/* Three ways to explore */}
+      {/* The two day tours */}
       <section id="tours" aria-labelledby="tours-heading" className="scroll-mt-24 bg-white text-obsidian-900">
         <div className="mx-auto max-w-7xl px-page py-16 sm:py-24">
           <SectionHeading
             id="tours-heading"
-            eyebrow="Three ways to explore"
+            eyebrow="Two full-day tours"
             title="Find Your Rockies Adventure"
-            intro="Discover Banff and Yoho, experience the Icefields Parkway and Columbia Icefield, or enjoy both with one easy two-day booking."
+            intro="Discover Banff and Yoho, or experience the Icefields Parkway and Columbia Icefield."
            
           />
-          <ul className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+          <ul className="grid items-stretch gap-5 md:grid-cols-2 lg:mx-auto lg:max-w-5xl" data-stagger>
             <li className="flex">
               <DayCard tour={BANFF_YOHO} price={day1} award />
             </li>
             <li className="flex">
               <DayCard tour={ICEFIELD} price={day2} />
-            </li>
-            <li className="flex md:col-span-2 lg:col-span-1">
-              <PackageCard {...packagePrice(day1, day2)} />
             </li>
           </ul>
         </div>
@@ -237,7 +230,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
               Before You Book
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-600">
-              Find answers about our small-group tours, pickup arrangements and two-day package. Need help choosing? Contact our team.
+              Find answers about our small-group tours, and pickup arrangements. Need help choosing? Contact our team.
             </p>
             <Link href="/contact-us" className="mt-5 inline-flex h-11 items-center gap-2 rounded-none border border-obsidian-900/20 bg-white px-5 text-xs uppercase tracking-[0.14em] text-obsidian-900 hover:bg-alabaster">
               Contact Us <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -258,7 +251,7 @@ export function SharedToursLanding({ tours, reviews }: { tours: TourWithAvailabi
                 <MediaCard
                   href={o.href}
                   image={o.image}
-                  aspect="aspect-[4/3]"
+                  aspect="aspect-[3/2]"
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 34rem"
                   title={o.title}
                   description={o.description}
@@ -416,7 +409,7 @@ export function Itinerary({ days }: { days: DayTour[] }) {
 function DayCard({ tour, price, award = false }: { tour: DayTour; price: number; award?: boolean }) {
   return (
     <article className="flex w-full flex-col">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian-900">
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-obsidian-900">
         <Image src={tour.image} alt={tour.imageAlt} fill sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 400px" className="object-cover" />
         {award && (
           <a
@@ -462,7 +455,7 @@ function DayCard({ tour, price, award = false }: { tour: DayTour; price: number;
 function PackageCard({ price, separate }: { price: number; separate: number }) {
   return (
     <article className="flex w-full flex-col">
-      <div className="relative grid aspect-[4/3] w-full grid-cols-2 gap-0.5 overflow-hidden bg-obsidian-900 md:aspect-[8/3] lg:aspect-[4/3]">
+      <div className="relative grid aspect-[3/2] w-full grid-cols-2 gap-0.5 overflow-hidden bg-obsidian-900">
         {TWO_DAY_PACKAGE.images.map((img) => (
           <div key={img.src} className="relative">
             <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 46vw, 200px" className="object-cover" />

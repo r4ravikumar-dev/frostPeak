@@ -1270,9 +1270,6 @@ export function BookingCheckoutClient({
         title="Booking confirmed"
         description={`Your boarding pass is ready and a confirmation email is on its way to ${customerEmail.trim()}.`}
       />
-      <Text type="supporting" color="secondary">
-        Frost Peak is an affiliated partner of Vista Chase and Banff Elite.
-      </Text>
       <Heading level={2}>You&apos;re heading to the Rockies!</Heading>
       <Card padding={5}>
         <VStack gap={4}>

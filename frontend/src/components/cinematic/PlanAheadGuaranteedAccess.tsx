@@ -29,7 +29,7 @@ export function PlanAheadGuaranteedAccess() {
     <section aria-labelledby="access-heading" className="overflow-hidden border-y border-obsidian-900/10 bg-alabaster-200 py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-page lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-6">
-          <div className="relative h-[26rem] overflow-hidden rounded-none border border-obsidian-900/12 sm:h-[36rem]" data-reveal="clip">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-none" data-reveal="clip">
             <Image
               src="/media/site/moraine-lake-red-canoes-shoreline.webp"
               alt="Red canoes docked at Moraine Lake shoreline"

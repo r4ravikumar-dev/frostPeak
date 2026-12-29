@@ -17,7 +17,7 @@ export function TourLineup({ kind }: { kind: CustomTourKind }) {
           {items.map((t) => (
             <li key={t.href}>
               <Link href={t.href} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-obsidian-950">
+                <div className="relative aspect-[3/2] overflow-hidden bg-obsidian-950">
                   <Image src={t.image} alt={t.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
                 <p className="mt-5 text-[11px] uppercase tracking-[0.24em] text-obsidian-900/60">{t.label}</p>
