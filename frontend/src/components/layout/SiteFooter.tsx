@@ -3,10 +3,10 @@
 // Site footer: interactive and task-first, built from the booking sites studied for the
 // redesign (GetYourGuide, Viator, Expedia, Civitatis, Project Expedition) and premium brand
 // footers, in the Frost Peak brand (Ocean Teal night surface, Golden Summit accents):
-//   1. closing banner  photo card (parallax): plan / ask the concierge, quick call & email chips
-//   2. main            brand, live Canmore time, award, socials; link groups that are open
+//   1. closing banner  photo card (parallax): find a tour / send an enquiry, quick call & email chips
+//   2. main            brand, live Canmore time, socials; link groups that are open
 //                      columns on desktop and accordions on phones
-//   3. trust row       booking promises + where travellers review us
+//   3. trust row       booking promises
 //   4. wordmark        oversized "Frost Peak" revealed on scroll
 //   5. bottom bar      copyright, legal links, back to top
 // Not a <footer> landmark: AppShell renders it inside <main>, where contentinfo isn't allowed.
@@ -15,17 +15,16 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { AwardMark } from "@/components/brand/AwardSeal";
 import { BrandLogo } from "@/components/brand/BrandMark";
 import Link from "next/link";
-import { isVisibleLink } from "@/lib/activityTickets";
-import { GOOGLE_REVIEWS_URL } from "@/lib/reviews/links";
-import { ArrowRight, ArrowUp, ArrowUpRight, CalendarCheck, ChevronDown, Clock, Mail, MapPin, Phone, Search, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, ArrowUp, CalendarCheck, ChevronDown, Clock, Mail, MapPin, Phone, Search, ShieldCheck } from "lucide-react";
 
 // nofollow: signed-in pages robots.txt blocks (My trips), so crawlers aren't sent there.
 /** `external` links (Google Reviews) open in a new tab. */
 type FooterLink = { label: string; href: string; nofollow?: boolean; external?: boolean };
 
+// Owner, 2026-12-29: the footer links only group tours, private tours, shuttles and contact
+// (plus the legal links in the bottom bar).
 const GROUPS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Experiences",
@@ -33,38 +32,11 @@ const GROUPS: { heading: string; links: FooterLink[] }[] = [
       { label: "Group tours", href: "/shared-tours" },
       { label: "Private tours", href: "/private-tours" },
       { label: "Moraine Lake shuttles", href: "/shuttles" },
-      { label: "All experiences", href: "/search" },
-    ].filter(isVisibleLink),
-  },
-  {
-    heading: "Destinations",
-    links: [
-      { label: "Banff National Park", href: "/destinations/banff-national-park" },
-      { label: "Lake Louise", href: "/destinations/lake-louise" },
-      { label: "Moraine Lake", href: "/destinations/moraine-lake" },
-      { label: "Yoho National Park", href: "/destinations/yoho-national-park" },
-      { label: "Jasper National Park", href: "/destinations/jasper-national-park" },
     ],
   },
   {
-    heading: "Plan your trip",
-    links: [
-      { label: "Hotel pickup finder", href: "/pickup-finder" },
-      { label: "My trips & vouchers", href: "/account/trips", nofollow: true },
-      { label: "FAQ & cancellation", href: "/faq" },
-      // "Travel guides" (/guides) comes back here once guides are published; an empty page isn't linked.
-      { label: "AI concierge", href: "/concierge" },
-      { label: "Leave a review", href: GOOGLE_REVIEWS_URL, external: true },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { label: "About Us", href: "/about-us" },
-      { label: "Terms & Conditions", href: "/terms-and-conditions" },
-      { label: "Cancellation Policy", href: "/privacy-policy-frost-peak" },
-      { label: "Contact us", href: "/contact-us" },
-    ],
+    heading: "Contact",
+    links: [{ label: "Contact us", href: "/contact-us" }],
   },
 ];
 
@@ -73,15 +45,6 @@ const PROMISES = [
   { icon: CalendarCheck, text: "Free cancellation: 24h shared tours & shuttles, 72h private tours" },
   { icon: ShieldCheck, text: "Parks Canada licensed commercial operator" },
   { icon: MapPin, text: "Hotel pickup in Banff & Canmore. Lake Louise pickup on selected tours." },
-];
-
-// Heights balance the marks optically (the files have very different proportions and padding).
-const LISTED_ON = [
-  { name: "Tripadvisor", src: "/media/badges/tripadvisor-logo.png", h: "h-5", w: 800, hh: 122 },
-  { name: "Google", src: "/media/badges/google-logo.png", h: "h-7", w: 1600, hh: 521 },
-  { name: "Viator", src: "/media/badges/viator-logo.png", h: "h-6", w: 1600, hh: 402 },
-  { name: "GetYourGuide", src: "/media/badges/get-your-guide-logo.png", h: "h-11", w: 400, hh: 140 },
-  { name: "Expedia", src: "/media/badges/expedia-logo.png", h: "h-7", w: 1600, hh: 453 },
 ];
 
 const LEGAL: FooterLink[] = [
@@ -216,16 +179,16 @@ export function SiteFooter() {
               you choose.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/search" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
+              <Link href="/#experiences" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
                 <Search className="h-4 w-4" aria-hidden="true" />
                 Find a tour
               </Link>
               <Link
-                href="/concierge"
+                href="/contact-us#enquiry"
                 className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 bg-white/[0.06] px-6 text-xs uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:bg-white/15"
               >
-                <Sparkles className="h-4 w-4 text-summit-300" aria-hidden="true" />
-                Ask AI concierge
+                <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
+                Send an enquiry
               </Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Contact Frost Peak">
@@ -257,29 +220,6 @@ export function SiteFooter() {
             Small-group, private and shuttle tours of Banff and the Canadian Rockies, run from Canmore by local guides since 2018.
           </p>
           <CanmoreTime />
-          {/* Award as a trust card: a light tile with the year (AwardMark) beside the ranking. */}
-          <a
-            href="https://www.tripadvisor.ca/Attraction_Review-g154911-d26518659-Reviews-Frost_Peak-Banff_Banff_National_Park_Alberta.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex items-center gap-4 rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] p-3 pr-10 transition-colors hover:border-summit-500/60 hover:bg-obsidian-900/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-500"
-          >
-            <AwardMark />
-            <span className="min-w-0">
-              <span className="block text-base text-obsidian-900 sm:whitespace-nowrap">#6 experience in Canada</span>
-              <span className="block text-xs text-obsidian-900/70 sm:whitespace-nowrap">TripAdvisor Best of the Best 2026</span>
-              <span className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm text-obsidian-900/85 sm:whitespace-nowrap">
-                <span className="flex" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-summit-500 text-summit-500" />
-                  ))}
-                </span>
-                5.0<span className="sr-only"> out of 5</span> · 1,700+ reviews
-                <ArrowUpRight className="absolute right-3.5 top-3.5 h-4 w-4 text-obsidian-900/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                <span className="sr-only">(opens TripAdvisor in a new tab)</span>
-              </span>
-            </span>
-          </a>
           <ul className="flex gap-2" aria-label="Frost Peak on social media">
             {SOCIALS.map((s) => (
               <li key={s.name}>
@@ -297,27 +237,16 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          {/* Phones fold the link groups below, so the review link also sits here in view (wide screens: "Plan your trip"). */}
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-none border border-obsidian-900/15 px-4 py-2.5 text-sm text-obsidian-900/85 transition-colors hover:border-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300 lg:hidden"
-          >
-            <Star className="h-4 w-4 fill-summit-500 text-summit-500" aria-hidden="true" />
-            Leave a review on Google
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
         </div>
 
-        <nav aria-label="Footer" className="grid border-t border-obsidian-900/10 lg:grid-cols-4 lg:gap-8 lg:border-0">
+        <nav aria-label="Footer" className="grid border-t border-obsidian-900/10 lg:grid-cols-2 lg:gap-8 lg:border-0">
           {GROUPS.map((g) => (
             <LinkGroup key={g.heading} heading={g.heading} links={g.links} />
           ))}
         </nav>
       </div>
 
-      {/* 3. Trust: promises as three equal columns, then the review platforms in equal cells */}
+      {/* 3. Trust: promises as three equal columns */}
       <div className="mx-auto max-w-7xl px-page">
         <ul className="grid gap-px overflow-hidden rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] sm:grid-cols-3" aria-label="Booking with Frost Peak">
           {PROMISES.map(({ icon: Icon, text }) => (
@@ -329,23 +258,7 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:gap-10">
-          <p className="shrink-0 text-sm uppercase tracking-[0.18em] text-obsidian-900/70">Reviewed on</p>
-          <ul className="grid flex-1 grid-cols-3 gap-3 sm:grid-cols-5">
-            {LISTED_ON.map((l) => (
-              <li key={l.name} className="flex h-16 items-center justify-center rounded-none border border-obsidian-900/[0.08] px-3">
-                <Image
-                  src={l.src}
-                  alt={l.name}
-                  width={l.w}
-                  height={l.hh}
-                  sizes="160px"
-                  className={`${l.h} w-auto max-w-full object-contain opacity-60 brightness-0 transition-opacity hover:opacity-100`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="h-8" />
         <div className="border-t border-obsidian-900/10" />
       </div>
 
