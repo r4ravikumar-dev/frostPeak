@@ -366,6 +366,79 @@
     "jasper"
    ],
    "season": "all"
+  },
+  {
+   "slug": "group-tour-banff-lake-louise-moraine-lake",
+   "url": null,
+   "category": "SHARED",
+   "bookingMode": "BOKUN",
+   "bokunId": null,
+   "destination": "banff-national-park",
+   "mornbyTour": null,
+   "mornbyMatch": "none",
+   "places": [
+    "moraine-lake",
+    "lake-louise",
+    "johnston-canyon",
+    "morants-curve",
+    "bow-falls",
+    "lake-minnewanka"
+   ],
+   "season": "summer"
+  },
+  {
+   "slug": "group-tour-yoho-emerald-lake",
+   "url": null,
+   "category": "SHARED",
+   "bookingMode": "BOKUN",
+   "bokunId": null,
+   "destination": "yoho-national-park",
+   "mornbyTour": null,
+   "mornbyMatch": "none",
+   "places": [
+    "emerald-lake",
+    "natural-bridge",
+    "wapta-falls",
+    "yoho"
+   ],
+   "season": "all"
+  },
+  {
+   "slug": "private-tour-banff-lake-louise",
+   "url": null,
+   "category": "PRIVATE",
+   "bookingMode": "BOKUN",
+   "bokunId": null,
+   "destination": "banff-national-park",
+   "mornbyTour": null,
+   "mornbyMatch": "none",
+   "places": [
+    "lake-louise",
+    "moraine-lake",
+    "johnston-canyon",
+    "vermilion-lakes",
+    "lake-minnewanka",
+    "banff"
+   ],
+   "season": "all"
+  },
+  {
+   "slug": "private-tour-yoho-national-park",
+   "url": null,
+   "category": "PRIVATE",
+   "bookingMode": "BOKUN",
+   "bokunId": null,
+   "destination": "yoho-national-park",
+   "mornbyTour": null,
+   "mornbyMatch": "none",
+   "places": [
+    "emerald-lake",
+    "natural-bridge",
+    "wapta-falls",
+    "yoho",
+    "lake-louise"
+   ],
+   "season": "all"
   }
  ],
  "mornbyOnly": []

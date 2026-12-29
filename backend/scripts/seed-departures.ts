@@ -60,6 +60,8 @@ interface Slot {
   months?: number[];
   /** This departure's own fare, instead of the schedule's. */
   fare?: Fare;
+  /** Only in the tour's summer season (June 1, or its own summer start, to October 10). */
+  summerOnly?: boolean;
 }
 
 interface ScheduleConfig extends Fare {
@@ -131,6 +133,41 @@ export const DEFAULT_SCHEDULES: ScheduleConfig[] = [
     times: [{ time: "08:00", months: WINTER_MONTHS }],
     capacity: 6,
     price: 99900,
+    childPrice: null,
+  },
+  // Frost Peak's own group and private tours (owner, 2026-12-29: "abhi wale times se bana do").
+  // Times, seasons and seats are the draft on their pages (frontend/src/lib/customTours.ts) until
+  // the owner confirms them; prices are the current Banff & Yoho ones. Times are the Banff pickup.
+  {
+    slug: "group-tour-banff-lake-louise-moraine-lake", // Group Tour 1: Moraine Lake is summer only
+    times: [{ time: "08:00", returnTime: "15:30", summerOnly: true }],
+    capacity: 12,
+    price: 22000,
+    childPrice: 22000,
+    infantPrice: 17000,
+  },
+  {
+    slug: "group-tour-yoho-emerald-lake", // Group Tour 2
+    times: [{ time: "08:30", returnTime: "16:00" }],
+    capacity: 12,
+    price: 22000,
+    childPrice: 22000,
+    infantPrice: 17000,
+  },
+  {
+    slug: "private-tour-banff-lake-louise", // Private Tour 1, per vehicle
+    times: [{ time: "08:00", returnTime: "16:00" }],
+    capacity: PRIVATE_VEHICLE_CAPACITY,
+    price: 124000,
+    summer: { price: 175000 },
+    childPrice: null,
+  },
+  {
+    slug: "private-tour-yoho-national-park", // Private Tour 2, per vehicle
+    times: [{ time: "08:00", returnTime: "16:00" }],
+    capacity: PRIVATE_VEHICLE_CAPACITY,
+    price: 124000,
+    summer: { price: 175000 },
     childPrice: null,
   },
   // Shuttle departures 3-7 (Morning to Late Afternoon). Same fare for every age.
@@ -210,8 +247,9 @@ async function seedFallbackSchedule(daysCount = SEED_DAYS) {
 
       const month = Number(isoDateStr.slice(5, 7));
       for (const slot of item.times) {
-        const { time: timeStr, returnTime, months } = typeof slot === "string" ? { time: slot } as Slot : slot;
+        const { time: timeStr, returnTime, months, summerOnly } = typeof slot === "string" ? { time: slot } as Slot : slot;
         if (months && !months.includes(month)) continue;
+        if (summerOnly && !isSummerSeason(isoDateStr, item.slug)) continue;
         const existing = await prisma.tourDeparture.findFirst({
           where: {
             tourId: tour.id,

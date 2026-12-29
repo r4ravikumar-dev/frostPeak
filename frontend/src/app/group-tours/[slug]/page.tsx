@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CustomTourPage } from "@/components/tours/CustomTourPage";
+import { getTourBySlug } from "@/lib/api/catalog";
+import { cachePublicData } from "@/lib/api/cachePolicy";
 import { CUSTOM_TOURS, customTour, customTourPath, priceLine } from "@/lib/customTours";
 
-// Frost Peak's own group tours (lib/customTours.ts); booked by request, not from live departures.
+// Frost Peak's own group tours (lib/customTours.ts), booked from their catalog tour's departures.
+// Seats can be up to a minute old here; checkout (/book) reads them live.
+export const revalidate = 60;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -22,7 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  cachePublicData();
   const tour = customTour("group", (await params).slug);
   if (!tour) notFound();
-  return <CustomTourPage tour={tour} />;
+  const catalogTour = await getTourBySlug(tour.catalogSlug).catch(() => null);
+  return <CustomTourPage tour={tour} departures={catalogTour?.departures ?? []} />;
 }
