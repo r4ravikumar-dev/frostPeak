@@ -36,14 +36,14 @@ export function SectionHeading({
         )}
         <h2
           id={id}
-          className={`text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl ${
+          className={`gs-h2 text-balance ${
             dark ? "text-white" : "text-obsidian-900"
           }`}
         >
           {title}
         </h2>
         {intro && (
-          <p className={`mt-4 max-w-2xl text-lg font-light leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"} ${align === "center" ? "mx-auto" : ""}`}>
+          <p className={`gs-body mt-4 max-w-2xl ${dark ? "text-slate-300" : "text-slate-600"} ${align === "center" ? "mx-auto" : ""}`}>
             {intro}
           </p>
         )}

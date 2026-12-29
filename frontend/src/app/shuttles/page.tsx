@@ -198,7 +198,7 @@ export default async function ShuttlesPage() {
             </ol>
           </nav>
           <p className="mb-4 text-xs uppercase tracking-[0.26em] text-summit-200 motion-safe:animate-[fadeUp_800ms_ease-out]">Two Iconic Lakes. One Easy Booking.</p>
-          <h1 className="mx-auto max-w-4xl text-balance font-serif text-4xl font-light leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl motion-safe:animate-[fadeUp_900ms_ease-out]">
+          <h1 className="gs-h1 mx-auto max-w-4xl text-balance text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
             Moraine Lake &amp; Lake Louise Shuttle
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">
@@ -221,7 +221,7 @@ export default async function ShuttlesPage() {
       <section id="departures" aria-labelledby="lake-day-heading" className="scroll-mt-32 mx-auto max-w-7xl px-page py-16 sm:py-20">
         <div className="mx-auto mb-10 max-w-3xl text-center" data-reveal>
           <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Choose your lake day</p>
-          <h2 id="lake-day-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl lg:text-5xl">
+          <h2 id="lake-day-heading" className="gs-h2 text-balance text-obsidian-900">
             Two Lakes. A Departure That Fits.
           </h2>
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
@@ -246,7 +246,7 @@ export default async function ShuttlesPage() {
         <div className="mx-auto max-w-7xl px-page">
           <div className="mx-auto mb-10 max-w-3xl text-center" data-reveal>
             <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Upcoming departures</p>
-            <h2 id="departures-heading" className="text-balance font-serif text-3xl font-light leading-[1.08] tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="departures-heading" className="gs-h2 text-balance text-obsidian-900">
               Pick your date
             </h2>
             <p className="mt-3 text-base text-slate-600">{SEATS_MESSAGE}. Select an available departure to begin booking.</p>
@@ -306,7 +306,7 @@ export default async function ShuttlesPage() {
       {/* Included + how it works */}
       <section className="mx-auto grid max-w-7xl gap-12 px-page py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <div data-reveal>
-          <h2 className="text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">What&rsquo;s included</h2>
+          <h2 className="gs-h2 text-obsidian-900">What&rsquo;s included</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {INCLUDED.map((i) => (
               <li key={i} className="flex items-start gap-2.5 text-base text-slate-700">
@@ -324,7 +324,7 @@ export default async function ShuttlesPage() {
           </p>
         </div>
         <div>
-          <h2 className="text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl" data-reveal>
+          <h2 className="gs-h2 text-obsidian-900" data-reveal>
             How it works
           </h2>
           <ol className="mt-6 space-y-3" data-stagger>
@@ -350,7 +350,7 @@ export default async function ShuttlesPage() {
         <div className="mx-auto max-w-7xl px-page">
           <div className="mb-10 max-w-2xl">
             <p className="mb-2 text-xs uppercase tracking-[0.26em] text-obsidian-700">Before you book</p>
-            <h2 id="shuttle-info-heading" className="font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="shuttle-info-heading" className="gs-h2 text-obsidian-900">
               Important shuttle information
             </h2>
           </div>
@@ -370,7 +370,7 @@ export default async function ShuttlesPage() {
         <div className="mx-auto max-w-4xl px-page">
           <div className="mb-10 text-center" data-reveal>
             <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Need to know</p>
-            <h2 id="shuttles-faq-heading" className="text-balance font-serif text-3xl font-light tracking-tight text-obsidian-900 sm:text-4xl">
+            <h2 id="shuttles-faq-heading" className="gs-h2 text-balance text-obsidian-900">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base text-slate-600">

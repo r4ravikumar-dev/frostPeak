@@ -148,7 +148,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
               </li>
             </ol>
           </nav>
-          <h1 className="mt-8 text-balance text-[clamp(2.25rem,4.8vw,4rem)] font-light uppercase leading-[1.06] tracking-[0.04em] text-obsidian-900">
+          <h1 className="gs-h1 mt-8 text-balance text-obsidian-900">
             {packageTitle || (requested ? "Request this tour" : "Talk to a local")}
           </h1>
           <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-obsidian-900/70">
@@ -160,13 +160,13 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="#enquiry"
-              className="inline-flex h-12 items-center justify-center bg-obsidian-900 px-8 text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-obsidian-800"
+              className="inline-flex h-12 items-center justify-center bg-obsidian-900 px-8 gs-btn text-white transition-colors hover:bg-obsidian-800"
             >
               Send an enquiry
             </a>
             <Link
               href="/concierge"
-              className="inline-flex h-12 items-center justify-center gap-2 border border-obsidian-900/25 px-8 text-xs uppercase tracking-[0.22em] text-obsidian-900 transition-colors hover:border-obsidian-900"
+              className="inline-flex h-12 items-center justify-center gap-2 border border-obsidian-900/25 px-8 gs-btn text-obsidian-900 transition-colors hover:border-obsidian-900"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Ask the AI concierge
@@ -189,7 +189,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
       <section id="enquiry" aria-labelledby="form-heading" className="scroll-mt-24 border-t border-obsidian-900/10 bg-white px-page py-14 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Enquiries</p>
-          <h2 id="form-heading" className="mt-4 font-sans text-[clamp(1.6rem,3.2vw,2.4rem)] font-light uppercase leading-[1.1] tracking-[0.06em] text-obsidian-900">
+          <h2 id="form-heading" className="gs-h2 mt-4 text-obsidian-900">
             Send us a message
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base font-light leading-relaxed text-obsidian-900/70">
@@ -203,7 +203,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
                 href={`/contact-us?topic=${topic}#enquiry`}
                 scroll={false}
                 aria-current={params.topic === topic ? "true" : undefined}
-                className={`inline-flex h-10 items-center border px-4 text-xs uppercase tracking-[0.16em] transition-colors ${
+                className={`inline-flex h-10 items-center border px-4 gs-btn transition-colors ${
                   params.topic === topic
                     ? "border-obsidian-900 bg-obsidian-900 text-white"
                     : "border-obsidian-900/25 text-obsidian-900/80 hover:border-obsidian-900 hover:text-obsidian-900"
@@ -248,7 +248,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
               <p className="mt-2 text-sm font-light leading-relaxed text-obsidian-900/65">{line}</p>
               <a
                 href={action.href}
-                className="group mt-auto inline-flex items-center gap-2 pt-6 text-xs uppercase tracking-[0.2em] text-obsidian-900 underline-offset-8 hover:underline"
+                className="group mt-auto inline-flex items-center gap-2 pt-6 gs-btn text-obsidian-900 underline-offset-8 hover:underline"
               >
                 {action.label}
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

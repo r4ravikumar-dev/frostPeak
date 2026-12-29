@@ -10,7 +10,7 @@ export function TourLineup({ kind }: { kind: CustomTourKind }) {
     <section aria-labelledby={`lineup-${kind}`} className="bg-white text-obsidian-900">
       <div className="mx-auto max-w-7xl px-page py-16 sm:py-24">
         <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">{kind === "group" ? "Group tours" : "Private tours"}</p>
-        <h2 id={`lineup-${kind}`} className="mt-3 font-serif text-[clamp(2rem,4vw,3rem)] font-light leading-tight">
+        <h2 id={`lineup-${kind}`} className="gs-h2 mt-3">
           {kind === "group" ? "Three days out with a small group" : "Three private days, shaped around you"}
         </h2>
         <ul className="mt-10 grid gap-8 md:grid-cols-3">

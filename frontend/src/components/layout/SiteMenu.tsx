@@ -165,13 +165,13 @@ export function SiteMenu() {
             <div className="flex items-center justify-end gap-2 sm:gap-3">
               <Link
                 href="/contact-us#enquiry"
-                className="hidden h-11 items-center px-4 text-xs uppercase tracking-[0.2em] text-obsidian-900 underline decoration-obsidian-900/30 underline-offset-[6px] hover:decoration-obsidian-900 md:inline-flex"
+                className="hidden h-11 items-center px-4 gs-btn text-obsidian-900 underline decoration-obsidian-900/30 underline-offset-[6px] hover:decoration-obsidian-900 md:inline-flex"
               >
                 Enquire
               </Link>
               <Link
                 href="/search"
-                className="inline-flex h-10 items-center whitespace-nowrap bg-obsidian-900 px-3 text-[11px] uppercase tracking-[0.2em] text-white hover:bg-obsidian-800 sm:h-11 sm:px-6 sm:text-xs"
+                className="inline-flex h-10 items-center whitespace-nowrap bg-obsidian-900 px-3 gs-btn text-white hover:bg-obsidian-800 sm:h-11 sm:px-6"
               >
                 <span className="sm:hidden">Book</span>
                 <span className="max-sm:hidden">Book now</span>
@@ -198,7 +198,7 @@ export function SiteMenu() {
                         }`}
                       >
                         <span className="w-6 shrink-0 text-[11px] tabular-nums tracking-[0.12em]">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-serif text-[1.75rem] font-light leading-tight lg:text-[2.1rem]">{s.title}</span>
+                        <span className="gs-menu lg:text-[1.375rem]">{s.title}</span>
                       </button>
                     </li>
                   );
@@ -245,10 +245,10 @@ export function SiteMenu() {
                 ))}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/20 to-transparent" />
                 <div key={section.id} className="vc-menu-links absolute inset-x-0 bottom-0 p-10 text-white">
-                  <p className="max-w-md font-serif text-2xl font-light leading-snug text-white [text-shadow:0_1px_16px_rgba(0,0,0,0.45)]">{section.tagline}</p>
+                  <p className="gs-menu max-w-md text-white [text-shadow:0_1px_16px_rgba(0,0,0,0.45)]">{section.tagline}</p>
                   <Link
                     href={section.href}
-                    className="mt-5 inline-flex h-11 items-center gap-2 text-xs uppercase tracking-[0.22em] text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+                    className="mt-5 inline-flex h-11 items-center gap-2 gs-btn text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
                   >
                     Explore {section.title.toLowerCase()}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -270,7 +270,7 @@ export function SiteMenu() {
                       aria-controls={`menu-section-${s.id}`}
                       className="flex min-h-[60px] w-full items-center justify-between py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-summit-600"
                     >
-                      <span className="font-serif text-2xl font-light">{s.title}</span>
+                      <span className="gs-menu">{s.title}</span>
                       <ChevronDown className={`h-5 w-5 text-obsidian-900/50 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
                     <div id={`menu-section-${s.id}`} hidden={!isExpanded} className="pb-5">
