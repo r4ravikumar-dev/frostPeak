@@ -32,7 +32,7 @@ export function WhyTravelersLove() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-none" data-reveal="clip">
-              <div className="relative h-[28rem] sm:h-[34rem]">
+              <div className="relative aspect-[4/5]">
                 <Image src="/media/site/frost-peak-guide-with-guests.webp" alt="A Frost Peak guide with guests in the Rockies" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" data-parallax="10" />
                 <div className="vc-scrim" aria-hidden="true" />
               </div>

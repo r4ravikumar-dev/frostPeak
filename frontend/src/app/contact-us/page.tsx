@@ -5,7 +5,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Clock, ChevronRight, HelpCircle, MapPin, Mountain, Sparkles, Ticket } from "lucide-react";
+import { ArrowRight, ChevronRight, HelpCircle, Mail, MapPin, Mountain, Phone, Sparkles, Ticket } from "lucide-react";
 import { EMAIL, PHONE } from "@/lib/contact";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { TWO_DAY_PACKAGE } from "@/lib/sharedTours";
@@ -21,16 +21,26 @@ const baseMetadata: Metadata = {
   alternates: { canonical: "/contact-us" },
 };
 
-const INFO = [
-  { icon: MapPin, title: "Where we are", lines: ["Based in Canmore, Alberta", "In the Bow Valley, next to Banff National Park"] },
-  { icon: Mountain, title: "Where we pick up", lines: ["Banff, Canmore and Lake Louise Village", "Calgary airport transfers on request"] },
-  { icon: Clock, title: "Hours", lines: ["Phone lines 6 a.m. to 9 p.m. Mountain Time, every day", "Messages answered within one day"] },
+/** Every way to reach the team, side by side under the hero. */
+const CONTACT_CARDS = [
+  { icon: Phone, title: "Call us", value: PHONE.label, line: "6 a.m. to 9 p.m. Mountain Time, every day", action: { label: "Call now", href: PHONE.href } },
+  { icon: Mail, title: "Email us", value: EMAIL, line: "We answer every message within one day", action: { label: "Send an email", href: `mailto:${EMAIL}` } },
+  { icon: MapPin, title: "Where we are", value: "Canmore, Alberta", line: "In the Bow Valley, next to Banff National Park", action: { label: "Hotel pickup finder", href: "/pickup-finder" } },
+  { icon: Mountain, title: "Where we pick up", value: "Banff, Canmore & Lake Louise", line: "Calgary airport transfers on request", action: { label: "See shuttle pickups", href: "/shuttles" } },
+];
+
+/** What happens after the form is sent. */
+const NEXT_STEPS = [
+  { title: "Tell us your plans", line: "Your dates, group size, where you're staying and what you'd love to see." },
+  { title: "We reply within a day", line: "A local planner confirms availability and sends a plan with one clear price." },
+  { title: "Confirm and relax", line: "Book with a secure link. Your guide contacts you the evening before your tour." },
 ];
 
 const ENQUIRY_TYPES = [
   { topic: "private", title: "Private tour", line: "Your own vehicle and guide, up to 14 guests" },
   { topic: "group", title: "Group booking", line: "More than 12 guests, schools, teams, events" },
   { topic: "shuttle", title: "Lake shuttle", line: "Moraine Lake & Lake Louise departures" },
+  { topic: "general", title: "Something else", line: "Questions, changes or a booking you already have" },
 ];
 
 /** ?topic= from the menu and home buttons picks the form's tour type. */
@@ -144,7 +154,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
               </li>
             </ol>
           </nav>
-          <h1 className="mt-8 text-balance font-serif text-[clamp(2.75rem,6vw,5rem)] font-light leading-[1.02] text-obsidian-900">
+          <h1 className="mt-8 text-balance text-[clamp(2.25rem,4.8vw,4rem)] font-light uppercase leading-[1.06] tracking-[0.04em] text-obsidian-900">
             {packageTitle || (requested ? "Request this tour" : "Talk to a local")}
           </h1>
           <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-obsidian-900/70">
@@ -153,25 +163,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
               : "Questions about Moraine Lake access, pickups or a private day in the mountains? Our Canmore team answers every message, usually within a day.")}
           </p>
 
-          <dl className="mt-10 divide-y divide-obsidian-900/10 border-y border-obsidian-900/10">
-            <div className="py-5">
-              <dt className="text-[11px] uppercase tracking-[0.24em] text-obsidian-900/55">Call us</dt>
-              <dd className="mt-1.5">
-                <a href={PHONE.href} className="font-serif text-3xl font-light text-obsidian-900 hover:underline sm:text-4xl">
-                  {PHONE.label}
-                </a>
-              </dd>
-            </div>
-            <div className="py-5">
-              <dt className="text-[11px] uppercase tracking-[0.24em] text-obsidian-900/55">Email us</dt>
-              <dd className="mt-1.5">
-                <a href={`mailto:${EMAIL}`} className="break-all font-serif text-2xl font-light text-obsidian-900 hover:underline sm:text-3xl">
-                  {EMAIL}
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="#enquiry"
               className="inline-flex h-12 items-center justify-center bg-obsidian-900 px-8 text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-obsidian-800"
@@ -187,7 +179,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
             </Link>
           </div>
         </div>
-        <div className="relative min-h-[22rem] overflow-hidden bg-obsidian-950 lg:min-h-[36rem]">
+        <div className="relative aspect-[4/5] max-h-[40rem] w-full overflow-hidden bg-obsidian-950 sm:aspect-[3/2] lg:aspect-[4/5]">
           <Image
             src="/media/photos/bow-lake-reflection.webp"
             alt="Bow Lake reflection on the Icefields Parkway"
@@ -199,21 +191,26 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
         </div>
       </section>
 
-      {/* Location, hours, help */}
-      <section aria-label="Where we are and when we're open" className="border-y border-obsidian-900/10 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-px bg-obsidian-900/10 sm:grid-cols-3">
-          {INFO.map(({ icon: Icon, title, lines }) => (
-            <div key={title} className="bg-white px-page py-10 sm:px-10 sm:py-12">
-              <Icon className="h-5 w-5 text-summit-700" aria-hidden="true" />
-              <h2 className="mt-5 text-[11px] uppercase tracking-[0.24em] text-obsidian-900/60">{title}</h2>
-              <ul className="mt-3 space-y-1.5 text-base font-light leading-relaxed text-obsidian-900/85">
-                {lines.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
-            </div>
+      {/* Every way to reach us */}
+      <section aria-labelledby="reach-heading" className="border-y border-obsidian-900/10 bg-white">
+        <h2 id="reach-heading" className="sr-only">Ways to reach us</h2>
+        <ul className="mx-auto grid max-w-7xl gap-px bg-obsidian-900/10 sm:grid-cols-2 lg:grid-cols-4">
+          {CONTACT_CARDS.map(({ icon: Icon, title, value, line, action }) => (
+            <li key={title} className="flex flex-col bg-white px-page py-10 sm:px-8 sm:py-12">
+              <Icon className="h-5 w-5 text-obsidian-900/70" aria-hidden="true" />
+              <p className="mt-6 text-[11px] uppercase tracking-[0.24em] text-obsidian-900/55">{title}</p>
+              <p className="mt-2 text-base font-light text-obsidian-900 [overflow-wrap:anywhere] xl:text-[1.0625rem]">{value}</p>
+              <p className="mt-2 text-sm font-light leading-relaxed text-obsidian-900/65">{line}</p>
+              <a
+                href={action.href}
+                className="group mt-auto inline-flex items-center gap-2 pt-6 text-xs uppercase tracking-[0.2em] text-obsidian-900 underline-offset-8 hover:underline"
+              >
+                {action.label}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Enquiry: private tours and groups first, then the form */}
@@ -227,7 +224,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
             Planning a private day, a family trip or travelling with more than 12 guests? Tell us a little and we&rsquo;ll
             come back with a plan and a price.
           </p>
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-x-10 gap-y-6 text-left sm:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-x-10 gap-y-6 text-left sm:grid-cols-2 lg:grid-cols-4">
             {ENQUIRY_TYPES.map(({ title, line, topic }) => (
               <li key={topic}>
                 <Link
@@ -248,6 +245,15 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
         </div>
 
         <div className="px-page py-14 sm:py-20">
+          <ol className="mx-auto mb-14 grid max-w-5xl gap-8 border-b border-obsidian-900/10 pb-14 sm:grid-cols-3">
+            {NEXT_STEPS.map((step, i) => (
+              <li key={step.title}>
+                <span className="text-[11px] tabular-nums tracking-[0.24em] text-obsidian-900/45">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-3 text-base font-normal text-obsidian-900">{step.title}</p>
+                <p className="mt-1.5 text-sm font-light leading-relaxed text-obsidian-900/65">{step.line}</p>
+              </li>
+            ))}
+          </ol>
           <p className="mx-auto mb-8 max-w-md text-xs text-obsidian-900/60">
             Fields marked * are required. Please include your dates, number of guests and where you&rsquo;re staying.
           </p>

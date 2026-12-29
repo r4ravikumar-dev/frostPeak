@@ -6,19 +6,19 @@ export const SHARED_HERO = {
   title: "Small-Group Tours in the Canadian Rockies",
   kicker: "Small Groups. Big Days Out.",
   lede:
-    "Discover Banff and Yoho, journey along the Icefields Parkway to the Columbia Icefield, or combine both adventures in one easy two-day booking. Explore in small groups with passionate local guides.",
-  cta: "Explore Our Three Tours",
+    "Discover Banff and Yoho, or journey along the Icefields Parkway to the Columbia Icefield. Explore in small groups with passionate local guides.",
+  cta: "Explore Our Tours",
   reviews: "1,700+ reviews across Google, Tripadvisor & GetYourGuide",
   chips: ["Small Groups", "Banff & Canmore Departures", "Park Admission Included", "Passionate Local Guides"],
 };
 
 export const SHARED_INTRO = {
-  title: "One Day or Two. Make It Memorable.",
+  title: "Two Great Days Out. Make It Memorable.",
   body:
-    "Choose from two full-day adventures or book both together in our two-day package. Discover remarkable lakes, mountain landscapes and glacier experiences in a small group each day.",
-  note: "The two-day package combines both day tours in one checkout. Accommodation is not included.",
+    "Choose from two full-day adventures. Discover remarkable lakes, mountain landscapes and glacier experiences in a small group each day.",
+  note: "Each tour is a full day with hotel pickup in Banff or Canmore.",
   stats: [
-    { value: "3", label: "Experiences" },
+    { value: "2", label: "Day tours" },
     { value: "Small", label: "Groups" },
     { value: "1,700+", label: "Reviews" },
     { value: "15,000+", label: "Guests Guided" },
@@ -155,11 +155,7 @@ export const SHARED_BENEFITS = [
 export const SHARED_FAQS: { q: string; a: string }[] = [
   {
     q: "Which tour should I choose?",
-    a: "Choose Banff & Yoho Discovery for iconic lakes and sightseeing, or Columbia Icefield Adventure for the Icefields Parkway and glacier experiences. The Two-Day Rockies Explorer combines both tours in one booking.",
-  },
-  {
-    q: "How does the two-day package work?",
-    a: "Book both full-day tours together in a single checkout and save 10%. Accommodation is not included; guests arrange their own overnight stay.",
+    a: "Choose Banff & Yoho Discovery for iconic lakes and sightseeing, or Columbia Icefield Adventure for the Icefields Parkway and glacier experiences.",
   },
   {
     q: "How long are the tours?",
@@ -183,7 +179,7 @@ export const SHARED_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Where do we stop for lunch?",
-    a: "On the Banff & Yoho tour, we stop in Lake Louise Village. On the Icefields Parkway tour, we stop at the Columbia Icefield Centre. The two-day package follows the lunch stop for each day's itinerary.",
+    a: "On the Banff & Yoho tour, we stop in Lake Louise Village. On the Icefields Parkway tour, we stop at the Columbia Icefield Centre.",
   },
   {
     q: "Can I bring my own lunch?",
@@ -200,14 +196,6 @@ export const SHARED_FAQS: { q: string; a: string }[] = [
   {
     q: "Does the Icefields Parkway tour visit Jasper town?",
     a: "No. This tour travels along the Icefields Parkway as far as the Columbia Icefield for the glacier adventure and Skywalk. It does not continue to Jasper town.",
-  },
-  {
-    q: "Is the two-day package a private tour?",
-    a: "No. It combines our two shared small-group day tours in one booking. Other guests may join either day.",
-  },
-  {
-    q: "Does the two-day package include accommodation?",
-    a: "No. The package includes two full-day tours. Guests arrange and pay for their own accommodation.",
   },
   {
     q: "What should I bring?",

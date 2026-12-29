@@ -131,7 +131,7 @@ export function TourCard({
   return (
     <article className="group relative flex h-full flex-col text-obsidian-900 transition-transform duration-500 ease-out hover:-translate-y-1">
       {/* Image block: square corners, nothing over the photo but the badges */}
-      <div className="relative aspect-[5/4] w-full overflow-hidden bg-obsidian-900">
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-obsidian-900">
         <Image
           src={image ?? tour.featuredImage}
           alt={tour.title}

@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Car, Check, CheckCircle2, Clock, MapPin, Plus, Star, Users, X } from "lucide-react";
+import { Car, Check, CheckCircle2, Clock, MapPin, Plus, Star, Users, X } from "lucide-react";
 import { cancellationSentence, cancellationShort } from "@/lib/policy";
 import type { TourSection, TourWithAvailability } from "@/lib/api/types";
 import { ReviewSlider } from "@/components/reviews/ReviewSlider";
@@ -446,33 +446,6 @@ export function TourSections({ tour }: { tour: TourWithAvailability }) {
         )}
       </section>
 
-      {/* Banff Elite referral */}
-      {tour.slug === "banff-private-tour" && (
-        <aside aria-label="Banff Elite referral" className="rounded-none border border-white/[0.12] bg-[#12161a] p-6 text-white sm:p-7">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-            <div className="space-y-1.5 max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-summit-300">
-                Sister Company · Premium Custom Holidays
-              </p>
-              <h3 className="text-xl font-light tracking-wide text-white">
-                Looking for a fully tailored Rockies stay?
-              </h3>
-              <p className="text-sm leading-relaxed text-white/75">
-                Our sister company, Banff Elite, offers personal planning around your dates, interests and pace, with premium vehicle options.
-              </p>
-            </div>
-            <a
-              href="https://banffelite.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="golden-summit-btn inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-none px-6 text-xs uppercase tracking-[0.14em] font-medium self-start sm:self-center text-obsidian-900"
-            >
-              <span>Plan with Banff Elite</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </aside>
-      )}
 
 
       <section id="reviews" aria-labelledby="reviews-heading" className="space-y-6">

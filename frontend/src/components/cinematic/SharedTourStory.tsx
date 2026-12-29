@@ -42,7 +42,7 @@ export function SharedTourStory() {
           {/* Left Column: Visual Storytelling Media */}
           <div className="lg:col-span-6 relative">
             <ScrollReveal delay={150} yOffset={24}>
-              <div className="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] w-full rounded-none overflow-hidden shadow-2xl bg-slate-900 border border-black/10 group">
+              <div className="relative aspect-[4/5] w-full rounded-none overflow-hidden shadow-2xl bg-slate-900 border border-black/10 group">
                 <Image
                   src="/media/photos/moraine-lake-red-canoes.webp"
                   alt="Shared small group tour at Moraine Lake with red canoes"

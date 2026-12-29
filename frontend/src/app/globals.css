@@ -593,3 +593,70 @@ b {
   line-height: 1;
   white-space: nowrap;
 }
+
+/* Header text links (Group tours, Private tours, Shuttles, Contact) and the Book now button. */
+.vc-nav-link {
+  position: relative;
+  height: 2.75rem;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1c1f23;
+  transition: color 200ms ease;
+}
+.vc-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.16em;
+  bottom: 0.7rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.vc-nav-link:hover::after,
+.vc-nav-link-on::after {
+  transform: scaleX(1);
+}
+.vc-nav-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.vc-book-cta {
+  height: 2.5rem;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0 1.4rem;
+  border: 1px solid #1c1f23;
+  background: #1c1f23;
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.vc-book-cta:hover {
+  background: transparent;
+  color: #1c1f23;
+}
+.vc-book-cta:focus-visible {
+  outline: 2px solid #1c1f23;
+  outline-offset: 2px;
+}
+html[data-hero-page]:not([data-scrolled]) .vc-nav-link {
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+html[data-hero-page]:not([data-scrolled]) .vc-book-cta {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+}
+html[data-hero-page]:not([data-scrolled]) .vc-book-cta:hover {
+  background: #ffffff;
+  color: #1c1f23;
+}

@@ -32,10 +32,7 @@ const GROUPS: { heading: string; links: FooterLink[] }[] = [
     links: [
       { label: "Group tours", href: "/shared-tours" },
       { label: "Private tours", href: "/private-tours" },
-      { label: "Customize your itinerary", href: "/customise-your-itinerary" },
       { label: "Moraine Lake shuttles", href: "/shuttles" },
-      { label: "Multi-Day Journeys", href: "/multi-day-tour-package-for-banff" },
-      { label: "Banff activity tickets", href: "/banff-activity-tickets" },
       { label: "All experiences", href: "/search" },
     ].filter(isVisibleLink),
   },
@@ -57,7 +54,6 @@ const GROUPS: { heading: string; links: FooterLink[] }[] = [
       { label: "FAQ & cancellation", href: "/faq" },
       // "Travel guides" (/guides) comes back here once guides are published; an empty page isn't linked.
       { label: "AI concierge", href: "/concierge" },
-      { label: "Photo gallery", href: "/gallery" },
       { label: "Leave a review", href: GOOGLE_REVIEWS_URL, external: true },
     ],
   },
@@ -65,8 +61,6 @@ const GROUPS: { heading: string; links: FooterLink[] }[] = [
     heading: "Company",
     links: [
       { label: "About Us", href: "/about-us" },
-      { label: "Blog", href: "/blog" },
-      { label: "Affiliate program", href: "/affiliates" },
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
       { label: "Cancellation Policy", href: "/privacy-policy-frost-peak" },
       { label: "Contact us", href: "/contact-us" },
@@ -94,7 +88,6 @@ const LEGAL: FooterLink[] = [
   { label: "Terms", href: "/terms-and-conditions" },
   { label: "Privacy", href: "/privacy-policy" },
   { label: "Cancellation policy", href: "/privacy-policy-frost-peak" },
-  { label: "Travel trade & agents", href: "/affiliates" },
 ];
 
 // Live-site profiles. Brand marks as 24×24 paths (lucide no longer ships them).

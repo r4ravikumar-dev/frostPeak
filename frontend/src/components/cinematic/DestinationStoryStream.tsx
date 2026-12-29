@@ -4,8 +4,6 @@
 import { SectionHeading } from "@/components/home/SectionHeading";
 import { StickyStory, type StoryChapter } from "@/components/motion/StickyStory";
 
-// Sister company for tailored multi-day trips; falls back to banffelite.com.
-const BANFF_ELITE_URL = process.env.NEXT_PUBLIC_BANFF_ELITE_URL || "https://banffelite.com";
 
 // blurDataURL: a 16px preview of each photo (from sharp), shown while the photo loads, so a phone
 // never shows an empty dark card (migration doc, 9 Nov 2026: Jasper card blank on mobile).
@@ -60,10 +58,9 @@ const CHAPTERS: StoryChapter[] = [
     id: "jasper",
     eyebrow: "05 — Jasper National Park",
     title: "Make Room for More Adventure",
-    body: "Discover Jasper's expansive mountain landscapes, striking lakes and deep sense of wilderness. Explore on a private tour or include Jasper in a custom multi-day journey.",
+    body: "Discover Jasper's expansive mountain landscapes, striking lakes and deep sense of wilderness. Explore it on a private tour along the Icefields Parkway.",
     facts: ["Mountain Scenery", "Lakeside Views", "Private Experiences"],
     cta: { label: "Explore Jasper Tours", href: "/private-tours" },
-    secondaryLink: { label: "Plan a Custom Journey with Banff Elite ↗", href: BANFF_ELITE_URL },
     image: "/media/photos/spirit-island.webp",
     blurDataURL: "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAwAA4BaJaACdADwgA/05+zAAP5bzt+ZW1fnAZHztszDl2MzELJT91NgUCcFWhk+jGZFUl7WgkCCMY0OevEBFvOxRvMcsFAnVvCHGo2dLSXR0AA=",
     imageAlt: "Spirit Island on Maligne Lake in Jasper National Park",

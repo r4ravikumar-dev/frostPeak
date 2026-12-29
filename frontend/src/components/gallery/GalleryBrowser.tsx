@@ -83,7 +83,7 @@ export function GalleryBrowser({ photos, areas }: { photos: GalleryPhoto[]; area
                 type="button"
                 onClick={(e) => open(i, e.currentTarget)}
                 aria-label={`View larger: ${p.caption}`}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-none bg-obsidian-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-600"
+                className="group relative block aspect-[3/2] w-full overflow-hidden rounded-none bg-obsidian-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-600"
               >
                 <Image
                   src={p.src}

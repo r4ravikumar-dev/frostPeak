@@ -199,7 +199,7 @@ export default async function DestinationDetailPage({ params }: { params: Promis
                   image={h.image}
                   imageAlt={h.name}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  aspect="aspect-[4/3]"
+                  aspect="aspect-[3/2]"
                   eyebrow={dest.name.split(" & ")[0]}
                   eyebrowIcon={MapPin}
                   title={h.name}

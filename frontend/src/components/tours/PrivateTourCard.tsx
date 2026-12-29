@@ -31,7 +31,7 @@ export function PrivateTourCard({
   return (
     <article className="group flex w-full flex-col overflow-hidden rounded-none border border-obsidian-900/[0.14] bg-white transition-colors duration-300 hover:border-summit-300/45">
       {/* Photograph */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-white">
         <Image
           src={option.image}
           alt={option.imageAlt}

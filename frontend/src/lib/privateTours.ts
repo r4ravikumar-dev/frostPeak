@@ -8,7 +8,7 @@ export const PRIVATE_HERO = {
   title: "Private Tours of the Canadian Rockies",
   kicker: "YOUR PEOPLE. YOUR PACE.",
   lede:
-    "Explore for one to four days with your own guide, private vehicle and doorstep pickup. Add airport transfers when booking two or more tour days—and enjoy the Rockies without renting a car.",
+    "A private day with your own guide, private vehicle and doorstep pickup, and the Rockies without renting a car.",
   cta: "Explore Private Tours",
   reviews: "1,700+ company reviews across Google, Tripadvisor & GetYourGuide",
   chips: [
@@ -23,12 +23,12 @@ export const PRIVATE_HERO = {
 export const PRIVATE_INTRO = {
   title: "A Journey That Fits",
   body1:
-    "Choose a private Banff and Yoho day, a Columbia Icefield adventure, or combine both in a two-day package. Explore further with three and four-day options, with activities selected at checkout.",
+    "Choose a private Banff and Yoho day or a Columbia Icefield adventure, with activities selected at checkout.",
   body2:
-    "For journeys of up to three days, stay in Banff, Canmore or Lake Louise. The four-day package includes a guest-booked overnight in Jasper after your Icefields-to-Jasper tour; accommodation arrangements are detailed with each package.",
+    "Pickup is at your door in Banff, Canmore or Lake Louise. Stops and pacing are planned around your group.",
   stats: [
-    { value: "6", label: "Private Options" },
-    { value: "1–4", label: "Days" },
+    { value: "Private", label: "Vehicle & Guide" },
+    { value: "Full", label: "Day" },
     { value: "Doorstep", label: "Pickup" },
     { value: "15,000+", label: "Guests Guided" },
   ],
@@ -387,7 +387,7 @@ export const PRIVATE_FAQS = [
   },
   {
     q: "Can we customise our itinerary?",
-    a: "We can adjust stops and pacing around your interests where the route, travel time and conditions allow. For personalised tour itineraries, our sister company Banff Elite can plan your journey.",
+    a: "We can adjust stops and pacing around your interests where the route, travel time and conditions allow. Tell us what matters most when you book.",
   },
   {
     q: "Can you arrange airport transfers?",
@@ -399,7 +399,7 @@ export const PRIVATE_FAQS = [
   },
   {
     q: "Where should we stay?",
-    a: "For tours of up to three days, you can stay in Banff, Canmore or Lake Louise. The four-day package needs a guest-booked night in Jasper town after your Icefields-to-Jasper tour, with Banff or Canmore for the Banff-based tours.",
+    a: "Banff, Canmore or Lake Louise. Your guide picks you up at your door.",
   },
   {
     q: "Are attraction tickets included?",
@@ -410,16 +410,8 @@ export const PRIVATE_FAQS = [
     a: "Yes, on itineraries that include Moraine Lake during its operating season. Transportation arrangements depend on your vehicle option and will be explained before booking, including whether a shuttle transfer is required.",
   },
   {
-    q: "How does the two-day package work?",
-    a: "It combines our private Banff and Yoho tour with our private Icefields Parkway tour in one booking. You arrange your own accommodation between tour days.",
-  },
-  {
     q: "When will our guide be assigned?",
     a: "Your guide will be assigned the day before your tour. We’ll share their contact information once the assignment is confirmed.",
-  },
-  {
-    q: "Will we have the same guide each day?",
-    a: "We aim to keep the same guide throughout multi-day bookings. However, availability or operational circumstances may require a change.",
   },
   {
     q: "Can we request a specific guide?",
@@ -473,13 +465,13 @@ export const PRIVATE_OTHER_WAYS = [
     href: "/banff-activity-tickets",
     image: "/media/site/banff-gondola-hike.webp",
   },
-].filter(isVisibleLink);
+].filter((o) => o.key === "shared" || o.key === "shuttles");
 
 export const PRIVATE_CLOSING = {
   eyebrow: "YOUR PRIVATE ROCKIES EXPERIENCE",
   title: "Your Journey Starts Here",
   body:
-    "Your own guide, private vehicle and doorstep pickup. Choose a day of discovery or explore further with a multi-day itinerary, adding the activities you love. Booking two or more tour days? Add airport transfers and enjoy your visit without renting a car.",
+    "Your own guide, private vehicle and doorstep pickup. Choose your day of discovery and add the activities you love.",
   buttons: [
     { label: "Choose Your Private Tour", href: "#private-tours" },
     { label: "Contact Our Team", href: "/contact-us" },

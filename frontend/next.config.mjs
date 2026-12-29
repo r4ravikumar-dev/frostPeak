@@ -64,6 +64,19 @@ const nextConfig = {
       { source: '/admin/seo', destination: '/seo', permanent: false },
       { source: '/admin/seo/pages/:id', destination: '/seo/pages/:id', permanent: false },
       { source: '/admin/content', destination: '/seo/content', permanent: false },
+      // Pages carried over from the Vista Chase site that Frost Peak doesn't offer (owner, 2026-12-29).
+      // Temporary (307) so a page can come back without browsers holding on to the redirect.
+      { source: '/banff-activity-tickets', destination: '/', permanent: false },
+      { source: '/multi-day-tour-package-for-banff', destination: '/private-tours', permanent: false },
+      { source: '/two-day-rockies-explorer/:path*', destination: '/shared-tours', permanent: false },
+      { source: '/two-day-rockies-explorer', destination: '/shared-tours', permanent: false },
+      { source: '/three-day-rockies-discovery', destination: '/private-tours', permanent: false },
+      { source: '/four-day-rockies-and-jasper', destination: '/private-tours', permanent: false },
+      { source: '/customise-your-itinerary', destination: '/contact-us', permanent: false },
+      { source: '/affiliates', destination: '/', permanent: false },
+      { source: '/gallery', destination: '/about-us', permanent: false },
+      { source: '/blog', destination: '/', permanent: false },
+      { source: '/blog-post/:slug', destination: '/', permanent: false },
     ];
   },
   async headers() {
