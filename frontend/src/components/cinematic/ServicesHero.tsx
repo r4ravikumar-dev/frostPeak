@@ -60,10 +60,10 @@ const TAB_LABEL: Record<string, string> = {
   tickets: "Activity tickets",
 };
 
-/** Trust indicators at the foot of the hero, as supplied by Frost Peak (owner's copy, 2026-10-19). */
+/** Facts at the foot of the hero. Frost Peak's own (2026-12-30): no review counts or awards that belong to another brand. */
 const TRUST = [
-  { icon: Star, text: "1,700+ reviews across Tripadvisor, Google & GetYourGuide", stars: true },
-  { icon: Award, text: "TripAdvisor Best of the Best award-winning tour", stars: false },
+  { icon: Award, text: "Park admission included on every tour", stars: false },
+  { icon: Star, text: "Pickup in Banff and Canmore", stars: false },
 ];
 
 export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
@@ -184,12 +184,12 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-end px-page pb-[14vh] pt-[calc(var(--vc-nav-open-h,100px)+2rem)] text-center sm:pb-10" data-scroll-fade>
         {/* 1 · Message: the photo leads; one quiet line, a large light serif headline (hotel-style hero) */}
         <p className="text-[11px] uppercase tracking-[0.34em] text-white/85 motion-safe:animate-[fadeUp_700ms_ease-out]">
-          Banff &middot; Lake Louise &middot; Jasper
+          Banff &middot; Yoho &middot; Icefields Parkway
         </p>
         <h1 className="mt-4 max-w-5xl text-balance text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] motion-safe:animate-[fadeUp_900ms_ease-out]">
-          <span className="gs-h1 block">The Canadian Rockies</span>
+          <span className="gs-h1 block">Into the Canadian Rockies</span>
           <span className="mt-5 block font-sans text-[11px] font-normal uppercase not-italic tracking-[0.3em] text-white/85 sm:text-xs">
-            Extraordinary places. Exceptional guides.
+            Glacier lakes, mountain roads, local guides
           </span>
         </h1>
         <p className="sr-only">

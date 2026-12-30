@@ -1,10 +1,6 @@
-import { getCategoryExtras, getTours } from "@/lib/api/catalog";
-import { FALLBACK_TOURS } from "@/lib/api/fallback-data";
-import { PrivateToursLanding } from "@/components/tours/PrivateToursLanding";
-import { toursForTourCards } from "@/lib/experiences";
-import type { TourWithAvailability } from "@/lib/api/types";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo/server";
+import { TourCollectionLanding } from "@/components/tours/TourCollectionLanding";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 import { cachePublicData } from "@/lib/api/cachePolicy";
 
@@ -16,34 +12,17 @@ export const revalidate = 60;
 const baseMetadata: Metadata = {
   title: "Private Tours in Banff & the Canadian Rockies | Frost Peak",
   description:
-    "Explore the Canadian Rockies with your own guide and private vehicle for 1 to 5 days, with doorstep pickup, optional activities and airport transfers.",
+    "Three private day tours from Banff and Canmore: Banff & Lake Louise, Yoho, and the Icefields Parkway. Your own vehicle and guide, doorstep pickup, one price per vehicle.",
   alternates: {
     canonical: "/private-tours",
   },
 };
 
-export default async function PrivateToursPage() {
-  cachePublicData();
-  let tours: TourWithAvailability[] = [];
-  try {
-    tours = await getTours({ category: "PRIVATE" });
-  } catch (err) {
-    console.warn("[PrivateToursPage] getTours failed, fallback to FALLBACK_TOURS:", err);
-    tours = FALLBACK_TOURS.filter((t) => t.category === "PRIVATE");
-  }
-
-  let reviews: any[] = [];
-  try {
-    const extras = await getCategoryExtras(tours);
-    reviews = extras?.reviews || [];
-  } catch (err) {
-    console.warn("[PrivateToursPage] getCategoryExtras failed:", err);
-  }
-
+export default function PrivateToursPage() {
   return (
     <>
       <PageSeoExtras path="/private-tours" />
-      <PrivateToursLanding tours={toursForTourCards(tours, 60)} reviews={reviews} />
+      <TourCollectionLanding kind="private" />
     </>
   );
 }

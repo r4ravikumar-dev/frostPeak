@@ -1,10 +1,9 @@
 "use client";
 
-// Site frame scaffolded from the Astryx `shell-top-nav` template, laid out like Bentley's:
-//   left    "Menu" button opening the full-height site menu (SiteMenu), at every width
-//   center  the Frost Peak mark and name, linking home
-//   1380px+ Group tours, Private tours, Shuttles beside Menu, and Contact on the right
-//   right   My trips (icon) and a Book now button; the AI concierge is the floating button on every page
+// Site frame on the Astryx `shell-top-nav` template, in Frost Peak's own layout (2026-12-30):
+//   left    the Frost Peak mark and name, linking home
+//   1024px+ Group tours, Private tours, Lake shuttles beside it, and Contact on the right
+//   right   My trips (icon), a Book now button, and below 1024px the Menu button (SiteMenu)
 //   all widths: footer columns reflow through Grid minWidth; page margin from px-page
 
 import { useEffect } from "react";
@@ -29,7 +28,7 @@ const BOOK_HREF = "/#experiences";
 const PRIMARY_LINKS = [
   { label: "Group tours", href: "/shared-tours" },
   { label: "Private tours", href: "/private-tours" },
-  { label: "Shuttles", href: "/shuttles" },
+  { label: "Lake shuttles", href: "/shuttles" },
 ];
 
 // The logo is centred over the whole bar (Bentley style), so the bar is its positioning context.
@@ -194,9 +193,27 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             xstyle={styles.nav}
             heading={
               <>
-                <SiteMenu />
-                {/* Wide screens: the main ways to travel, always one click away. */}
-                <nav aria-label="Main sections" className="ml-4 hidden items-center gap-7 min-[1380px]:flex">
+                {/* Frost Peak's own bar (2026-12-30): brand on the left, the ways to travel beside it
+                  from 1024px, Contact / My trips / Book now / Menu on the right. */}
+                <Link
+                  href="/"
+                  aria-label="Frost Peak home"
+                  className="fp-brand inline-flex items-center gap-3 rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian-900"
+                >
+                  <span className="vc-brandmark-dark inline-flex items-center">
+                    <BrandMark size={36} variant="dark" alt="" />
+                  </span>
+                  <span className="vc-brandmark-white hidden items-center">
+                    <BrandMark size={36} variant="white" alt="" />
+                  </span>
+                  <span className="flex flex-col leading-none" aria-hidden="true">
+                    <span className="fp-brand-name">Frost Peak</span>
+                    <span className="fp-brand-sub">Canadian Rockies</span>
+                  </span>
+                </Link>
+                {/* Holds the bar at its open height (globals.css: .vc-nav-spacer). */}
+                <span className="vc-nav-spacer" aria-hidden="true" />
+                <nav aria-label="Main sections" className="ml-10 hidden items-center gap-8 lg:flex">
                   {PRIMARY_LINKS.map((l) => {
                     const on = pathname === l.href || pathname?.startsWith(`${l.href}/`);
                     return (
@@ -211,38 +228,13 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                     );
                   })}
                 </nav>
-                {/* Holds the bar open to the full logo's height at the top of the page; collapses
-                  with it on scroll (globals.css: .vc-nav-spacer). */}
-                <span className="vc-nav-spacer" aria-hidden="true" />
-                {/* Centred brand: "FROST PEAK" set in the hero's light, widely spaced capitals, alone at
-                  the top of the page. Not in
-                  TopNav's centerContent: Astryx hides that slot on narrow screens. Once the page
-                  scrolls it cross-fades to the horse alone (globals.css: [data-nav-compact]); the
-                  link keeps its "Frost Peak home" name either way. */}
-                <Link
-                  href="/"
-                  aria-label="Frost Peak home"
-                  className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian-900"
-                >
-                  <span className="vc-nav-lockup">
-                    <span className="vc-nav-wordmark" aria-hidden="true">Frost Peak</span>
-                  </span>
-                  <span className="vc-nav-emblem">
-                    <span className="vc-brandmark-dark inline-flex items-center">
-                      <BrandMark size={56} variant="dark" />
-                    </span>
-                    <span className="vc-brandmark-white hidden items-center">
-                      <BrandMark size={56} variant="white" />
-                    </span>
-                  </span>
-                </Link>
               </>
             }
             endContent={
               <>
                 {/* Phones and tablets: My trips as an icon on the right, where it is easy to reach. */}
               {/* rel="nofollow": a signed-in page that robots.txt blocks (technical audit, 9 Nov 2026). */}
-              <Link href="/contact-us" className={`vc-nav-link mr-3 hidden min-[1380px]:inline-flex ${pathname === "/contact-us" ? "vc-nav-link-on" : ""}`}>
+              <Link href="/contact-us" className={`vc-nav-link mr-3 hidden lg:inline-flex ${pathname === "/contact-us" ? "vc-nav-link-on" : ""}`}>
                 Contact
               </Link>
               {/* rel="nofollow": a signed-in page that robots.txt blocks (technical audit, 9 Nov 2026). */}
@@ -258,6 +250,9 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               <Link href={BOOK_HREF} onClick={handleBookClick} className="vc-book-cta ml-2 inline-flex max-sm:hidden">
                 Book now
               </Link>
+              <span className="ml-1 lg:hidden">
+                <SiteMenu />
+              </span>
               </>
             }
           />

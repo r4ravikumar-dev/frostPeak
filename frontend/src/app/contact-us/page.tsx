@@ -25,13 +25,13 @@ const baseMetadata: Metadata = {
 const CONTACT_CARDS = [
   { icon: Phone, title: "Call us", value: PHONE.label, line: "6 a.m. to 9 p.m. Mountain Time, every day", action: { label: "Call now", href: PHONE.href } },
   { icon: Mail, title: "Email us", value: EMAIL, line: "We answer every message within one day", action: { label: "Send an email", href: `mailto:${EMAIL}` } },
-  { icon: MapPin, title: "Where we are", value: "Canmore, Alberta", line: "In the Bow Valley, next to Banff National Park", action: { label: "Hotel pickup finder", href: "/pickup-finder" } },
+  { icon: MapPin, title: "Where we are", value: "Canmore, Alberta", line: "In the Bow Valley, next to Banff National Park", action: { label: "See our tours", href: "/#experiences" } },
   { icon: Mountain, title: "Where we pick up", value: "Banff, Canmore & Lake Louise", line: "Calgary airport transfers on request", action: { label: "See shuttle pickups", href: "/shuttles" } },
 ];
 
 
 const ENQUIRY_TYPES = [
-  { topic: "private", title: "Private tour", line: "Your own vehicle and guide, up to 14 guests" },
+  { topic: "private", title: "Private tour", line: "Your own vehicle and guide, up to 13 guests" },
   { topic: "group", title: "Group booking", line: "More than 12 guests, schools, teams, events" },
   { topic: "shuttle", title: "Lake shuttle", line: "Moraine Lake & Lake Louise departures" },
   { topic: "general", title: "Something else", line: "Questions, changes or a booking you already have" },
@@ -42,8 +42,8 @@ const TOPIC_CATEGORY: Record<string, string | undefined> = { private: "private",
 
 const SELF_SERVE = [
   { icon: Ticket, label: "Find my booking", href: "/account/trips" },
-  { icon: MapPin, label: "Hotel pickup finder", href: "/pickup-finder" },
-  { icon: HelpCircle, label: "FAQ & cancellation", href: "/faq" },
+  { icon: HelpCircle, label: "Cancellation policy", href: "/privacy-policy-frost-peak" },
+  { icon: MapPin, label: "Shuttle pickup times", href: "/shuttles#departures" },
 ];
 
 export default async function ContactUsPage({ searchParams }: { searchParams: Promise<{ experience?: string; stops?: string; topic?: string; tour?: string; guests?: string; package?: string; shuttle?: string; date?: string; pickup?: string; group?: string }> }) {
@@ -262,7 +262,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
       <section aria-labelledby="selfserve-heading" className="border-t border-obsidian-900/10 bg-white">
         <div className="mx-auto max-w-7xl px-page py-14 sm:py-16">
           <h2 id="selfserve-heading" className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">
-            You might find the answer here
+            Quick links
           </h2>
           <ul className="mt-6 grid gap-px bg-obsidian-900/10 sm:grid-cols-3">
             {SELF_SERVE.map(({ icon: Icon, label, href }) => (

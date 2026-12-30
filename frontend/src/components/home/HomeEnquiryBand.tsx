@@ -7,19 +7,19 @@ import { EMAIL, PHONE } from "@/lib/contact";
 export function HomeEnquiryBand() {
   return (
     <section aria-labelledby="enquiry-band-heading" className="relative isolate overflow-hidden bg-obsidian-950 text-white">
-      <Image src="/media/photos/lake-louise-chateau-view.webp" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-60" />
+      <Image src="/media/photos/lake-louise-sunrise.webp" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-60" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-obsidian-950/45" />
       <div className="mx-auto flex max-w-4xl flex-col items-center px-page py-24 text-center sm:py-32">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-white/80">Plan with us</p>
+        <p className="text-[11px] uppercase tracking-[0.3em] text-white/80">Plan your day</p>
         <h2 id="enquiry-band-heading" className="gs-h2 mt-4 text-white">
-          Where will your journey take you?
+          Pick a date, or tell us your plans
         </h2>
         <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/85 sm:text-lg">
-          Book online in a few minutes, or tell us your dates and group and we&rsquo;ll shape the day around you.
+          Every tour books online in a few minutes. For a bigger group, another time or a few days in a row, send us a note and we&rsquo;ll plan it with you.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/search"
+            href="/#experiences"
             className="inline-flex h-12 min-w-[12rem] items-center justify-center bg-white px-8 gs-btn text-obsidian-900 transition-colors hover:bg-alabaster"
           >
             Book a tour

@@ -41,10 +41,10 @@ export function TopExperiences({ tours }: { tours: TourWithAvailability[] }) {
       <div className="mx-auto max-w-7xl px-page">
         <SectionHeading
           id="top-experiences"
-          eyebrow="Find your Rockies experience"
-          title="Experiences Travellers Love"
-          intro="Explore with a small group, plan a private tour or book your ride to Moraine Lake and Lake Louise. Find the experience that fits your journey."
-          link={{ label: "View All Experiences", href: "/search" }}
+          eyebrow="Book online"
+          title="Every Frost Peak day"
+          intro="Three group tours, three private tours and the Moraine Lake shuttle. Open one to see the full day, prices and free dates."
+          link={{ label: "All group tours", href: "/shared-tours" }}
          
         />
 
