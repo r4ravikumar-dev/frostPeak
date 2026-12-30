@@ -3,12 +3,12 @@
 // Booking search in the home hero (GetYourGuide / Viator / Expedia): experience type, date and
 // guests in one bar, submitted as a plain GET form to /search so it works before hydration.
 // Desktop: one compact white pill with labelled segments. Phones: a stacked card. The date
-// field opens its calendar on click or focus (no need to hit the small calendar icon).
+// field opens Frost Peak's own calendar (DateField).
 // `category` (the home hero's picked tab) preselects the Experience field; the visitor can still change it.
 
 import { CalendarDays, Compass, Search, Users } from "lucide-react";
 import { Dropdown } from "@/components/forms/Dropdown";
-import { openDatePicker } from "@/lib/utils/datePicker";
+import { DateField } from "@/components/forms/DateField";
 import { guestOptions } from "@/lib/experiences";
 import { ACTIVITY_TICKETS_VISIBLE } from "@/lib/activityTickets";
 
@@ -16,8 +16,6 @@ const SEGMENT = "group relative flex min-w-0 flex-col justify-center rounded-non
 const LABEL = "flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-obsidian-700";
 // Dropdown's bare trigger is text-base with a top margin; the compact bar wants text-sm.
 const TRIGGER = "!mt-0 !text-sm";
-const CONTROL =
-  "w-full min-w-0 cursor-pointer appearance-none bg-transparent text-sm text-obsidian-900 focus:outline-none";
 
 export function HeroSearch({ className = "", category }: { className?: string; category?: string | null }) {
   return (
@@ -52,13 +50,13 @@ export function HeroSearch({ className = "", category }: { className?: string; c
           ]}
         />
       </div>
-      <label className={`${SEGMENT} lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/15`}>
+      <div className={`${SEGMENT} lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/15`}>
         <span className={LABEL}>
           <CalendarDays className="h-3.5 w-3.5 text-obsidian-800" aria-hidden="true" />
           Date
         </span>
-        <input type="date" name="date" onClick={openDatePicker} onFocus={openDatePicker} className={CONTROL} />
-      </label>
+        <DateField name="date" variant="bare" label="Date" className="mt-0.5" />
+      </div>
       <div className={`${SEGMENT} lg:before:absolute lg:before:left-0 lg:before:top-1/4 lg:before:h-1/2 lg:before:w-px lg:before:bg-obsidian-900/15`}>
         <Dropdown
           variant="bare"

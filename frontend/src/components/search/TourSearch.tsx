@@ -15,13 +15,13 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { CalendarDays, ChevronRight, Compass, Search, SlidersHorizontal, Users, X } from "lucide-react";
+import { ChevronRight, Compass, Search, SlidersHorizontal, Users, X } from "lucide-react";
 import { Dropdown } from "@/components/forms/Dropdown";
 import { TourCard, fromPrice } from "@/components/tours/TourCard";
 import { ExperienceCard } from "@/components/home/TopExperiences";
 import { MAX_SEARCH_GUESTS, buildExperienceTabs, groupEnquiryHref, guestOptions, type ExperienceCard as Experience } from "@/lib/experiences";
 import type { TourWithAvailability } from "@/lib/api/types";
-import { openDatePicker } from "@/lib/utils/datePicker";
+import { DateField } from "@/components/forms/DateField";
 
 export interface SearchFilters {
   q: string;
@@ -49,9 +49,6 @@ type SortValue = (typeof SORTS)[number]["value"];
 
 const KEYWORD_URL_DELAY_MS = 300;
 const EMPTY: SearchFilters = { q: "", category: "ALL", seats: 1, date: "" };
-const CONTROL =
-  "h-11 w-full appearance-none rounded-none border border-obsidian-900/15 bg-white pl-10 pr-4 text-sm text-obsidian-900 focus:border-obsidian-900 focus:outline-none focus:ring-1 focus:ring-obsidian-900";
-
 function todayIso() {
   const now = new Date();
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
@@ -209,11 +206,7 @@ export function TourSearch({ tours, initialFilters }: { tours: TourWithAvailabil
             onChange={chooseGuests}
             options={guestOptions()}
           />
-          <label className="relative block">
-            <span className="sr-only">Date</span>
-            <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ocean-600" aria-hidden="true" />
-            <input type="date" value={filters.date} min={todayIso()} onChange={(e) => update({ date: e.target.value })} onClick={openDatePicker} onFocus={openDatePicker} className={CONTROL} />
-          </label>
+          <DateField variant="pill" icon label="Date" placeholder="Any date" value={filters.date} min={todayIso()} onChange={(v) => update({ date: v })} />
           <Dropdown
             variant="pill"
             label="Sort by"
