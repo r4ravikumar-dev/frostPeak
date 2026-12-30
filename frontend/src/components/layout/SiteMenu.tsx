@@ -153,10 +153,10 @@ export function SiteMenu() {
             <button
               type="button"
               onClick={close}
+              aria-label="Close menu"
               className="inline-flex h-11 w-fit items-center gap-2.5 rounded-full px-3 text-sm uppercase tracking-[0.18em] text-obsidian-900 hover:bg-obsidian-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-600"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
-              <span className="max-sm:sr-only">Close</span>
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
             <Link href="/" className="text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-600">
               <span className="max-sm:hidden"><BrandWordmark size={15} /></span>

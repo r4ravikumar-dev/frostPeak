@@ -147,7 +147,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
     <section
       data-nav-hero
       aria-label="Frost Peak: tours in the Canadian Rockies"
-      className="relative isolate flex min-h-[100vh] min-h-[100dvh] flex-col overflow-hidden bg-obsidian-950 text-white"
+      className="relative isolate flex h-[448px] flex-col overflow-hidden bg-obsidian-950 text-white"
     >
       {/* Background: golden-hour stills cross-fade with a slow push-in, under a cinematic grade. */}
       <div className="absolute inset-0 -z-10">
@@ -181,7 +181,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_180px_rgba(0,0,0,0.4)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-end px-page pb-[14vh] pt-[calc(var(--vc-nav-open-h,100px)+2rem)] text-center sm:pb-10" data-scroll-fade>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-page py-8 text-center" data-scroll-fade>
         {/* 1 · Message: the photo leads; one quiet line, a large light serif headline (hotel-style hero) */}
         <p className="text-[11px] uppercase tracking-[0.34em] text-white/85 motion-safe:animate-[fadeUp_700ms_ease-out]">
           Banff &middot; Yoho &middot; Icefields Parkway
@@ -198,7 +198,7 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
         </p>
 
         {/* 2 · Two clear actions on the photo */}
-        <div className="mt-10 flex flex-col items-center gap-3 sm:mt-12 sm:flex-row sm:gap-4 motion-safe:animate-[fadeUp_1200ms_ease-out]">
+        <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10 sm:flex-row sm:gap-4 motion-safe:animate-[fadeUp_1200ms_ease-out]">
           <a
             href="#find-your-tour"
             className="inline-flex h-12 min-w-[12rem] items-center justify-center bg-white px-8 gs-btn text-obsidian-900 transition-colors hover:bg-alabaster"

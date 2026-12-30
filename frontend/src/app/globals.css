@@ -735,3 +735,23 @@ html[data-hero-page]:not([data-scrolled]) .vc-book-cta:hover {
 html[data-hero-page]:not([data-scrolled]) .fp-brand-name { color: #ffffff; }
 html[data-hero-page]:not([data-scrolled]) .fp-brand-sub { color: rgba(255, 255, 255, 0.8); }
 html[data-hero-page]:not([data-scrolled]) .fp-brand { filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.45)); }
+
+/* Header like gulfstream.com (owner, 2026-12-30): solid white at the top and while scrolling, with a
+   hairline; once the page scrolls the name folds away and the mark stays (as their wordmark turns
+   into the "G"). */
+.astryx-app-shell-header,
+[data-scrolled] .astryx-app-shell-header {
+  background-color: #ffffff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(26, 25, 23, 0.1) !important;
+}
+.fp-brand > span:last-child {
+  transition: opacity 300ms ease, max-width 400ms var(--ease-out-expo);
+  max-width: 14rem;
+  overflow: hidden;
+}
+[data-nav-compact] .fp-brand > span:last-child {
+  opacity: 0;
+  max-width: 0;
+}
