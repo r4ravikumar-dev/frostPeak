@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, Users } from "lucide-react";
 import { CUSTOM_TOURS, customTourPath, priceLine, type CustomTourKind } from "@/lib/customTours";
 import { HomeEnquiryBand } from "@/components/home/HomeEnquiryBand";
+import { MediaFill } from "@/components/media/MediaFill";
+import { coverFor, type SiteMediaItem } from "@/lib/siteMedia";
 
 // Frost Peak's Group tours (/shared-tours) and Private tours (/private-tours) pages (2026-12-30):
 // a split intro, the three tours of that kind as numbered rows, how the day works, and a pointer to
@@ -41,7 +43,9 @@ const COPY: Record<CustomTourKind, { eyebrow: string; title: string; intro: stri
   },
 };
 
-export function TourCollectionLanding({ kind }: { kind: CustomTourKind }) {
+/** `media`: Admin → Photos & videos items; the page's cover and each tour page's cover replace the photos here. */
+export function TourCollectionLanding({ kind, media = [] }: { kind: CustomTourKind; media?: SiteMediaItem[] }) {
+  const pageCover = coverFor(media, kind === "group" ? "shared-tours" : "private-tours");
   const c = COPY[kind];
   const tours = CUSTOM_TOURS.filter((t) => t.kind === kind);
 
@@ -66,7 +70,7 @@ export function TourCollectionLanding({ kind }: { kind: CustomTourKind }) {
           </a>
         </div>
         <div className="relative aspect-[4/5] overflow-hidden bg-obsidian-950 sm:aspect-[5/4] lg:aspect-[4/5]">
-          <Image src={c.image} alt={c.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+          {pageCover ? <MediaFill item={pageCover} priority sizes="(max-width: 1024px) 100vw, 45vw" /> : <Image src={c.image} alt={c.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />}
         </div>
       </section>
 
@@ -76,7 +80,14 @@ export function TourCollectionLanding({ kind }: { kind: CustomTourKind }) {
           {tours.map((t, i) => (
             <li key={t.slug} className="grid items-center gap-8 py-12 sm:py-16 md:grid-cols-2 md:gap-12">
               <Link href={customTourPath(t)} className={`group relative block aspect-[3/2] overflow-hidden bg-obsidian-950 ${i % 2 ? "md:order-2" : ""}`}>
-                <Image src={t.hero.src} alt={t.hero.alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectPosition: t.hero.position ?? "50% 50%" }} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                {(() => {
+                  const own = coverFor(media, customTourPath(t).slice(1));
+                  return own ? (
+                    <MediaFill item={own} sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  ) : (
+                    <Image src={t.hero.src} alt={t.hero.alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectPosition: t.hero.position ?? "50% 50%" }} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  );
+                })()}
               </Link>
               <div>
                 <p className="font-serif text-5xl font-extralight text-summit-700/80">{String(i + 1).padStart(2, "0")}</p>

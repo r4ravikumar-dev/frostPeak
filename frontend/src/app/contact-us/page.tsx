@@ -3,6 +3,8 @@
 // self-serve shortcuts. "Request this tour" links land here with the tour and party size filled.
 
 import Image from "next/image";
+import { MediaFill } from "@/components/media/MediaFill";
+import { coverFor, getSiteMedia } from "@/lib/siteMedia";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, ChevronRight, HelpCircle, Mail, MapPin, Mountain, Phone, Ticket } from "lucide-react";
@@ -47,7 +49,8 @@ const SELF_SERVE = [
 ];
 
 export default async function ContactUsPage({ searchParams }: { searchParams: Promise<{ experience?: string; stops?: string; topic?: string; tour?: string; guests?: string; package?: string; shuttle?: string; date?: string; pickup?: string; group?: string }> }) {
-  const params = await searchParams;
+  const [params, media] = await Promise.all([searchParams, getSiteMedia()]);
+  const cover = coverFor(media, "contact-us");
   const pkg = params.package;
   const isTwoDayShared = pkg === TWO_DAY_PACKAGE.slug;
   const isTwoDayPrivate = pkg === "two-day-rockies-explorer-private";
@@ -174,14 +177,18 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
           </div>
         </div>
         <div className="relative aspect-[4/5] max-h-[40rem] w-full overflow-hidden bg-obsidian-950 sm:aspect-[3/2] lg:aspect-[4/5]">
-          <Image
-            src="/media/photos/bow-lake-reflection.webp"
-            alt="Bow Lake reflection on the Icefields Parkway"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 48vw"
-            className="object-cover"
-          />
+          {cover ? (
+            <MediaFill item={cover} priority sizes="(max-width: 1024px) 100vw, 48vw" />
+          ) : (
+            <Image
+              src="/media/photos/bow-lake-reflection.webp"
+              alt="Bow Lake reflection on the Icefields Parkway"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="object-cover"
+            />
+          )}
         </div>
       </section>
 

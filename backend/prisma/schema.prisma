@@ -1595,3 +1595,23 @@ model CustomBookingPayment {
 
   @@index([linkId])
 }
+
+// Admin → Photos & videos (owner, 2026-12-30): photos and videos staff upload for a place on the
+// website (lib modules/site-media/places.ts: the home page, each tour page, the landing pages).
+// role COVER is the place's top photo or video (the newest cover wins); GALLERY items show in the
+// tour page's photo strip, by sortOrder. Files live under media/uploads/site/.
+model SiteMedia {
+  id          String   @id @default(cuid())
+  place       String
+  role        String   @default("COVER")
+  kind        String
+  src         String
+  alt         String   @default("")
+  sortOrder   Int      @default(0)
+  bytes       Int      @default(0)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([place, role])
+}

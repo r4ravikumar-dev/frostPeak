@@ -14,6 +14,7 @@ import seoRoutes from "@/routes/seo.routes";
 import seoPortalRoutes from "@/routes/seo-portal.routes";
 import contentRoutes from "@/routes/content.routes";
 import affiliatesRoutes from "@/routes/affiliates.routes";
+import { adminSiteMediaRoutes } from "@/routes/site-media.routes";
 
 const app = createApp();
 const unique = () => Math.random().toString(36).slice(2, 8);
@@ -35,7 +36,12 @@ function routesOf(router: Router, prefix: string, keep: (path: string) => boolea
   return out;
 }
 
-const ADMIN_API = [...routesOf(adminRoutes, "/api/admin"), ...routesOf(operationsRoutes, "/api/operations")];
+const ADMIN_API = [
+  ...routesOf(adminRoutes, "/api/admin"),
+  ...routesOf(operationsRoutes, "/api/operations"),
+  ...routesOf(adminSiteMediaRoutes, "/api/admin/site-media"),
+  ["post", "/api/admin/site-media/upload"] as [Method, string],
+];
 const PARTNER_ADMIN_API = routesOf(affiliatesRoutes, "/api/affiliates", (p) => p.startsWith("/admin"));
 const SEO_API = [
   ...routesOf(seoRoutes, "/api/seo", (p) => !p.startsWith("/public")),

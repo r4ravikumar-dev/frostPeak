@@ -19,6 +19,7 @@ export function PortalSignIn({
   notice,
   check,
   demo,
+  portal,
 }: {
   title: string;
   intro: string;
@@ -27,6 +28,8 @@ export function PortalSignIn({
   check: SignInCheck;
   /** Local development only: a button that fills a demo account. */
   demo?: { label: string; email: string; password: string };
+  /** Tells the API which portal this is; the admin portal signs staff in with the password only (2026-12-30). */
+  portal?: "admin";
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +49,7 @@ export function PortalSignIn({
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(portal ? { email, password, expectedPortal: portal } : { email, password }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 429) {

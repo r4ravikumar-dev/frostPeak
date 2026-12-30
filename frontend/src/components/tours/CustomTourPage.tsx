@@ -7,12 +7,26 @@ import type { DepartureAvailability } from "@/lib/api/types";
 import { TOUR_LINEUP, priceLine, type CustomTour } from "@/lib/customTours";
 import { SeasonItinerary } from "@/components/tours/SeasonItinerary";
 import { albertaToday } from "@/lib/shuttleSchedule";
+import { MediaFill } from "@/components/media/MediaFill";
+import type { SiteMediaItem } from "@/lib/siteMedia";
 
 /**
  * Page for one of Frost Peak's custom group or private tours (lib/customTours.ts). With departures
  * (its catalog tour's), the box books a date; without any yet, it sends a request.
  */
-export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; departures?: DepartureAvailability[] }) {
+export function CustomTourPage({
+  tour,
+  departures = [],
+  cover = null,
+  extraGallery = [],
+}: {
+  tour: CustomTour;
+  departures?: DepartureAvailability[];
+  /** Admin → Photos & videos: replaces the hero photo when set. */
+  cover?: SiteMediaItem | null;
+  /** Admin → Photos & videos: shown first in the photo strip. */
+  extraGallery?: SiteMediaItem[];
+}) {
   const parent = tour.kind === "group" ? { label: "Group tours", href: "/shared-tours" } : { label: "Private tours", href: "/private-tours" };
   const facts = [
     { icon: Clock, label: "Duration", value: tour.duration },
@@ -27,7 +41,13 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
     <div className="bg-[#f7f4ef] text-obsidian-900">
       {/* Hero */}
       <section data-nav-hero className="relative isolate flex min-h-[78vh] items-end overflow-hidden bg-obsidian-950 text-white">
-        <Image src={tour.hero.src} alt={tour.hero.alt} fill priority sizes="100vw" quality={85} style={{ objectPosition: tour.hero.position ?? "50% 50%" }} className="-z-10 object-cover" />
+        {cover ? (
+          <div className="absolute inset-0 -z-10">
+            <MediaFill item={cover} priority />
+          </div>
+        ) : (
+          <Image src={tour.hero.src} alt={tour.hero.alt} fill priority sizes="100vw" quality={85} style={{ objectPosition: tour.hero.position ?? "50% 50%" }} className="-z-10 object-cover" />
+        )}
         <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/20 to-obsidian-950/40" />
         <div className="mx-auto w-full max-w-7xl px-page pb-14 pt-[calc(var(--vc-nav-open-h,100px)+2rem)] sm:pb-20">
           <nav aria-label="Breadcrumb">
@@ -188,6 +208,11 @@ export function CustomTourPage({ tour, departures = [] }: { tour: CustomTour; de
 
       {/* Gallery */}
       <section aria-label="Photos" className="grid gap-1 sm:grid-cols-3">
+        {extraGallery.map((g) => (
+          <div key={g.id} className="relative aspect-[3/2] overflow-hidden bg-obsidian-950">
+            <MediaFill item={g} sizes="(max-width: 640px) 100vw, 33vw" />
+          </div>
+        ))}
         {tour.gallery.map((g) => (
           <div key={g.src} className="relative aspect-[3/2] overflow-hidden bg-obsidian-950">
             <Image src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />

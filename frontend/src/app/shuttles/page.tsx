@@ -4,6 +4,8 @@
 // the site announcement bar only. Inclusions and pickup points are the catalog's.
 
 import Image from "next/image";
+import { MediaFill } from "@/components/media/MediaFill";
+import { coverFor, getSiteMedia } from "@/lib/siteMedia";
 import Link from "next/link";
 import { SEATS_MESSAGE } from "@/lib/policy";
 import type { Metadata } from "next";
@@ -153,7 +155,8 @@ const shortDate = (d: string) => {
 
 export default async function ShuttlesPage() {
   cachePublicData();
-  const [routes, shuttles] = await Promise.all([getShuttleRoutes(), getTours({ category: "SHUTTLE" })]);
+  const [routes, shuttles, media] = await Promise.all([getShuttleRoutes(), getTours({ category: "SHUTTLE" }), getSiteMedia()]);
+  const cover = coverFor(media, "shuttles");
   // Departures sold online: the two shuttle products' (seeded from the doc's timetable) and any routes'.
   const live: LiveShuttleDeparture[] = [...shuttles.flatMap((t) => t.departures), ...routes.flatMap((r) => r.departures)].map((d) => ({
     id: d.id,
@@ -171,6 +174,12 @@ export default async function ShuttlesPage() {
     <div className="bg-obsidian-50 text-obsidian-900">
       {/* Hero */}
       <section data-nav-hero className="relative isolate flex min-h-[92vh] items-end overflow-hidden bg-[#0b0c0d] text-white">
+        {cover ? (
+          <div className="absolute inset-0 -z-10">
+            <MediaFill item={cover} priority />
+          </div>
+        ) : (
+          <>
         <Image src="/media/photos/moraine-lake-perfect-reflection.webp" alt="Moraine Lake reflection in the Valley of the Ten Peaks" fill priority sizes="100vw" className="-z-10 object-cover" />
         <AmbientVideo
           src="/media/videos/lake-louise-summer.mp4"
@@ -179,6 +188,8 @@ export default async function ShuttlesPage() {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           once
         />
+          </>
+        )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/50 to-[#0b0c0d]/15" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d]/70 to-transparent" />
         <div className="mx-auto flex w-full flex-col items-center text-center max-w-7xl px-page pb-14 pt-[calc(var(--vc-nav-open-h,100px)+1.5rem)]" data-scroll-fade>

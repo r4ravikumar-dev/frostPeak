@@ -23,6 +23,7 @@ import toursRoutes from "@/routes/tours.routes";
 import operationsRoutes from "@/routes/operations.routes";
 import trackingRoutes from "@/routes/tracking.routes";
 import mediaRoutes from "@/routes/media.routes";
+import { SITE_MEDIA_UPLOAD_PATH, adminSiteMediaRoutes, publicSiteMediaRoutes, siteMediaUpload } from "@/routes/site-media.routes";
 import affiliatesRoutes from "@/routes/affiliates.routes";
 import pricingRoutes from "@/routes/pricing.routes";
 import webhooksRoutes from "@/routes/webhooks.routes";
@@ -124,7 +125,12 @@ export function createApp() {
   );
 
   app.use("/api/account", accountRoutes);
+  // Admin → Photos & videos. The upload's body is the file itself (image/* or video/*), which the
+  // JSON parser above leaves alone; it is read only after the staff check (site-media.routes.ts).
+  app.use(SITE_MEDIA_UPLOAD_PATH, ...siteMediaUpload);
+  app.use("/api/admin/site-media", adminSiteMediaRoutes);
   app.use("/api/admin", adminRoutes);
+  app.use("/api/site-media", publicSiteMediaRoutes);
   app.use("/api/auth", authRoutes);
   app.use("/api/bookings", bookingsRoutes);
   app.use("/api/concierge", conciergeRoutes);

@@ -10,6 +10,7 @@ export default function AdminLoginPage() {
   return (
     <PortalSignIn
       title="Admin Portal Sign In"
+      portal="admin"
       intro="Platform administration, fleet operations, departures and dispatch."
       help="Forgot your password? Ask an admin for a new password link (Staff → Password link)."
       check={async (role) =>
