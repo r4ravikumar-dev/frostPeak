@@ -219,9 +219,6 @@ export default async function VoucherPage({
                 <p className="mt-3 max-w-2xl text-lg font-light text-white/85">
                   Show this voucher to your {isShuttle ? "driver" : "guide"} at pickup. On your phone is fine.
                 </p>
-                <p className="mt-2 text-sm text-white/70">
-                  Frost Peak is an affiliated partner of Vista Chase and Banff Elite.
-                </p>
               </>
             )}
           </div>

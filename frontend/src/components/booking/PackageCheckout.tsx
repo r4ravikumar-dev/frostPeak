@@ -737,9 +737,6 @@ export function PackageCheckout({
         <p className="mt-3 text-base text-slate-600">
           We&rsquo;ve emailed a confirmation and voucher for each day to {email.trim()}. Show the voucher to your guide at pickup.
         </p>
-        <p className="mt-2 text-sm text-slate-500">
-          Frost Peak is an affiliated partner of Vista Chase and Banff Elite.
-        </p>
         <ul className="mt-6 space-y-3 text-left">
           {confirmed.map((b, i) => (
             <li key={b.bookingReference} className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-obsidian-900/10 bg-alabaster px-4 py-3">

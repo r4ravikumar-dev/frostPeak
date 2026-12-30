@@ -1,50 +1,49 @@
 "use client";
 
-// Site footer: interactive and task-first, built from the booking sites studied for the
-// redesign (GetYourGuide, Viator, Expedia, Civitatis, Project Expedition) and premium brand
-// footers, in the Frost Peak brand (Ocean Teal night surface, Golden Summit accents):
-//   1. closing banner  photo card (parallax): find a tour / send an enquiry, quick call & email chips
-//   2. main            brand, live Canmore time, socials; link groups that are open
-//                      columns on desktop and accordions on phones
-//   3. trust row       booking promises
-//   4. wordmark        oversized "Frost Peak" revealed on scroll
-//   5. bottom bar      copyright, legal links, back to top
+// Frost Peak's own footer (2026-12-30), on a night-blue surface:
+//   1. talk band   "Talk to a local": phone, email and the live Canmore time in three columns
+//   2. main        brand and one line; Tours, Help and Follow columns
+//   3. promises    one quiet line of booking promises
+//   4. bottom bar  copyright, legal links, back to top
+// Task pages (checkout, sign-in, account) skip the talk band.
 // Not a <footer> landmark: AppShell renders it inside <main>, where contentinfo isn't allowed.
 // Bottom padding keeps the last links clear of the floating concierge and phone booking bar.
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
-import { BrandLogo } from "@/components/brand/BrandMark";
 import Link from "next/link";
-import { ArrowRight, ArrowUp, CalendarCheck, ChevronDown, Clock, Mail, MapPin, Phone, Search, ShieldCheck } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Clock, Mail, Phone } from "lucide-react";
+import { BrandMark } from "@/components/brand/BrandMark";
+import { EMAIL, PHONE } from "@/lib/contact";
 
-// nofollow: signed-in pages robots.txt blocks (My trips), so crawlers aren't sent there.
-/** `external` links (Google Reviews) open in a new tab. */
-type FooterLink = { label: string; href: string; nofollow?: boolean; external?: boolean };
+type FooterLink = { label: string; href: string };
 
 // Owner, 2026-12-29: the footer links only group tours, private tours, shuttles and contact
-// (plus the legal links in the bottom bar).
+// (plus the legal links).
 const GROUPS: { heading: string; links: FooterLink[] }[] = [
   {
-    heading: "Experiences",
+    heading: "Tours",
     links: [
       { label: "Group tours", href: "/shared-tours" },
       { label: "Private tours", href: "/private-tours" },
-      { label: "Moraine Lake shuttles", href: "/shuttles" },
+      { label: "Lake shuttles", href: "/shuttles" },
     ],
   },
   {
-    heading: "Contact",
-    links: [{ label: "Contact us", href: "/contact-us" }],
+    heading: "Help",
+    links: [
+      { label: "Contact us", href: "/contact-us" },
+      { label: "Send an enquiry", href: "/contact-us#enquiry" },
+      { label: "Cancellation policy", href: "/privacy-policy-frost-peak" },
+    ],
   },
 ];
 
+// Booking & Cancellation Policy, per kind of booking (lib/policy.ts).
 const PROMISES = [
-  // Booking & Cancellation Policy, per kind of booking (lib/policy.ts).
-  { icon: CalendarCheck, text: "Free cancellation: 24h shared tours & shuttles, 72h private tours" },
-  { icon: ShieldCheck, text: "Parks Canada licensed commercial operator" },
-  { icon: MapPin, text: "Hotel pickup in Banff & Canmore. Lake Louise pickup on selected tours." },
+  "Free cancellation up to 24h before group tours and shuttles, 72h before private tours",
+  "Parks Canada licensed commercial operator",
+  "Pickup in Banff and Canmore",
 ];
 
 const LEGAL: FooterLink[] = [
@@ -83,7 +82,7 @@ function CanmoreTime() {
     return () => window.clearInterval(t);
   }, []);
   return (
-    <p className="inline-flex items-center gap-2 rounded-none border border-obsidian-900/15 px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] text-obsidian-900/85">
+    <p className="inline-flex items-center gap-2 text-base font-light text-white">
       <span className="relative flex h-2 w-2" aria-hidden="true">
         <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -94,50 +93,7 @@ function CanmoreTime() {
   );
 }
 
-function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] }) {
-  const [open, setOpen] = useState(false);
-  const id = `footer-${heading.toLowerCase().replace(/\W+/g, "-")}`;
-  return (
-    <div className="border-b border-obsidian-900/10 lg:border-0">
-      {/* Phones: an accordion button. Desktop: a plain heading over an always-open list. */}
-      <h2 className="lg:mb-4">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center justify-between py-4 text-left text-base text-obsidian-900 lg:hidden"
-        >
-          {heading}
-          <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
-        </button>
-        <span className="hidden font-serif text-base italic tracking-wide text-summit-700 lg:block">{heading}</span>
-      </h2>
-      <ul id={id} className={`space-y-1 pb-4 lg:block lg:space-y-1.5 lg:pb-0 ${open ? "block" : "hidden"}`}>
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              rel={link.external ? "noopener noreferrer" : link.nofollow ? "nofollow" : undefined}
-              target={link.external ? "_blank" : undefined}
-              className="group inline-flex items-center gap-1.5 py-1 text-sm font-light tracking-wide text-obsidian-900/75 transition-colors hover:text-obsidian-900"
-            >
-              {link.label}
-              {link.external && <span className="sr-only"> (opens in a new tab)</span>}
-              <ArrowRight
-                className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                aria-hidden="true"
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// Task pages (checkout, sign-in, account, staff) keep a quiet footer: no promo banner or
-// wordmark pulling people away mid-task, as on the booking sites' checkout pages.
+// Task pages (checkout, sign-in, account, staff) keep a quiet footer.
 const TASK_PAGES = /^\/(book|login|register|account|admin|track\/|partners\/(login|dashboard)|booking\/)/;
 
 export function SiteFooter() {
@@ -151,151 +107,102 @@ export function SiteFooter() {
   };
 
   return (
-    <div className="bg-alabaster text-obsidian-900">
-      {/* 1. Closing banner */}
+    <div className="bg-[#101c26] text-white">
+      {/* 1. Talk band */}
       {!task && (
-      <div className="mx-auto max-w-7xl px-page pt-12 sm:pt-16">
-        <section
-          aria-labelledby="footer-plan-heading"
-          className="relative isolate overflow-hidden rounded-none border border-white/15 px-6 py-12 sm:px-12 sm:py-16"
-          data-reveal="clip"
-        >
-          <Image
-            src="/media/photos/bow-lake-dock-sunrise.webp"
-            alt="Bow Lake dock at sunrise"
-            fill
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="-z-10 object-cover"
-            data-parallax="10"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d]/85 via-[#0b0c0d]/65 to-[#0b0c0d]/20" />
-          <div className="max-w-xl">
-            <p className="text-xs uppercase tracking-[0.26em] text-summit-200">Your Rockies experience starts here</p>
-            <h2 id="footer-plan-heading" className="gs-h2 mt-3 text-balance text-white">
-              Where Will Your Journey Take You?
-            </h2>
-            <p className="mt-4 text-lg font-light leading-relaxed text-white/85">
-              Spectacular lakes, mountain roads and guides who make the day memorable. Find your Frost Peak experience or let us help
-              you choose.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#experiences" className="golden-summit-btn inline-flex h-12 items-center gap-2 rounded-none px-7">
-                <Search className="h-4 w-4" aria-hidden="true" />
-                Find a tour
-              </Link>
-              <Link
-                href="/contact-us#enquiry"
-                className="inline-flex h-12 items-center gap-2 rounded-none border border-white/30 bg-white/[0.06] px-6 gs-btn text-white backdrop-blur-md transition-colors hover:bg-white/15"
-              >
-                <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
-                Send an enquiry
-              </Link>
+        <section aria-labelledby="footer-talk" className="border-b border-white/10">
+          <div className="mx-auto grid max-w-7xl gap-10 px-page py-14 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] lg:items-end">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-white/55">Questions before you book?</p>
+              <h2 id="footer-talk" className="gs-h2 mt-3 text-white">Talk to a local</h2>
+              <p className="mt-3 max-w-sm text-sm font-light leading-relaxed text-white/70">Our team lives in Canmore and answers every message, usually within a day.</p>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Contact Frost Peak">
-              <li>
-                <a href="tel:+13688899988" className="inline-flex h-10 items-center gap-2 rounded-none border border-white/15 bg-white/[0.05] px-4 text-sm text-white backdrop-blur-md hover:border-white/35 hover:bg-white/10">
-                  <Phone className="h-4 w-4 text-summit-300" aria-hidden="true" />
-                  +1 (368) 889-9988
-                </a>
+            <ul className="grid gap-px bg-white/10 sm:grid-cols-3">
+              <li className="bg-[#101c26] p-5 sm:px-6">
+                <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/55"><Phone className="h-3.5 w-3.5" aria-hidden="true" />Call</p>
+                <a href={PHONE.href} className="mt-2 block text-base font-light text-white hover:underline hover:underline-offset-4">{PHONE.label}</a>
               </li>
-              <li>
-                <a href="mailto:support@frostpeaktours.com" className="inline-flex h-10 items-center gap-2 rounded-none border border-white/15 bg-white/[0.05] px-4 text-sm text-white backdrop-blur-md hover:border-white/35 hover:bg-white/10">
-                  <Mail className="h-4 w-4 text-summit-300" aria-hidden="true" />
-                  support@frostpeaktours.com
-                </a>
+              <li className="bg-[#101c26] p-5 sm:px-6">
+                <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/55"><Mail className="h-3.5 w-3.5" aria-hidden="true" />Email</p>
+                <a href={`mailto:${EMAIL}`} className="mt-2 block break-all text-base font-light text-white hover:underline hover:underline-offset-4">{EMAIL}</a>
+              </li>
+              <li className="bg-[#101c26] p-5 sm:px-6">
+                <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/55"><Clock className="h-3.5 w-3.5" aria-hidden="true" />Local time</p>
+                <div className="mt-2"><CanmoreTime /></div>
               </li>
             </ul>
           </div>
         </section>
-      </div>
       )}
 
       {/* 2. Main */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-page py-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,3fr)] lg:gap-14">
-        <div className="min-w-0 max-w-md space-y-6">
-          <Link href="/" aria-label="Frost Peak home" className="inline-block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-500">
-            <BrandLogo variant="ink" height={84} alt="Frost Peak" />
+      <div className="mx-auto grid max-w-7xl gap-12 px-page py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div className="max-w-sm sm:col-span-2 lg:col-span-1">
+          <Link href="/" aria-label="Frost Peak home" className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <BrandMark size={40} variant="white" alt="" />
+            <span className="flex flex-col leading-none" aria-hidden="true">
+              <span className="text-[17px] font-medium uppercase tracking-[0.32em]">Frost Peak</span>
+              <span className="mt-1.5 text-[10px] font-light uppercase tracking-[0.36em] text-white/60">Canadian Rockies</span>
+            </span>
           </Link>
-          <p className="text-base font-light leading-relaxed text-obsidian-900/75">
-            Small-group, private and shuttle tours of Banff and the Canadian Rockies, run from Canmore by local guides since 2018.
+          <p className="mt-6 text-sm font-light leading-relaxed text-white/70">
+            Group, private and shuttle days in Banff, Yoho and along the Icefields Parkway, from Canmore.
           </p>
-          <CanmoreTime />
-          <ul className="flex gap-2" aria-label="Frost Peak on social media">
+        </div>
+        {GROUPS.map((g) => (
+          <nav key={g.heading} aria-label={g.heading}>
+            <h2 className="text-[11px] uppercase tracking-[0.3em] text-white/55">{g.heading}</h2>
+            <ul className="mt-4 space-y-2.5">
+              {g.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm font-light text-white/85 hover:text-white hover:underline hover:underline-offset-4">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+        <div>
+          <h2 className="text-[11px] uppercase tracking-[0.3em] text-white/55">Follow</h2>
+          <ul className="mt-4 space-y-2.5">
             {SOCIALS.map((s) => (
               <li key={s.name}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.name} (opens in a new tab)`}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-obsidian-900/15 text-obsidian-900/80 transition-all duration-300 hover:border-summit-200 hover:bg-summit-200 hover:text-obsidian-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-300"
-                >
-                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
-                    <path d={s.path} />
-                  </svg>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-light text-white/85 hover:text-white hover:underline hover:underline-offset-4">
+                  {s.name}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <nav aria-label="Footer" className="grid border-t border-obsidian-900/10 lg:grid-cols-2 lg:gap-8 lg:border-0">
-          {GROUPS.map((g) => (
-            <LinkGroup key={g.heading} heading={g.heading} links={g.links} />
-          ))}
-        </nav>
       </div>
 
-      {/* 3. Trust: promises as three equal columns */}
+      {/* 3. Promises */}
       <div className="mx-auto max-w-7xl px-page">
-        <ul className="grid gap-px overflow-hidden rounded-none border border-obsidian-900/10 bg-obsidian-900/[0.04] sm:grid-cols-3" aria-label="Booking with Frost Peak">
-          {PROMISES.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-3.5 bg-white px-5 py-5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-obsidian-900/15 text-summit-700">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-sm leading-snug text-obsidian-900/85">{text}</span>
+        <ul className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs leading-relaxed text-white/60 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Booking with Frost Peak">
+          {PROMISES.map((t) => (
+            <li key={t} className="flex items-center gap-2">
+              <span className="h-1 w-1 shrink-0 rounded-full bg-white/40" aria-hidden="true" />
+              {t}
             </li>
           ))}
         </ul>
-        <div className="h-8" />
-        <div className="border-t border-obsidian-900/10" />
       </div>
 
-      {/* 4. Wordmark */}
-      {!task && (
-      <div className="overflow-hidden" aria-hidden="true">
-        <p
-          className="mx-auto max-w-7xl select-none whitespace-nowrap px-page pt-8 text-center font-serif text-[16vw] font-light leading-none tracking-tight text-transparent [-webkit-background-clip:text] [background-clip:text] [background-image:linear-gradient(180deg,rgba(243,238,231,0.16),rgba(243,238,231,0.02))] lg:text-[12.5rem]"
-          data-reveal
-        >
-          Frost Peak
-        </p>
-      </div>
-      )}
-
-      {/* 5. Bottom bar */}
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-page pb-[calc(6.5rem+var(--vc-bottom-bar-h,0px))] pt-6 lg:flex-row lg:items-center lg:justify-between">
-        <p className="text-sm text-obsidian-900/70">
-          © {year} Frost Peak Tours Ltd. · Prices in CAD
-        </p>
-        <div className="flex flex-col items-end gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-x-6 sm:gap-y-3">
-          <ul className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm">
+      {/* 4. Bottom bar */}
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/10 px-page pb-[calc(6.5rem+var(--vc-bottom-bar-h,0px))] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-white/60">© {year} Frost Peak Tours Ltd. · Prices in CAD</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             {LEGAL.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="text-obsidian-900/70 hover:text-obsidian-900 hover:underline hover:underline-offset-4">
-                  {link.label}
-                </Link>
+                <Link href={link.href} className="text-white/70 hover:text-white hover:underline hover:underline-offset-4">{link.label}</Link>
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={toTop}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-none border border-obsidian-900/15 px-4 text-xs uppercase tracking-[0.14em] text-obsidian-900/85 transition-colors hover:border-obsidian-900/40 hover:text-obsidian-900 self-end ml-auto"
-          >
-            <ArrowUp className="h-4 w-4" aria-hidden="true" />
-            Back to top
+          <button type="button" onClick={toTop} className="inline-flex h-9 items-center gap-2 border border-white/20 px-3.5 text-[11px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-white/50 hover:text-white">
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            Top
           </button>
         </div>
       </div>

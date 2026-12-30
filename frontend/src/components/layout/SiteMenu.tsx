@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { BrandWordmark } from "@/components/brand/BrandMark";
 import { EMAIL, PHONE } from "@/lib/contact";
 import { TOUR_LINEUP, type CustomTourKind } from "@/lib/customTours";
@@ -304,7 +304,7 @@ export function SiteMenu() {
             </ul>
           </div>
 
-          {/* Bottom row: phone, email, concierge */}
+          {/* Bottom row: phone, email */}
           <div className="flex flex-wrap items-center gap-x-7 gap-y-1 border-t border-obsidian-900/10 px-5 py-3 text-sm text-obsidian-900/75 sm:px-10 lg:px-14">
             <a href={PHONE.href} className="inline-flex h-11 items-center gap-2 whitespace-nowrap hover:text-obsidian-900">
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -314,10 +314,6 @@ export function SiteMenu() {
               <Mail className="h-4 w-4" aria-hidden="true" />
               {EMAIL}
             </a>
-            <Link href="/concierge" className="inline-flex h-11 items-center gap-2 whitespace-nowrap hover:text-obsidian-900">
-              <Sparkles className="h-4 w-4 text-summit-700" aria-hidden="true" />
-              AI Concierge
-            </Link>
           </div>
         </nav>
       </dialog>

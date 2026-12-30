@@ -72,7 +72,7 @@ export function reviewsLabel(tour: TourWithAvailability) {
 /** Whether a departure can take this party. */
 /** Readable category names for chips and labels. */
 export const CATEGORY_LABEL: Record<string, string> = {
-  SHARED: "Shared tour",
+  SHARED: "Group tour",
   PRIVATE: "Private tour",
   SHUTTLE: "Shuttle",
   MULTIDAY: "Multi-Day Journey",

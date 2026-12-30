@@ -32,10 +32,10 @@ export function AnnouncementBar() {
       <div className="mx-auto flex min-h-9 max-w-7xl items-center gap-2.5 pl-4 pr-1 text-xs sm:text-[0.8125rem] lg:pl-9 lg:pr-5">
         <Info className="hidden h-3.5 w-3.5 shrink-0 text-summit-400 sm:block" aria-hidden="true" />
         <p className="min-w-0 flex-1 py-1 leading-snug text-white/90">
-          Moraine Lake Road is closed to private cars<span className="hidden sm:inline">; Lake Louise parking is limited. Book ahead.</span>
+          Moraine Lake is reached only by shuttle or tour<span className="hidden sm:inline">, and summer seats go early.</span>
           <span className="sm:hidden">.</span>{" "}
           <Link href="/shuttles#departures" className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-summit-200 underline decoration-summit-200/50 underline-offset-4 hover:decoration-summit-200">
-            View Departures
+            Shuttle times
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </Link>
         </p>

@@ -197,16 +197,16 @@ export default async function ShuttlesPage() {
               </li>
             </ol>
           </nav>
-          <p className="mb-4 text-xs uppercase tracking-[0.26em] text-summit-200 motion-safe:animate-[fadeUp_800ms_ease-out]">Two Iconic Lakes. One Easy Booking.</p>
+          <p className="mb-4 text-xs uppercase tracking-[0.26em] text-summit-200 motion-safe:animate-[fadeUp_800ms_ease-out]">Moraine Lake · Lake Louise · June 1 – October 12</p>
           <h1 className="gs-h1 mx-auto max-w-4xl text-balance text-white motion-safe:animate-[fadeUp_900ms_ease-out]">
             Moraine Lake &amp; Lake Louise Shuttle
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-white/85 motion-safe:animate-[fadeUp_1100ms_ease-out]">
-            Visit both lakes with convenient pickups in Banff, Canmore and Lake Louise Village. Choose your departure, enjoy time to explore
-            independently and leave the driving to us.
+            One seat, both lakes. Board in Canmore, Banff or Lake Louise Village, explore each lake on your own, and ride back on a fixed
+            schedule. No parking, no road closures to worry about.
           </p>
           <a href="#departures" className="golden-summit-btn mt-7 inline-flex h-12 items-center gap-2 rounded-none px-7 motion-safe:animate-[fadeUp_1300ms_ease-out]">
-            Choose Your Departure
+            See departure times
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <p className="mt-6 text-sm text-white/85">Both Lakes Included · Round-Trip Transportation · Small Groups</p>
@@ -220,13 +220,12 @@ export default async function ShuttlesPage() {
       {/* Choose your lake day */}
       <section id="departures" aria-labelledby="lake-day-heading" className="scroll-mt-32 mx-auto max-w-7xl px-page py-16 sm:py-20">
         <div className="mx-auto mb-10 max-w-3xl text-center" data-reveal>
-          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Choose your lake day</p>
+          <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Departure board</p>
           <h2 id="lake-day-heading" className="gs-h2 text-balance text-obsidian-900">
-            Two Lakes. A Departure That Fits.
+            Sunrise, mid-morning or afternoon
           </h2>
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            Start early or explore later in the day. Every departure visits Moraine Lake and Lake Louise, with round-trip transportation and time to
-            enjoy each lake independently.
+            Every departure stops at Moraine Lake and Lake Louise and brings you back to where you boarded.
           </p>
           <p className="mt-3 text-base text-slate-600">Choose your date and pickup location to see available departures.</p>
           <p className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm text-obsidian-900">
@@ -303,81 +302,67 @@ export default async function ShuttlesPage() {
         </div>
       </section>
 
-      {/* Included + how it works */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-page py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
-        <div data-reveal>
-          <h2 className="gs-h2 text-obsidian-900">What&rsquo;s included</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {INCLUDED.map((i) => (
-              <li key={i} className="flex items-start gap-2.5 text-base text-slate-700">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
-                {i}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-base text-slate-600">
-            Listed pickup points only in Canmore, Banff and Lake Louise (Samson Mall) — custom pickup addresses are not available.{" "}
-            <Link href="/pickup-finder" className="text-ocean-700 underline underline-offset-2">
-              Find your nearest pickup
-            </Link>
-            .
-          </p>
-        </div>
-        <div>
-          <h2 className="gs-h2 text-obsidian-900" data-reveal>
-            How it works
-          </h2>
-          <ol className="mt-6 space-y-3" data-stagger>
+      {/* Your lake morning, step by step + what the fare covers */}
+      <section aria-labelledby="shuttle-steps-heading" className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-page">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">How the shuttle works</p>
+          <h2 id="shuttle-steps-heading" className="gs-h2 mt-3 text-obsidian-900">Your lake day, step by step</h2>
+          <ol className="mt-10 grid border-t border-obsidian-900/15 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ icon: Icon, title, body }, i) => (
-              <li key={title} className="flex items-start gap-4 rounded-none border border-obsidian-900/12 bg-white p-5">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-obsidian-950 text-summit-200">
+              <li key={title} className="border-b border-obsidian-900/10 py-7 sm:pr-8 lg:border-b-0 lg:border-r lg:px-7 lg:first:pl-0 lg:last:border-r-0">
+                <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-summit-700">
                   <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-base text-obsidian-900">
-                    {i + 1}. {title}
-                  </span>
-                  <span className="block text-sm text-slate-600">{body}</span>
-                </span>
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-3 font-serif text-xl font-light text-obsidian-900">{title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-obsidian-900/70">{body}</p>
               </li>
             ))}
           </ol>
+          <div className="mt-12 bg-[#f7f4ef] p-6 sm:p-8">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Your fare covers</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {INCLUDED.map((i) => (
+                <li key={i} className="inline-flex items-center gap-2 border border-obsidian-900/12 bg-white px-3.5 py-2 text-sm text-obsidian-900/85">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-obsidian-900/65">Listed pickup points only, in Canmore, Banff and Lake Louise Village (Samson Mall). Custom addresses aren&rsquo;t available on the shuttle.</p>
+          </div>
         </div>
       </section>
 
-      {/* Important shuttle information */}
-      <section aria-labelledby="shuttle-info-heading" className="border-t border-obsidian-900/10 bg-alabaster-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-page">
-          <div className="mb-10 max-w-2xl">
-            <p className="mb-2 text-xs uppercase tracking-[0.26em] text-obsidian-700">Before you book</p>
-            <h2 id="shuttle-info-heading" className="gs-h2 text-obsidian-900">
-              Important shuttle information
-            </h2>
+      {/* Before you ride: rules as a two-column list */}
+      <section aria-labelledby="shuttle-info-heading" className="border-t border-obsidian-900/10 bg-[#f7f4ef] py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-page lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-16">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Good to know</p>
+            <h2 id="shuttle-info-heading" className="gs-h2 mt-3 text-obsidian-900">Before you ride</h2>
           </div>
-          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="divide-y divide-obsidian-900/10 border-y border-obsidian-900/10">
             {SHUTTLE_INFO.map((item) => (
-              <div key={item.title} className="rounded-none border border-obsidian-900/12 bg-white p-5">
-                <dt className="font-serif text-base font-medium text-obsidian-900">{item.title}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</dd>
+              <div key={item.title} className="grid gap-2 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8">
+                <dt className="text-[11px] uppercase tracking-[0.2em] text-obsidian-900">{item.title}</dt>
+                <dd className="text-sm leading-relaxed text-obsidian-900/70">{item.body}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* Frequently Asked Questions */}
-      <section aria-labelledby="shuttles-faq-heading" className="border-t border-obsidian-900/10 bg-alabaster py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-page">
-          <div className="mb-10 text-center" data-reveal>
-            <p className="mb-3 text-xs uppercase tracking-[0.26em] text-obsidian-700">Need to know</p>
-            <h2 id="shuttles-faq-heading" className="gs-h2 text-balance text-obsidian-900">
-              Frequently Asked Questions
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base text-slate-600">
-              Everything you need to know about access, pickups, schedules, and riding the Frost Peak lake shuttles.
+      {/* Questions */}
+      <section aria-labelledby="shuttles-faq-heading" className="border-t border-obsidian-900/10 bg-white py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-page lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-16">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-obsidian-900/60">Questions</p>
+            <h2 id="shuttles-faq-heading" className="gs-h2 mt-3 text-balance text-obsidian-900">Shuttle questions</h2>
+            <p className="mt-4 text-sm text-obsidian-900/65">
+              Something not covered? <Link href="/contact-us#enquiry" className="underline underline-offset-4 hover:text-obsidian-900">Ask our Canmore team</Link>.
             </p>
           </div>
-          <div data-reveal>
+          <div>
             <FaqBrowser compact topics={[]} items={SHUTTLE_FAQS.map((f) => ({ ...f, topic: "" }))} />
           </div>
         </div>

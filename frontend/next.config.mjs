@@ -74,7 +74,15 @@ const nextConfig = {
       { source: '/four-day-rockies-and-jasper', destination: '/private-tours', permanent: false },
       { source: '/customise-your-itinerary', destination: '/contact-us', permanent: false },
       { source: '/affiliates', destination: '/', permanent: false },
-      { source: '/gallery', destination: '/about-us', permanent: false },
+      { source: '/gallery', destination: '/', permanent: false },
+      // Owner, 2026-12-30: Vista Chase-copy pages go home (About, FAQ, pickup finder, destinations, AI concierge).
+      { source: '/about-us', destination: '/', permanent: false },
+      { source: '/faq', destination: '/', permanent: false },
+      { source: '/pickup-finder', destination: '/', permanent: false },
+      { source: '/destinations', destination: '/', permanent: false },
+      { source: '/destinations/:path*', destination: '/', permanent: false },
+      { source: '/concierge', destination: '/', permanent: false },
+      { source: '/concierge/:path*', destination: '/', permanent: false },
       { source: '/blog', destination: '/', permanent: false },
       { source: '/blog-post/:slug', destination: '/', permanent: false },
     ];
