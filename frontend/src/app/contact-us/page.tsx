@@ -1,11 +1,11 @@
 // Contact, structured like the help pages of the booking sites studied: photo hero, the fastest
-// ways to reach us first (call, email, AI concierge, office), then the message form, then
+// ways to reach us first (call, email, office), then the message form, then
 // self-serve shortcuts. "Request this tour" links land here with the tour and party size filled.
 
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ChevronRight, HelpCircle, Mail, MapPin, Mountain, Phone, Sparkles, Ticket } from "lucide-react";
+import { ArrowRight, ChevronRight, HelpCircle, Mail, MapPin, Mountain, Phone, Ticket } from "lucide-react";
 import { EMAIL, PHONE } from "@/lib/contact";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { TWO_DAY_PACKAGE } from "@/lib/sharedTours";
@@ -164,13 +164,13 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
             >
               Send an enquiry
             </a>
-            <Link
-              href="/concierge"
+            <a
+              href={PHONE.href}
               className="inline-flex h-12 items-center justify-center gap-2 border border-obsidian-900/25 px-8 gs-btn text-obsidian-900 transition-colors hover:border-obsidian-900"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              Ask the AI concierge
-            </Link>
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Call {PHONE.label}
+            </a>
           </div>
         </div>
         <div className="relative aspect-[4/5] max-h-[40rem] w-full overflow-hidden bg-obsidian-950 sm:aspect-[3/2] lg:aspect-[4/5]">
