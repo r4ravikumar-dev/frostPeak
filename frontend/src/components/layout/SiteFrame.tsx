@@ -14,7 +14,6 @@ import * as stylex from "@stylexjs/stylex";
 import { TopNav } from "@astryxdesign/core/TopNav";
 import { User } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { isHeroPath } from "@/lib/heroPages";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteMenu } from "@/components/layout/SiteMenu";
@@ -49,7 +48,6 @@ const styles = stylex.create({
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHeroPage = isHeroPath(pathname);
   const isConcierge = pathname === "/concierge" || pathname?.startsWith("/concierge/");
 
   // Lock document and body overflow on concierge to enforce full 100vh app shell without page-level scrollbars
@@ -64,15 +62,11 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
     }
   }, [isConcierge]);
 
-  // A hero page whose hero didn't render (a 404 under /destinations/…) keeps the solid header.
+  // Owner, 2026-12-30 (like gulfstream.com): the header is always solid white, never transparent over
+  // a photo hero, so pages never get data-hero-page (globals.css keeps those rules unused).
   useEffect(() => {
-    const root = document.documentElement;
-    if (isHeroPage && document.querySelector("[data-nav-hero]")) {
-      root.setAttribute("data-hero-page", "true");
-    } else {
-      root.removeAttribute("data-hero-page");
-    }
-  }, [isHeroPage, pathname]);
+    document.documentElement.removeAttribute("data-hero-page");
+  }, [pathname]);
 
   // The header is sticky, so anything scrolled into view under it would be hidden. Reserve its
   // height as scroll padding: focused elements and #anchors then land below the header
