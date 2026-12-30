@@ -3,7 +3,8 @@
 // Site frame on the Astryx `shell-top-nav` template, in Frost Peak's own layout (2026-12-30):
 //   left    the Frost Peak mark and name, linking home
 //   1024px+ Group tours, Private tours, Lake shuttles beside it, and Contact on the right
-//   right   My trips (icon), a Book now button, and below 1024px the Menu button (SiteMenu)
+//   left    the Menu button (SiteMenu) before the brand, at every width
+//   right   My trips (icon) and a Book now button
 //   all widths: footer columns reflow through Grid minWidth; page margin from px-page
 
 import { useEffect } from "react";
@@ -188,6 +189,10 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               <>
                 {/* Frost Peak's own bar (2026-12-30): brand on the left, the ways to travel beside it
                   from 1024px, Contact / My trips / Book now / Menu on the right. */}
+                {/* Menu button on the far left at every width, like gulfstream.com (owner, 2026-12-30). */}
+                <span className="mr-2 sm:mr-4">
+                  <SiteMenu />
+                </span>
                 <Link
                   href="/"
                   aria-label="Frost Peak home"
@@ -243,9 +248,6 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               <Link href={BOOK_HREF} onClick={handleBookClick} className="vc-book-cta ml-2 inline-flex max-sm:hidden">
                 Book now
               </Link>
-              <span className="ml-1 lg:hidden">
-                <SiteMenu />
-              </span>
               </>
             }
           />
