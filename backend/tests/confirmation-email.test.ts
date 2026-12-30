@@ -194,6 +194,6 @@ describe("multi-day trips", () => {
     expect(res.status).toBe(200);
     expect(res.body.booking.trip).toMatchObject({ title: "Three-Day Rockies Discovery", reference: refs[1], day: 2 });
     expect(res.body.booking.trip.days.map((d: { bookingReference: string }) => d.bookingReference)).toEqual([refs[1], refs[2], refs[0]]);
-    expect(res.body.booking.trip.days[0].voucherPath).toMatch(/^\/booking\/VC-.+\/voucher\?t=/);
+    expect(res.body.booking.trip.days[0].voucherPath).toMatch(/^\/booking\/FP-.+\/voucher\?t=/);
   });
 });

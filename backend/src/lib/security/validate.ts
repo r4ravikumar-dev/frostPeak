@@ -20,6 +20,6 @@ export const emailSchema = z.string().trim().toLowerCase().email().max(254);
 export const referenceSchema = z
   .string()
   .trim()
-  .regex(/^VC-[A-Z0-9-]{4,24}$/i, "Not a booking reference")
+  .regex(/^(?:FP|VC)-[A-Z0-9-]{4,24}$/i, "Not a booking reference")
   .max(32)
   .transform((v) => v.toUpperCase());

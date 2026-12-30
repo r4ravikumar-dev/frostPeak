@@ -167,7 +167,7 @@ export const AGENT_TOOL_DEFINITIONS: ToolDefinitionMetadata[] = [
     inputSchema: {
       type: "object",
       properties: {
-        pnr_code: { type: "string", description: "Booking reference (e.g. VC-2026-89412)." },
+        pnr_code: { type: "string", description: "Booking reference (e.g. FP-2026-89412)." },
         email_or_phone: { type: "string", description: "Customer's email or phone matching booking." },
       },
       required: ["pnr_code", "email_or_phone"],
@@ -696,7 +696,7 @@ export class AgentToolExecutor {
         // Generate Stripe payment intent via payment provider
         const paymentProvider = getPaymentProvider();
         const amountCents = Math.round(hold.totalCad * 100);
-        const bookingRef = `VC-HOLD-${hold.holdId.slice(-6).toUpperCase()}`;
+        const bookingRef = `FP-HOLD-${hold.holdId.slice(-6).toUpperCase()}`;
 
         let clientSecret = "";
         try {

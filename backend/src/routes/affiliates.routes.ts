@@ -366,7 +366,7 @@ const requestSchema = z
     category: z.enum(REQUEST_CATEGORIES),
     subject: z.string().trim().min(3, "Add a short subject").max(150),
     details: z.string().trim().min(10, "Tell us what should change (at least 10 characters)").max(4000),
-    bookingReference: z.string().trim().max(40).regex(/^[A-Za-z0-9-]*$/, "Use the booking reference, like VC-2026-1A2B3C4D").optional().or(z.literal("")),
+    bookingReference: z.string().trim().max(40).regex(/^[A-Za-z0-9-]*$/, "Use the booking reference, like FP-2026-1A2B3C4D").optional().or(z.literal("")),
   })
   .strict();
 

@@ -160,7 +160,7 @@ export function PartnerRequests() {
             maxLength={40}
             value={bookingReference}
             onChange={(e) => setBookingReference(e.target.value.replace(/\s+/g, ""))}
-            placeholder="VC-2026-1A2B3C4D"
+            placeholder="FP-2026-1A2B3C4D"
             aria-invalid={!!errors.bookingReference}
           />
           {errors.bookingReference && <p className="text-xs text-red-700">{errors.bookingReference}</p>}

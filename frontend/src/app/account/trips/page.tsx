@@ -708,7 +708,7 @@ export default function MyTripsPage() {
                   <span className="mb-1.5 block text-sm text-slate-700">Booking reference</span>
                   <input
                     type="text"
-                    placeholder="VC-2026-98412"
+                    placeholder="FP-2026-98412"
                     value={searchRef}
                     onChange={(e) => setSearchRef(e.target.value)}
                     required

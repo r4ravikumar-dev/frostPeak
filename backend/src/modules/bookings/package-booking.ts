@@ -503,11 +503,11 @@ export async function failPackagePayment(references: string[], reason: string) {
   return ended;
 }
 
-/** "VC-1,VC-2" from the intent's metadata, at most a handful of well-formed references. */
+/** "FP-1,FP-2" from the intent's metadata, at most a handful of well-formed references. */
 export function packageReferences(raw: string | undefined | null): string[] {
   return (raw ?? "")
     .split(",")
     .map((r) => r.trim())
-    .filter((r) => /^VC-\d{4}-[A-F0-9]{8}$/.test(r))
+    .filter((r) => /^(FP|VC)-\d{4}-[A-F0-9]{8}$/.test(r))
     .slice(0, 5);
 }

@@ -122,17 +122,17 @@ describe("page overrides", () => {
   });
 
   it("needs a confirmation to noindex a key page, and noindex pages leave the sitemap", async () => {
-    const tour = await prisma.tour.findFirstOrThrow({ where: { category: "SHARED" } });
-    const id = await pageId(`/${tour.slug}`);
+    const key = "/shuttles";
+    const id = await pageId(key);
     const refused = await as(admin).patch(`/api/seo/admin/pages/${id}`, { robotsIndex: false });
     expect(refused.status).toBe(409);
     const ok = await as(admin).patch(`/api/seo/admin/pages/${id}`, { robotsIndex: false, confirmNoindex: true });
     expect(ok.status).toBe(200);
     let sitemap = (await request(app).get("/api/seo/public/sitemap")).body.entries.map((e: { path: string }) => e.path);
-    expect(sitemap).not.toContain(`/${tour.slug}`);
+    expect(sitemap).not.toContain(key);
     await as(admin).patch(`/api/seo/admin/pages/${id}`, { robotsIndex: true });
     sitemap = (await request(app).get("/api/seo/public/sitemap")).body.entries.map((e: { path: string }) => e.path);
-    expect(sitemap).toContain(`/${tour.slug}`);
+    expect(sitemap).toContain(key);
   });
 
   it("hides overrides while a page is unpublished", async () => {
@@ -287,12 +287,15 @@ describe("sitemap and llms.txt", () => {
     const entries: { path: string; lastModified: string | null }[] = (await request(app).get("/api/seo/public/sitemap")).body.entries;
     const paths = entries.map((e) => e.path);
     expect(paths).toContain("/");
-    expect(paths).toContain("/destinations/moraine-lake");
+    // Frost Peak lists its own tour pages; destinations, blog posts and the Vista Chase pages
+    // redirect home on the website (2026-12-30), so they aren't listed.
+    expect(paths).toContain("/group-tours/columbia-icefield");
+    expect(paths).not.toContain("/destinations/moraine-lake");
     for (const p of ["/login", "/register", "/book", "/search", "/partners/dashboard", "/cancellation-policy"]) expect(paths).not.toContain(p);
     // lastmod only where the content's real change date is known; never the time of the request.
     expect(entries.every((e) => e.lastModified === null || !Number.isNaN(Date.parse(e.lastModified)))).toBe(true);
     expect(entries.find((e) => e.path === "/")?.lastModified).toBeNull();
-    for (const p of ["/two-day-rockies-explorer", "/three-day-rockies-discovery", "/four-day-rockies-and-jasper"]) expect(paths).toContain(p);
+    for (const p of ["/two-day-rockies-explorer", "/three-day-rockies-discovery", "/four-day-rockies-and-jasper", "/about-us", "/faq"]) expect(paths).not.toContain(p);
   });
 
   it("serves llms.txt only once switched on, with the saved pages", async () => {

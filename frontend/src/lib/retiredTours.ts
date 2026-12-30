@@ -7,15 +7,18 @@
 // (BUILT_IN_REDIRECTS in backend/src/modules/seo/seo.redirects.ts), which the middleware applies
 // first; this list is the fallback if the API can't be reached.
 export const RETIRED_TOUR_REDIRECTS: Record<string, string> = {
-  "shared-tours-heart-of-banff": "/banff-highlights-tour",
-  "shared-tours-banff-yoho": "/banff-highlights-tour",
-  "banff-yoho-custom-private-tour": "/banff-private-tour",
-  "jasper-custom-private-tour": "/icefields-jasper-private-tour",
+  "shared-tours-heart-of-banff": "/group-tours/banff-lake-louise-moraine-lake",
+  "shared-tours-banff-yoho": "/group-tours/banff-lake-louise-moraine-lake",
+  "banff-yoho-custom-private-tour": "/private-tours/banff-lake-louise",
+  "jasper-custom-private-tour": "/private-tours/icefields-parkway",
   // Owner, 25 Nov 2026: the winter tours are off the website again; both go to the shared Icefield tour.
-  "winter-special": "/shared-tours-icefields-jasper",
-  "winter-signature-private-tour": "/shared-tours-icefields-jasper",
-  "open-top-touring-tickets": "/banff-highlights-tour",
-  "banff-upper-hot-springs-tickets": "/destinations/banff-national-park",
+  "winter-special": "/group-tours/columbia-icefield",
+  "winter-signature-private-tour": "/group-tours/columbia-icefield",
+  "open-top-touring-tickets": "/group-tours/banff-lake-louise-moraine-lake",
+  "banff-upper-hot-springs-tickets": "/",
+  // Owner, 2026-12-30: Vista Chase's own products, replaced by Frost Peak's Group 1 and Private 1.
+  "banff-highlights-tour": "/group-tours/banff-lake-louise-moraine-lake",
+  "banff-private-tour": "/private-tours/banff-lake-louise",
 };
 
 /**

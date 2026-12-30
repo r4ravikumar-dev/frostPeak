@@ -52,7 +52,7 @@ export const FALLBACK_TOURS: TourWithAvailability[] = ([
     category: "SHARED",
     durationHours: 10,
     summary:
-      "TripAdvisor #6 Best Experience in Canada. Moraine Lake & Lake Louise access (subject to conditions), small group, complimentary hot drinks, and local expert guide.",
+      "Moraine Lake & Lake Louise access (subject to conditions), small group, complimentary hot drinks, and local expert guide.",
     description:
       "Experience the Canadian Rockies in an intimate small-group setting. Travel with licensed commercial access toward the Moraine Lake shoreline (subject to road closures and Parks Canada operating conditions), Valley of the Ten Peaks, Lake Louise, Bow Falls, Castle Mountain, and Johnston Canyon.",
     inclusions: [

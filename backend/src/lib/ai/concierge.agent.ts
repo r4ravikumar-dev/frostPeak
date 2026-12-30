@@ -208,7 +208,7 @@ const CUSTOMER_TOOLS: Anthropic.Tool[] = [
   },
   {
     name: "lookup_booking",
-    description: "Look up a booking directly from Bókun or local records: tour, date, time, pickup, status, passenger breakdown, notes, voucher. Requires the booking reference (VC-...) or Bókun confirmation code (e.g. FrostPeak-108972148) and the booking email.",
+    description: "Look up a booking directly from Bókun or local records: tour, date, time, pickup, status, passenger breakdown, notes, voucher. Requires the booking reference (FP-...) or Bókun confirmation code (e.g. FrostPeak-108972148) and the booking email.",
     input_schema: {
       type: "object",
       properties: { bookingReference: { type: "string" }, customerEmail: { type: "string" } },

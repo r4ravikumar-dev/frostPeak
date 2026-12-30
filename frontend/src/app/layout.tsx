@@ -18,7 +18,7 @@ import { BUSINESS_ADDRESS, BUSINESS_TELEPHONE, DEFAULT_SHARE_IMAGE, ORGANIZATION
 export const metadata: Metadata = {
   title: "Frost Peak | Luxury Private Tours & Shuttles in Banff & Rockies",
   description:
-    "Banff's premier tour operator. TripAdvisor #6 Best Experience in Canada. Moraine Lake & Lake Louise shuttles, luxury private SUV tours & multi-day packages.",
+    "Frost Peak: small-group and private day tours in Banff, Yoho and along the Icefields Parkway, and Moraine Lake & Lake Louise shuttles from Banff and Canmore.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.frostpeaktours.com"),
   // Browser icons: the gold horse emblem, served by the backend (backend/media/brand).
   icons: {

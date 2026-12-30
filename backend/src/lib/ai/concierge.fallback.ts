@@ -47,7 +47,7 @@ type State = SessionState & {
 };
 type Reply = { message: string; data?: Record<string, unknown>; checkoutUrl?: string; hasSafetyRefusal?: boolean };
 
-const REFERENCE = /\bVC-\d{4}-[A-Z0-9]{4,}\b/i;
+const REFERENCE = /\b(?:FP|VC)-\d{4}-[A-Z0-9]{4,}\b/i;
 const EMAIL = /[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}/i;
 
 const money = (cents: number, currency = "CAD") => `${currency} $${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
@@ -552,7 +552,7 @@ export async function answerWithoutModel(messages: ChatMessage[], previous: Stat
       state.topic = wantsTracking ? "track" : "lookup";
       const reference = refInText ?? state.bookingReference;
       if (reference) state.bookingReference = reference;
-      if (!reference) return { message: "Please send your booking reference (it looks like VC-2026-XXXXXXXX, on your confirmation email) and the email address you booked with." };
+      if (!reference) return { message: "Please send your booking reference (it looks like FP-2026-XXXXXXXX, on your confirmation email) and the email address you booked with." };
       const email = emailInText ?? userTurns.map((m) => m.content.match(EMAIL)?.[0]).filter(Boolean).at(-1);
       if (!email) return { message: `Thanks. What email address did you book ${reference} with? I need both to show booking details.` };
       return booking(wantsTracking ? "track_vehicle" : "lookup_booking", reference, email, ctx);

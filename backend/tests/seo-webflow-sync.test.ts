@@ -98,7 +98,8 @@ describe("Webflow blog sync", () => {
     expect((await publicBlogPosts()).some((p) => p.path === page!.path)).toBe(true);
     expect(await publicGuide(`gondola-a-${tag}`, BLOG_PREFIX)).not.toBeNull();
     expect(await publicGuide(`gondola-draft-${tag}`, BLOG_PREFIX)).toBeNull();
-    expect((await sitemapEntries()).some((e) => e.path === page!.path)).toBe(true);
+    // The blog is off on Frost Peak (its posts redirect home, 2026-12-30), so posts stay out of the sitemap.
+    expect((await sitemapEntries()).some((e) => e.path === page!.path)).toBe(false);
   });
 
   it("makes no duplicates and no changes when run again", async () => {
@@ -196,13 +197,13 @@ describe("Webflow blog sync", () => {
     expect(await pageAt(`gondola-d-${tag}`)).toMatchObject({ status: "PUBLISHED" });
   });
 
-  it("respects the sitemap and index settings of synced posts", async () => {
+  it("keeps synced posts out of the sitemap while the blog is off (2026-12-30)", async () => {
     await prisma.seoPage.update({ where: { path: `${BLOG_PREFIX}gondola-d-${tag}` }, data: { sitemapInclude: false } });
     await prisma.seoPage.update({ where: { path: `${BLOG_PREFIX}gondola-e-${tag}` }, data: { robotsIndex: false } });
     const paths = new Set((await sitemapEntries()).map((e) => e.path));
     expect(paths.has(`${BLOG_PREFIX}gondola-d-${tag}`)).toBe(false);
     expect(paths.has(`${BLOG_PREFIX}gondola-e-${tag}`)).toBe(false);
-    expect(paths.has(`${BLOG_PREFIX}gondola-f-${tag}`)).toBe(true);
+    expect(paths.has(`${BLOG_PREFIX}gondola-f-${tag}`)).toBe(false);
   });
 });
 
