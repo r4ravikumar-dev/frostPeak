@@ -23,12 +23,6 @@ import { ReferralLinkKeeper } from "@/components/affiliate/ReferralLinkKeeper";
 import { PortalFrame, portalKindFor } from "@/components/layout/PortalFrame";
 
 const BOOK_HREF = "/#experiences";
-/** Shown beside Menu on wide screens. */
-const PRIMARY_LINKS = [
-  { label: "Group tours", href: "/shared-tours" },
-  { label: "Private tours", href: "/private-tours" },
-  { label: "Lake shuttles", href: "/shuttles" },
-];
 
 // The logo is centred over the whole bar (Bentley style), so the bar is its positioning context.
 // Side padding: 16px on phones and tablets, 36px from 1024px (desktop). The bar's contents stop
@@ -211,21 +205,8 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                 </Link>
                 {/* Holds the bar at its open height (globals.css: .vc-nav-spacer). */}
                 <span className="vc-nav-spacer" aria-hidden="true" />
-                <nav aria-label="Main sections" className="ml-8 hidden items-center gap-7 xl:flex">
-                  {PRIMARY_LINKS.map((l) => {
-                    const on = pathname === l.href || pathname?.startsWith(`${l.href}/`);
-                    return (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        aria-current={on ? "page" : undefined}
-                        className={`vc-nav-link inline-flex ${on ? "vc-nav-link-on" : ""}`}
-                      >
-                        {l.label}
-                      </Link>
-                    );
-                  })}
-                </nav>
+                {/* Owner, 2026-12-30: no section links beside Menu; Group tours, Private tours and Lake
+                  shuttles are in the Menu. */}
               </>
             }
             endContent={
