@@ -7,7 +7,7 @@ import { normalizePath } from "@/modules/seo/paths";
 import { activeRedirectMap } from "@/modules/seo/seo.redirects";
 import { publishedPageSchema } from "@/modules/seo/portal/schema";
 import { BLOG_PREFIX, GUIDE_PREFIX, NON_INDEXABLE_PATHS, STATIC_ROUTES, type CmsPrefix } from "@/modules/seo/static-routes";
-import { ON_SALE, REMOVED_TOUR_SLUGS } from "@/modules/tours/product-map";
+import { REMOVED_TOUR_SLUGS } from "@/modules/tours/product-map";
 import { webflowLocalMap } from "@/modules/seo/portal/images";
 
 const PUBLIC_FIELDS = {
@@ -201,10 +201,8 @@ export interface SitemapEntry {
  * checkout and search pages never are.
  */
 export async function sitemapEntries(): Promise<SitemapEntry[]> {
-  const [pages, tours, destinations, redirects] = await Promise.all([
+  const [pages, redirects] = await Promise.all([
     prisma.seoPage.findMany({ select: { path: true, status: true, robotsIndex: true, sitemapInclude: true, canonicalUrl: true, lastCrawl: true, sitemapPriority: true, updatedAt: true, dateModified: true, tour: { select: { updatedAt: true } } } }),
-    prisma.tour.findMany({ where: ON_SALE, select: { slug: true, updatedAt: true } }),
-    prisma.destination.findMany({ select: { slug: true, createdAt: true } }),
     activeRedirectMap(),
   ]);
   const excluded = new Set([...NON_INDEXABLE_PATHS, ...Object.keys(redirects), ...REMOVED_TOUR_SLUGS.map((s) => `/${s}`)]);
@@ -237,9 +235,10 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
   // /guides lists published guides; while there are none it's an empty page, so it stays out.
   const hasGuides = pages.some((p) => p.path.startsWith(GUIDE_PREFIX) && p.status === "PUBLISHED" && p.robotsIndex);
   for (const r of STATIC_ROUTES) if (r.indexable && (r.path !== "/guides" || hasGuides)) add(r.path, null, r.sitemapPriority ?? null);
-  for (const t of tours) add(`/${t.slug}`, null, 0.8);
-  for (const d of destinations) add(`/destinations/${d.slug}`, null, 0.6);
-  for (const p of pages) if (p.path.startsWith(GUIDE_PREFIX) || p.path.startsWith(BLOG_PREFIX)) add(p.path, p.dateModified ?? p.updatedAt, 0.5);
+  // 2026-12-30: every catalog tour URL now redirects (to its Frost Peak page in STATIC_ROUTES, or
+  // to /shuttles), and destinations, blog posts and guides redirect home (frontend next.config.mjs),
+  // so none of them is listed. Guides (written in the SEO portal) still are.
+  for (const p of pages) if (p.path.startsWith(GUIDE_PREFIX)) add(p.path, p.dateModified ?? p.updatedAt, 0.5);
   return [...out.values()].sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0) || a.path.localeCompare(b.path));
 }
 

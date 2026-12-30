@@ -96,7 +96,7 @@ export function TripSection({
           </p>
           <label className="block">
             <span className={labelCls}>Other days&rsquo; booking references</span>
-            <input value={others} onChange={(e) => setOthers(e.target.value)} placeholder="VC-2026-…, VC-2026-…" required className={field} />
+            <input value={others} onChange={(e) => setOthers(e.target.value)} placeholder="FP-2026-…, FP-2026-…" required className={field} />
           </label>
           <label className="block">
             <span className={labelCls}>Trip name</span>

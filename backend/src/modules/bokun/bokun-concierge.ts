@@ -152,7 +152,7 @@ export async function getBokunBookingDetails(
 
     if (localBooking?.bokunBookingId) {
       bokunCode = localBooking.bokunBookingId;
-    } else if (ref.toUpperCase().startsWith("VC-")) {
+    } else if (/^(FP|VC)-/i.test(ref)) {
       // Search Bókun by external reference
       const found = await findInBokun(client, ref);
       if (found?.code) bokunCode = found.code;

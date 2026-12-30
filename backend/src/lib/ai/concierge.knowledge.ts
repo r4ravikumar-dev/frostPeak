@@ -163,7 +163,7 @@ const TOPICS: Topic[] = [
     id: "voucher",
     patterns: [[/\b(voucher|confirmation (email|e-mail)|(didn.?t|did not|haven.?t|not) (get|got|receive\w*)|no email|e-?ticket)\b/, 2]],
     answer: () =>
-      "Your confirmation email has your voucher. If it hasn't arrived, check your spam folder or sign in to My trips (/account/trips) with the email you booked with. You can also send me your booking reference (VC-…) and email and I'll look it up.",
+      "Your confirmation email has your voucher. If it hasn't arrived, check your spam folder or sign in to My trips (/account/trips) with the email you booked with. You can also send me your booking reference (FP-…) and email and I'll look it up.",
   },
   {
     id: "how-to-book",
@@ -194,7 +194,7 @@ const TOPICS: Topic[] = [
     id: "about",
     patterns: [[/\b(about (frost peak|you|your company)|who are you|licen[cs]ed|insured|reviews?|ratings?|tripadvisor|how long have you)\b/, 2]],
     answer: () =>
-      "Frost Peak is a Canmore-based tour operator for Banff and the Canadian Rockies, running since 2018 and licensed by Parks Canada. We're rated 5.0 from 1,700+ reviews and won Tripadvisor Travellers' Choice Best of the Best 2026. Read more at /about-us.",
+      "Frost Peak runs small-group and private day tours and Moraine Lake shuttles in Banff, Yoho and along the Icefields Parkway, with pickup in Banff and Canmore. See our tours at /shared-tours and /private-tours, or reach us at /contact-us.",
   },
 ];
 

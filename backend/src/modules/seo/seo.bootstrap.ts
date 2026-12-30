@@ -176,7 +176,7 @@ export async function bootstrapSeo(userId?: string) {
         id: "site",
         siteName: "Frost Peak",
         summary:
-          "Frost Peak runs small-group shared tours, private van tours and a Moraine Lake & Lake Louise shuttle in Banff, Yoho and Jasper National Parks and along the Icefields Parkway in the Canadian Rockies, from Canmore, Alberta. Its shared Banff & Yoho Discovery tour received Tripadvisor's Best of the Best award in 2026 and ranked #6 in Canada. All prices are in Canadian dollars (CAD) and include taxes and mandatory fees.",
+          "Frost Peak runs small-group shared tours, private van tours and a Moraine Lake & Lake Louise shuttle in Banff, Yoho and Jasper National Parks and along the Icefields Parkway in the Canadian Rockies, from Canmore, Alberta. All prices are in Canadian dollars (CAD) and include taxes and mandatory fees.",
         contactEmail: "support@frostpeaktours.com",
         contactPhone: "+1 (368) 889-9988",
         address: "121 Bow Meadows Crescent #110, Canmore, AB T1W 2W8, Canada",

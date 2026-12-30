@@ -21,12 +21,12 @@ export const revalidate = 60;
 const baseMetadata: Metadata = {
   title: "Frost Peak | Luxury Private Tours & Shuttles in Banff",
   description:
-    "Banff tour operator ranked #6 Experience in Canada, Tripadvisor Best of the Best 2026. Moraine Lake & Lake Louise shuttles, private SUV tours and small-group day tours.",
+    "Small-group and private day tours from Banff and Canmore to Lake Louise, Moraine Lake, Yoho and the Icefields Parkway, plus Moraine Lake shuttles. Park admission included.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Frost Peak | Canadian Rockies Luxury Tours & Shuttles",
     description:
-      "Ranked #6 Experience in Canada by TripAdvisor 2026. Explore Banff, Lake Louise & Moraine Lake in comfort.",
+      "Glacier lakes, mountain roads and local guides: Frost Peak day tours and shuttles in the Canadian Rockies.",
     images: [
       {
         url: "/media/site/hero-background-image-3.webp",

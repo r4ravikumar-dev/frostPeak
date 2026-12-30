@@ -86,7 +86,7 @@ describe("local booking creation", () => {
     expect(result.nextStep).toBe("PAY");
 
     const stored = await prisma.booking.findUniqueOrThrow({ where: { bookingReference: result.booking!.bookingReference }, include: { payments: true } });
-    expect(stored.bookingReference).toMatch(/^VC-\d{4}-[0-9A-F]{8}$/);
+    expect(stored.bookingReference).toMatch(/^FP-\d{4}-[0-9A-F]{8}$/);
     expect(stored.totalSeats).toBe(3);
     // 2 × 150 + 1 × 90 = 390, less 10% = 351, plus lunch 22 × 3 = 66
     expect(stored.totalAmount).toBe(35100 + 6600);
@@ -136,7 +136,7 @@ describe("idempotent submissions", () => {
     const second = await createBooking({ ...guest(dep.id, 3), idempotencyKey: key });
     expect(second.replayed).toBe(true);
     expect(second.booking?.bookingReference).toBe(first.booking?.bookingReference);
-    expect(second.payment?.clientSecret).toMatch(/^pi_VC-/);
+    expect(second.payment?.clientSecret).toMatch(/^pi_FP-/);
 
     const viaApi = await request(createApp()).post("/api/bookings").set("X-Forwarded-For", "10.9.1.1").set("Idempotency-Key", key).send(guest(dep.id, 3));
     expect(viaApi.status).toBe(200);

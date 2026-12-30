@@ -7,7 +7,7 @@ import { syncPendingPayments } from "@/modules/bookings/payment-sync";
 import { tripOf } from "@/modules/bookings/trip";
 import { resolveShuttlePickupTime } from "@/modules/shuttles/shuttle-timing";
 
-/** Accepts VC-... references, VOUCH-... codes, and Bókun confirmation IDs. */
+/** Accepts FP-... references (and older VC-... ones), VOUCH-... codes, and Bókun confirmation IDs. */
 export const lookupReferenceSchema = z
   .string()
   .trim()
@@ -146,7 +146,7 @@ export type GuestLookupResult =
   | { ok: false; status: 403 | 404; code: "NOT_FOUND" | "EMAIL_MISMATCH"; error: string };
 
 /**
- * Unauthenticated guest booking lookup: verifies reference (VC-..., voucher code, or Bókun ID)
+ * Unauthenticated guest booking lookup: verifies reference (FP-..., voucher code, or Bókun ID)
  * and booking email case-insensitively without leaking PII on mismatch.
  */
 export async function lookupGuestBookings(rawRef: string, rawEmail: string): Promise<GuestLookupResult> {

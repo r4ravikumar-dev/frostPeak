@@ -113,22 +113,22 @@ export const BUILT_IN_REDIRECTS: Record<string, string> = {
   // Old Webflow tour pages no longer sold (RETIRED_TOUR_SLUGS in tours/product-map.ts). Technical
   // SEO recheck, 9 Nov 2026 (N3): each goes to the closest single tour, not a category page, so its
   // rankings carry over. Keep frontend/src/lib/retiredTours.ts in step.
-  "/shared-tours-heart-of-banff": "/banff-highlights-tour",
-  "/shared-tours-banff-yoho": "/banff-highlights-tour",
-  "/banff-yoho-custom-private-tour": "/banff-private-tour",
-  "/jasper-custom-private-tour": "/icefields-jasper-private-tour",
+  "/shared-tours-heart-of-banff": "/group-tours/banff-lake-louise-moraine-lake",
+  "/shared-tours-banff-yoho": "/group-tours/banff-lake-louise-moraine-lake",
+  "/banff-yoho-custom-private-tour": "/private-tours/banff-lake-louise",
+  "/jasper-custom-private-tour": "/private-tours/icefields-parkway",
   // Winter tours, retired again (owner, 25 Nov 2026: "remove these urls from live website fully";
   // both go to the shared Columbia Icefield Adventure, owner's choice the same day).
-  "/winter-special": "/shared-tours-icefields-jasper",
-  "/winter-signature-private-tour": "/shared-tours-icefields-jasper",
+  "/winter-special": "/group-tours/columbia-icefield",
+  "/winter-signature-private-tour": "/group-tours/columbia-icefield",
   // The two lake-shuttle product pages (owner, 25 Nov 2026: remove these pages, keep /shuttles and its
   // booking). Each goes to one of its departures on /shuttles (the owner: sunrise = departure 1-2,
   // day shuttle = departure 3-7): departure 2 and 3 run all season. Search engines see /shuttles.
   "/sunrise-shuttle-to-moraine-lake-and-lake-louise": "/shuttles#shuttle-departure-2",
   "/full-day-at-lake-louise-and-moraine-lake": "/shuttles#shuttle-departure-3",
   // Tickets taken off sale (owner, 2026-10-28). Their old URLs answered 404 (two critical audit issues).
-  "/open-top-touring-tickets": "/banff-highlights-tour",
-  "/banff-upper-hot-springs-tickets": "/destinations/banff-national-park",
+  "/open-top-touring-tickets": "/group-tours/banff-lake-louise-moraine-lake",
+  "/banff-upper-hot-springs-tickets": "/",
   // Migration doc, 9 Nov 2026: "Delete this page". The empty guides index goes to the blog.
   "/guides": "/blog",
   // Owner, 9 Nov 2026: the partner program and travel-trade pages are one page, at /affiliates.
@@ -136,10 +136,13 @@ export const BUILT_IN_REDIRECTS: Record<string, string> = {
   "/partners": "/affiliates",
   // Old cancellation-policy address; the policy lives at the Webflow URL.
   "/cancellation-policy": "/privacy-policy-frost-peak",
+  // Owner, 2026-12-30: Vista Chase's own products, replaced by Frost Peak's Group 1 and Private 1.
+  "/banff-highlights-tour": "/group-tours/banff-lake-louise-moraine-lake",
+  "/banff-private-tour": "/private-tours/banff-lake-louise",
   // Owner, 23 Nov 2026: both answered 404 (old Webflow duplicates Google still knows about). Each goes
   // to the live page it copied, so the old address stops showing as a broken link.
   "/blog-post/moraine-lake-access-rules-parking-2026": "/blog-post/moraine-lake-access-rules-parking",
-  "/winter-special-copy": "/shared-tours-icefields-jasper",
+  "/winter-special-copy": "/group-tours/columbia-icefield",
 };
 
 export async function activeRedirectMap() {

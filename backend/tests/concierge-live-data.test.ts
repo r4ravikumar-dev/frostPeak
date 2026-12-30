@@ -110,9 +110,9 @@ describe("booking through the concierge", () => {
 });
 
 describe("website facts the concierge must know", () => {
-  it("knows the Tripadvisor award shown on the home page and the 10% two-day saving", () => {
-    expect(FROSTPEAK_STATIC_KNOWLEDGE_BASE).toContain("Best of the Best 2026");
-    expect(FROSTPEAK_STATIC_KNOWLEDGE_BASE).toContain("#6 Experience in all of Canada");
-    expect(FROSTPEAK_STATIC_KNOWLEDGE_BASE).toContain("save 10%");
+  it("claims no award, ranking or review count (2026-12-30: those were another company's)", () => {
+    expect(FROSTPEAK_STATIC_KNOWLEDGE_BASE).not.toContain("Best of the Best");
+    expect(FROSTPEAK_STATIC_KNOWLEDGE_BASE).not.toContain("1,700");
+    expect(FROSTPEAK_STATIC_KNOWLEDGE_BASE).toContain("Never claim an award");
   });
 });

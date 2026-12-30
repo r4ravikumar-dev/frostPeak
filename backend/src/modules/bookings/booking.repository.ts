@@ -122,7 +122,7 @@ export interface BookingResult {
 }
 
 function newReference() {
-  return `VC-${new Date().getFullYear()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  return `FP-${new Date().getFullYear()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
 function newVoucherCode() {

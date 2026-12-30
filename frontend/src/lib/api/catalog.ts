@@ -16,6 +16,7 @@ import type {
 } from "@/lib/api/types";
 import { docTitleAndSummary, withDocContent } from "@/lib/tourContent";
 import { ACTIVITY_TICKETS_VISIBLE } from "@/lib/activityTickets";
+import { RETIRED_TOUR_REDIRECTS, SHUTTLE_PRODUCT_SLUGS } from "@/lib/retiredTours";
 
 /**
  * The hard-coded catalog (fallback-data.ts) is for local development and CI builds without a
@@ -37,9 +38,10 @@ function fallbackAllowed() {
 }
 
 /** Tours guests can see: activity tickets are left out while they're hidden (lib/activityTickets.ts). */
-function visibleTours<T extends { category: string }>(tours: T[]): T[] {
-  // Multi-day packages are not offered (owner, 2026-12-29).
-  const offered = tours.filter((t) => t.category !== "MULTIDAY");
+function visibleTours<T extends { category: string; slug?: string }>(tours: T[]): T[] {
+  // Multi-day packages are not offered (owner, 2026-12-29), nor Vista Chase's own products (owner,
+  // 2026-12-30: their pages redirect to Group Tour 1 and Private Tour 1, lib/retiredTours.ts).
+  const offered = tours.filter((t) => t.category !== "MULTIDAY" && !(t.slug && t.slug in RETIRED_TOUR_REDIRECTS && !SHUTTLE_PRODUCT_SLUGS.includes(t.slug)));
   return ACTIVITY_TICKETS_VISIBLE ? offered : offered.filter((t) => t.category !== "TICKET");
 }
 
