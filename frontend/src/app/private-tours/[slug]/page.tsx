@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CustomTourPage } from "@/components/tours/CustomTourPage";
 import { getTourBySlug } from "@/lib/api/catalog";
+import { coverFor, galleryFor, getSiteMedia } from "@/lib/siteMedia";
 import { cachePublicData } from "@/lib/api/cachePolicy";
 import { CUSTOM_TOURS, customTour, customTourPath, priceLine } from "@/lib/customTours";
 
@@ -29,6 +30,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   cachePublicData();
   const tour = customTour("private", (await params).slug);
   if (!tour) notFound();
-  const catalogTour = await getTourBySlug(tour.catalogSlug).catch(() => null);
-  return <CustomTourPage tour={tour} departures={catalogTour?.departures ?? []} />;
+  const [catalogTour, media] = await Promise.all([getTourBySlug(tour.catalogSlug).catch(() => null), getSiteMedia()]);
+  const place = `private-tours/${tour.slug}`;
+  return <CustomTourPage tour={tour} departures={catalogTour?.departures ?? []} cover={coverFor(media, place)} extraGallery={galleryFor(media, place)} />;
 }

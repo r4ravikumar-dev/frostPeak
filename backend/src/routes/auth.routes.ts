@@ -73,6 +73,17 @@ async function sendLoginCodeEmail(to: string, email: { subject: string; html: st
   }
 }
 
+/**
+ * Frost Peak's admin sign-in (/admin/login) asks only for the password, not an emailed code
+ * (owner, 2026-12-30: "OTP hata de, sirf Frost Peak admin login ke liye"). Admin, operator and
+ * dispatch accounts only; customers, partners and the SEO portal keep the code. Set
+ * ADMIN_LOGIN_EMAIL_CODE=on in backend/.env to ask for the code again.
+ */
+const ADMIN_PORTAL_ROLES: UserRole[] = ["ADMIN", "OPERATOR", "DISPATCHER"];
+function adminSignInWithoutCode(role: UserRole) {
+  return process.env.ADMIN_LOGIN_EMAIL_CODE !== "on" && ADMIN_PORTAL_ROLES.includes(role);
+}
+
 router.post("/login", rateLimitMiddleware("login", { maxRequests: 5, windowSeconds: 300 }), async (req, res) => {
   try {
     const { email, password, otp, enforceOtp, expectedPortal } = req.body ?? {};
@@ -148,6 +159,8 @@ router.post("/login", rateLimitMiddleware("login", { maxRequests: 5, windowSecon
         where: { id: user.id },
         data: { loginOtp: null, loginOtpExpiry: null, failedLoginAttempts: 0, lockedUntil: null },
       });
+    } else if (expectedPortal === "admin" && adminSignInWithoutCode(userRole)) {
+      // Frost Peak admin sign-in without the emailed code (owner, 2026-12-30). Password only.
     } else if (process.env.NODE_ENV === "test" && !enforceOtp) {
       // Allow legacy automated test suites in CI that expect direct 200 without OTP
       if (user.failedLoginAttempts > 0) {

@@ -1,5 +1,6 @@
 import React from "react";
 import { ServicesHero, type HeroSlide } from "@/components/cinematic/ServicesHero";
+import { coverFor, getSiteMedia } from "@/lib/siteMedia";
 import { categoryOffer, fromPrice, priceUnitLabel, type CategoryOffer } from "@/lib/tours";
 import { getTours } from "@/lib/api/catalog";
 import type { TourWithAvailability } from "@/lib/api/types";
@@ -105,6 +106,7 @@ const COLLECTIONS: HomeCollection[] = [
 
 export default async function HomePage() {
   cachePublicData();
+  const media = await getSiteMedia();
   let tours: TourWithAvailability[] = [];
   try {
     tours = await getTours({ departureDays: 120 });
@@ -134,7 +136,7 @@ export default async function HomePage() {
     <>
       <PageSeoExtras path="/" />
     <div className="flex w-full flex-col bg-white selection:bg-summit-500 selection:text-obsidian-900">
-      <ServicesHero slides={slides} />
+      <ServicesHero slides={slides} cover={coverFor(media, "home")} />
       {/* Owner, 2026-12-29: the home page shows the hero, the three ways to travel, the tour
           cards and the enquiry band. */}
       <HomeCollections items={COLLECTIONS} />

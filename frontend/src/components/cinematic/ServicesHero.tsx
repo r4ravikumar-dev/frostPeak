@@ -15,6 +15,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { MediaFill } from "@/components/media/MediaFill";
+import type { SiteMediaItem } from "@/lib/siteMedia";
 import Link from "next/link";
 import { ArrowRight, Award, Star } from "lucide-react";
 import { HeroSearch } from "@/components/home/HeroSearch";
@@ -66,7 +68,8 @@ const TRUST = [
   { icon: Star, text: "Pickup in Banff and Canmore", stars: false },
 ];
 
-export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
+/** `cover` (Admin → Photos & videos, place "home") replaces the rotating photos with one photo or video. */
+export function ServicesHero({ slides, cover = null }: { slides: HeroSlide[]; cover?: SiteMediaItem | null }) {
   const items = useMemo(
     () => slides.filter((s) => s.id !== "tickets" && s.id !== "multiday" && s.category !== "TICKET" && s.category !== "MULTIDAY"),
     [slides],
@@ -151,7 +154,8 @@ export function ServicesHero({ slides }: { slides: HeroSlide[] }) {
     >
       {/* Background: golden-hour stills cross-fade with a slow push-in, under a cinematic grade. */}
       <div className="absolute inset-0 -z-10">
-        {items.map((s, i) => {
+        {cover && <MediaFill item={cover} priority />}
+        {!cover && items.map((s, i) => {
           const hero = HERO_IMAGE[s.id] ?? { src: s.image, position: "50% 50%" };
           if (i !== 0 && i !== index && !restReady) return null;
           return (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo/server";
 import { TourCollectionLanding } from "@/components/tours/TourCollectionLanding";
+import { getSiteMedia } from "@/lib/siteMedia";
 import { PageSeoExtras } from "@/components/seo/PageSeoExtras";
 import { cachePublicData } from "@/lib/api/cachePolicy";
 
@@ -18,11 +19,13 @@ const baseMetadata: Metadata = {
   },
 };
 
-export default function PrivateToursPage() {
+export default async function PrivateToursPage() {
+  cachePublicData();
+  const media = await getSiteMedia();
   return (
     <>
       <PageSeoExtras path="/private-tours" />
-      <TourCollectionLanding kind="private" />
+      <TourCollectionLanding kind="private" media={media} />
     </>
   );
 }
