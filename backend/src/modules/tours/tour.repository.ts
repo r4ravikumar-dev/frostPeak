@@ -5,7 +5,7 @@ import { LISTED, PRODUCT_MAP, REMOVED_TOUR_SLUGS } from "@/modules/tours/product
 import { videosFor, type PageVideo } from "@/modules/media/media.repository";
 import { getExpiredHeldSeats, liveCapacity } from "@/modules/reservations/reservation.repository";
 import { sellableInventoryWhere } from "@/modules/departures/inventory";
-import { dateOnly, formatDateOnly, formatTimeOfDay, todayInMountainTime } from "@/lib/utils/time";
+import { addDaysMountain, dateOnly, formatDateOnly, formatTimeOfDay, todayInMountainTime } from "@/lib/utils/time";
 import { isBookable } from "@/modules/departures/booking-window";
 
 export interface TourFact {
@@ -116,10 +116,14 @@ type TourRow = Prisma.TourGetPayload<{ include: typeof tourInclude }>;
 
 // Departures listed for booking: from today (Banff time) on, so past dates never reach the
 // calendar. Departures later today that are past the booking cutoff are dropped in toTourDto.
-function bookableInclude() {
+// `departureDays` limits the list to the next N days: listing pages (home, search) don't need years of
+// dates, and the full list of every tour was 5+ MB (too big for the website's data cache, 2026-12-30).
+function bookableInclude(departureDays?: number) {
+  const today = todayInMountainTime();
+  const date = departureDays ? { gte: dateOnly(today), lte: dateOnly(addDaysMountain(today, departureDays)) } : { gte: dateOnly(today) };
   return {
     ...tourInclude,
-    departures: { ...tourInclude.departures, where: { ...tourInclude.departures.where, date: { gte: dateOnly(todayInMountainTime()) } } },
+    departures: { ...tourInclude.departures, where: { ...tourInclude.departures.where, date } },
   };
 }
 
@@ -190,6 +194,7 @@ export async function getTours(options?: {
   category?: string;
   destinationSlug?: string;
   isFeatured?: boolean;
+  departureDays?: number;
 }): Promise<TourWithAvailability[]> {
   const where: Prisma.TourWhereInput = { ...LISTED };
   if (options?.category) where.category = options.category as any;
@@ -201,7 +206,7 @@ export async function getTours(options?: {
   // Live-site order (sortOrder), so listings match frostpeaktours.com
   const tours = await prisma.tour.findMany({
     where,
-    include: bookableInclude(),
+    include: bookableInclude(options?.departureDays),
     orderBy: [{ sortOrder: "asc" }, { basePrice: "asc" }],
   });
 

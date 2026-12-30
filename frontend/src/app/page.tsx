@@ -107,7 +107,7 @@ export default async function HomePage() {
   cachePublicData();
   let tours: TourWithAvailability[] = [];
   try {
-    tours = await getTours();
+    tours = await getTours({ departureDays: 120 });
   } catch (err) {
     console.warn("[HomePage] getTours failed, fallback to empty array:", err);
   }

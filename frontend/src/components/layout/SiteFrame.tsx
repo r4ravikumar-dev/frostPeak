@@ -187,7 +187,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             xstyle={styles.nav}
             heading={
               <>
-                {/* Frost Peak's own bar (2026-12-30): brand on the left, the ways to travel beside it
+                {/* Frost Peak's own bar (2026-12-30): brand in the middle (owner, 2026-12-30), the ways to travel beside it
                   from 1024px, Contact / My trips / Book now / Menu on the right. */}
                 {/* Menu button on the far left at every width, like gulfstream.com (owner, 2026-12-30). */}
                 <span className="mr-2 sm:mr-4">
@@ -196,7 +196,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                 <Link
                   href="/"
                   aria-label="Frost Peak home"
-                  className="fp-brand inline-flex items-center gap-3 rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian-900"
+                  className="fp-brand absolute left-1/2 top-1/2 z-[1] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian-900"
                 >
                   <span className="vc-brandmark-dark inline-flex items-center">
                     <BrandMark size={36} variant="dark" alt="" />
@@ -206,12 +206,12 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                   </span>
                   <span className="flex flex-col leading-none" aria-hidden="true">
                     <span className="fp-brand-name">Frost Peak</span>
-                    <span className="fp-brand-sub">Canadian Rockies</span>
+                    <span className="fp-brand-sub whitespace-nowrap">Canadian Rockies</span>
                   </span>
                 </Link>
                 {/* Holds the bar at its open height (globals.css: .vc-nav-spacer). */}
                 <span className="vc-nav-spacer" aria-hidden="true" />
-                <nav aria-label="Main sections" className="ml-10 hidden items-center gap-8 lg:flex">
+                <nav aria-label="Main sections" className="ml-8 hidden items-center gap-7 xl:flex">
                   {PRIMARY_LINKS.map((l) => {
                     const on = pathname === l.href || pathname?.startsWith(`${l.href}/`);
                     return (

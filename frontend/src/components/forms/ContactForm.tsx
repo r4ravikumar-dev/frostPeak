@@ -9,7 +9,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Dropdown } from "@/components/forms/Dropdown";
 import { PhoneField } from "@/components/forms/PhoneField";
 import { dialCode } from "@/lib/countries";
-import { openDatePicker } from "@/lib/utils/datePicker";
+import { DateField } from "@/components/forms/DateField";
 import { RequestDateCalendar, shortDate, tripDays } from "@/components/forms/RequestDateCalendar";
 import { STAYING_IN_OPTIONS } from "@/lib/stayingIn";
 import { TURNSTILE_SITE_KEY, useFormToken, useTurnstile } from "@/lib/spamGuard";
@@ -290,41 +290,38 @@ export function ContactForm({
 
       {!requestDays && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="block">
+          <div>
             <span className={LABEL}>{req("From Date")}</span>
-            <input
+            <DateField
+              id="fromDate"
               name="fromDate"
-              type="date"
-              required
+              label="From date"
               min={today}
               value={fromDate}
-              onChange={(e) => {
-                setFromDate(e.target.value);
-                if (toDate && toDate < e.target.value) setToDate(e.target.value);
+              onChange={(v) => {
+                setFromDate(v);
+                if (toDate && v && toDate < v) setToDate(v);
               }}
-              onClick={openDatePicker}
-              onFocus={openDatePicker}
-              className={FIELD}
-              {...aria("fromDate")}
+              invalid={!!fieldErrors.fromDate}
+              describedBy={fieldErrors.fromDate ? "contact-fromDate-error" : undefined}
             />
             {err("fromDate")}
-          </label>
+          </div>
 
-          <label className="block">
+          <div>
             <span className={LABEL}>To Date</span>
-            <input
+            <DateField
+              id="toDate"
               name="toDate"
-              type="date"
+              label="To date"
               min={fromDate || today}
               value={toDate}
-              onChange={(e) => setToDate(e.target.value)}
-              onClick={openDatePicker}
-              onFocus={openDatePicker}
-              className={FIELD}
-              {...aria("toDate")}
+              onChange={setToDate}
+              invalid={!!fieldErrors.toDate}
+              describedBy={fieldErrors.toDate ? "contact-toDate-error" : undefined}
             />
             {err("toDate")}
-          </label>
+          </div>
         </div>
       )}
 

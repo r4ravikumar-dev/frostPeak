@@ -47,12 +47,17 @@ export async function getTours(options?: {
   category?: string;
   destinationSlug?: string;
   isFeatured?: boolean;
+  /** Only departures in the next N days (default 400). Tour pages read every date via getTourBySlug. */
+  departureDays?: number;
 }): Promise<TourWithAvailability[]> {
   try {
+    // Every tour with all its dates was 5+ MB: too big for Next's data cache (2 MB), so the home and
+    // contact pages refetched it on every visit (4-20 s, 2026-12-30). A year of dates stays well under.
     const data = await apiGet<{ tours: TourWithAvailability[] }>("/api/tours", {
       category: options?.category,
       destination: options?.destinationSlug,
       featured: options?.isFeatured === undefined ? undefined : String(options.isFeatured),
+      departureDays: String(options?.departureDays ?? 400),
     });
     if (data?.tours && (data.tours.length > 0 || !fallbackAllowed())) return visibleTours(data.tours).map(withDocContent);
   } catch (err) {
