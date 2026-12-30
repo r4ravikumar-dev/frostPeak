@@ -116,7 +116,7 @@ export default async function ContactUsPage({ searchParams }: { searchParams: Pr
 
   let tours: { slug: string; title: string }[] = [];
   try {
-    const rawTours = await getTours();
+    const rawTours = await getTours({ departureDays: 1 });
     tours = rawTours.map((t) => ({ slug: t.slug, title: t.title }));
   } catch {
     tours = [];

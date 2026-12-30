@@ -9,11 +9,15 @@ router.get("/", async (req, res) => {
     const category = req.query.category as string | undefined;
     const destinationSlug = req.query.destination as string | undefined;
     const featured = req.query.featured as string | undefined;
+    // Optional: only departures in the next N days (1-800), for listing pages.
+    const days = parseInt((req.query.departureDays as string | undefined) || "", 10);
+    const departureDays = Number.isFinite(days) && days >= 1 ? Math.min(days, 800) : undefined;
 
     const tours = await getTours({
       category: category && category !== "ALL" ? category : undefined,
       destinationSlug: destinationSlug && destinationSlug !== "ALL" ? destinationSlug : undefined,
       isFeatured: featured === undefined ? undefined : featured === "true",
+      departureDays,
     });
 
     return res.json({ success: true, count: tours.length, tours });
